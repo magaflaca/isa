@@ -576,6 +576,10 @@ public static class ChatBox
 		if (!ime)
 		{
 			HandleEditingKeys(keys, control, shift, alt);
+			if (!control && !alt && Pressed(keys, Keys.Tab) && CommandAutocomplete.Tab(shift))
+			{
+				SyncExternalChanges();
+			}
 		}
 		if (!control || alt)
 		{
@@ -615,6 +619,15 @@ public static class ChatBox
 		Main.imeCompositionActive = !string.IsNullOrEmpty(Platform.Get<IImeService>().CompositionString);
 		if (Text != before)
 		{
+			string typed = Text;
+			string replaced = ChatEmojis.Replace(typed);
+			if (replaced != typed)
+			{
+				Text = replaced;
+				_knownText = replaced;
+				_caret = Utils.Clamp(_caret + replaced.Length - typed.Length, 0, replaced.Length);
+				_anchor = -1;
+			}
 			SoundEngine.PlaySound(12);
 			_blink = 0;
 			EnsureCaretVisible();
@@ -852,6 +865,10 @@ public static class ChatBox
 				{
 					ChatManager.DrawColorCodedStringWithShadow(spriteBatch, Font, composition, new Vector2(caretX, y), Main.imeCompositionStringColor, 0f, Vector2.Zero, Vector2.One);
 					caretX += Font.MeasureString(composition).X;
+				}
+				else if (_caret == text.Length && !HasSelection)
+				{
+					CommandAutocomplete.DrawGhost(spriteBatch, new Vector2(caretX, y));
 				}
 				if (_blink % 40 < 22)
 				{

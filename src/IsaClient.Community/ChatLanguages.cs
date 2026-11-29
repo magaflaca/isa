@@ -5,7 +5,7 @@ using Terraria.Localization;
 
 namespace IsaClient.Community;
 
-/// <summary>A language the translator knows: the code you type (.translate es en), its names and MyMemory's code.</summary>
+/// <summary>A language the translator knows: the code you type (.translate es en), its names and the services' code.</summary>
 public sealed class ChatLanguage
 {
 	public readonly string Code;
@@ -35,7 +35,7 @@ public sealed class ChatLanguage
 /// <summary>The languages of .translate, the most spoken ones first.</summary>
 public static class ChatLanguages
 {
-	/// <summary>"auto": MyMemory detects the language you write in.</summary>
+	/// <summary>"auto": the translation service detects the language you write in.</summary>
 	public static readonly ChatLanguage Auto = new ChatLanguage("auto", "Detect", null, "Autodetect", "detect", "any", "autodetect");
 
 	/// <summary>"game": whatever language the game is set to (<see cref="GameLanguage"/>).</summary>

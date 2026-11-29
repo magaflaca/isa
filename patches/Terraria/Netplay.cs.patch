@@ -16,16 +16,19 @@
  			NetMessage.CheckBytes();
  		}
  	}
-@@ -677,6 +679,8 @@
+@@ -677,6 +679,11 @@
  
  	private static void ClientLoopSetup(RemoteAddress address)
  	{
 +		IsaClient.MultiClient.Possession.OnConnectionStarting();
 +		IsaClient.Networking.SscSync.OnConnectionStarting();
++		IsaClient.Networking.PeekJoin.OnConnectionStarting();
++		IsaClient.Networking.PeekMap.OnConnectionStarting();
++		IsaClient.Networking.PeekTalk.OnConnectionStarting();
  		Connection.ResetSpecialFlags();
  		ResetNetDiag();
  		Main.ServerSideCharacter = false;
-@@ -771,10 +775,13 @@
+@@ -771,10 +778,13 @@
  					{
  						Main.statusText = Language.GetTextValue("Net.RequestingTileData");
  					}
@@ -42,7 +45,7 @@
  					}
  					if (Connection.StatusMax > 0 && Connection.StatusText != "")
  					{
-@@ -795,6 +802,7 @@
+@@ -795,6 +805,7 @@
  				}
  				num = Connection.State;
  			}
@@ -50,7 +53,7 @@
  			try
  			{
  				Connection.IsActive = false;
-@@ -806,6 +814,8 @@
+@@ -806,6 +817,8 @@
  			GNS_API.Shutdown();
  			if (!Main.gameMenu)
  			{
@@ -59,7 +62,7 @@
  				Main.menuMode = 14;
  				Main.gameMenu = true;
  				Main.SwitchNetMode(0);
-@@ -903,7 +913,8 @@
+@@ -903,7 +916,8 @@
  	{
  		CleanupClientThreads();
  		Main.menuMode = 14;
@@ -69,7 +72,7 @@
  		{
  			GNS_API.Startup();
  		}
-@@ -913,7 +924,7 @@
+@@ -913,7 +927,7 @@
  		ClientLoopSetup(DirectConnectionAddress);
  		DirectMode = DirectConnectionMode.None;
  		DirectTCPSocket = Connection.Socket;
@@ -78,7 +81,7 @@
  		{
  			DirectUDPSocket = new GNS_Socket();
  		}
-@@ -924,7 +935,7 @@
+@@ -924,7 +938,7 @@
  		};
  		AttachClientThread(obj);
  		obj.Start();

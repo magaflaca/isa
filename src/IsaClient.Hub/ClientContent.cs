@@ -78,6 +78,8 @@ internal static class ClientContent
 		spread.Keywords = "thor lightning spread width radius";
 		spread.Cheat = false;
 		Flag(b, "thor-storm", "Storm Lightning", "The weather's bolt: longer, stops at blocks, shakes the screen and flashes the sky for everyone near. Off: the lightning weapon's bolt.", I.Cloud, () => IsaClient.Rendering.Thor.Storm, v => IsaClient.Rendering.Thor.Storm = v, saveClient: true);
+		b.Page("Songs", HubIcon.Item(508)).Custom = HubSongs.Draw;
+		b.Find("Songs", "Play, write, convert and share songs with the Terraria instruments.", "songs music harp bell midi convert studio piano roll perform");
 		Lucy(b);
 		Rainbow(b);
 		Brain(b);
@@ -266,6 +268,11 @@ internal static class ClientContent
 		b.Row("Paste/Selection Mode Information", "Selection & Paste Details", "Extra numbers while selecting and pasting.", I.Ruler, "selection info");
 		b.Row("Show Owner of Dropped Items", "Who Dropped It", "Shows the owner of a dropped item under the mouse.", I.Sign, "owner item");
 		b.Row("Wiki Lookup", "Wiki Lookup", "Hold Q (the Wiki Lookup key) and click an item in your inventory to open it on the Terraria wiki.", I.Book, "wiki lookup q click");
+
+		b.Group("Chat Autocomplete", HubIcon.Item(I.Book), "Gray suggestions while you type commands");
+		b.Row("No Command Autocomplete", "No Client Command Suggestions", "Turns off the suggestions for client commands (.) while you type.", I.Book, "autocomplete tab commands suggestions");
+		b.Row("No Server Command Autocomplete", "No Server Command Suggestions", "Turns off the suggestions for server commands (/) and TShock syntax.", I.Book, "autocomplete tshock server commands");
+		b.Row("No Smart Autocomplete", "Don't Learn From Me", "Suggestions stop learning what you use most, like your /login on each server.", I.Book, "autocomplete smart learn history");
 	}
 
 	private static void Style(CatalogBuilder b)
@@ -312,6 +319,7 @@ internal static class ClientContent
 		b.Row("Notify When Server Modifies You", "Server Change Alerts", "A chat message when the server changes your player.", I.Megaphone, "server notify", cheat: false);
 		b.Row("Notify When Players Connect", "Tell Me When Players Join", "Also reveals vanished players that still send data.", I.Megaphone, "join connect vanish", cheat: false);
 		Flag(b, "join-details", "Join Details", "With Tell Me When Players Join: also what they sync (life, buffs, items, mana) and how long they took. Off: only \"is joining\".", I.Megaphone, () => IsaClient.Networking.VanishDetection.Detailed, v => IsaClient.Networking.VanishDetection.Detailed = v, saveClient: true);
+		Flag(b, "tshock-probe", "TShock Check on Join", "When you join, a test packet tells if the server runs TShock. Some anti-cheats take it as a cheat and stop taking your movement: turn it off there.", I.Megaphone, () => IsaClient.Networking.ServerDetection.Probe, v => IsaClient.Networking.ServerDetection.Probe = v, saveClient: true);
 
 		b.Group("Chat", HubIcon.Item(I.Sign), "A better chat box and colored messages").Preferences = true;
 		b.Row("Enhanced Chat Box", "Better Chat Box", "Multi-line chat with selection, copy and paste.", I.Sign, "chat multiline paste");
@@ -377,6 +385,7 @@ internal static class ClientContent
 		b.Section("translate", "Translator", "Your chat in any language: English, Spanish, Portuguese...", HubIcon.Item(I.WorldGlobe), new Color(130, 215, 170));
 		b.Page("My Messages", HubIcon.Item(I.WorldGlobe)).Custom = HubTranslate.DrawOutgoing;
 		b.Find("Translate my messages", "The language you write in and the one your messages go out in.", "translator translate language chat");
+		b.Find("Translation service", "Google Translate or MyMemory; the other one is the fallback.", "translator service google mymemory engine");
 		b.Page("Incoming", HubIcon.Item(I.Megaphone)).Custom = HubTranslate.DrawIncoming;
 		b.Find("Translate incoming chat", "Which messages are translated and into what language.", "translator translate language incoming");
 	}

@@ -255,6 +255,12 @@ public static class ChatTranslate
 		case "read":
 			IncomingTranslation.Command(args.Skip(1).ToArray());
 			return;
+		case "service":
+		case "engine":
+		case "google":
+		case "mymemory":
+			ServiceCommand((word == "service" || word == "engine") ? ((args.Length > 1) ? args[1] : null) : word);
+			return;
 		case "test":
 		case "try":
 			string sample = string.Join(" ", args.Skip(1));
@@ -299,6 +305,22 @@ public static class ChatTranslate
 		}
 		ClientSettings.Save();
 		ClientChat.Info("Translated chat " + (Enabled ? "on" : "off") + ": " + Describe() + (Enabled ? ". Commands and [tags] are never translated." : "  (.translate on to use it)"));
+	}
+
+	private static void ServiceCommand(string name)
+	{
+		if (name != null)
+		{
+			TranslationService? service = Translator.Find(name);
+			if (service == null)
+			{
+				ClientChat.Error("Unknown service '" + name + "'. Usage: .translate service google|mymemory");
+				return;
+			}
+			Translator.Service = service.Value;
+			ClientSettings.Save();
+		}
+		ClientChat.Info(IsaClient.Languages.L10n.F("Translations go through {0}; {1} is used if it fails.", Translator.NameOf(Translator.Service), Translator.NameOf(Translator.Fallback)));
 	}
 
 	#endregion

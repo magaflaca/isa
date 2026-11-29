@@ -1057,6 +1057,13 @@ public static class ClientHub
 		HubPlayerView.Open(index);
 	}
 
+	internal static void OpenPage(string id, string title)
+	{
+		HubSection section = HubCatalog.FindSection(id);
+		int page = (section == null) ? 0 : Math.Max(0, section.Pages.FindIndex(p => p.Title == title));
+		OpenSection(id, page);
+	}
+
 	internal static void OpenSection(string id, int page = 0)
 	{
 		HubSection section = (id == "home") ? HubCatalog.Home : HubCatalog.FindSection(id);

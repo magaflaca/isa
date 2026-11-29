@@ -24,7 +24,8 @@ public enum FileType
 	World,
 	Text,
 	Archive,
-	Audio
+	Audio,
+	Song
 }
 
 /// <summary>
@@ -111,6 +112,10 @@ public static class FileShare
 		{
 			return FileType.RainbowLetters;
 		}
+		if ((name ?? "").EndsWith(IsaClient.Songs.SongFormat.Extension, StringComparison.OrdinalIgnoreCase))
+		{
+			return FileType.Song;
+		}
 		if (IsaClient.ChatImages.PictureFiles.IsPicture(name ?? "") || IsaClient.ChatImages.PictureFiles.IsVideo(name ?? ""))
 		{
 			return FileType.Picture;
@@ -167,6 +172,7 @@ public static class FileShare
 		FileType.Text => Terraria.ID.ItemID.Book,
 		FileType.Archive => Terraria.ID.ItemID.Safe,
 		FileType.Audio => Terraria.ID.ItemID.MusicBox,
+		FileType.Song => Terraria.ID.ItemID.Harp,
 		_ => VanillaItem
 	};
 
@@ -178,6 +184,7 @@ public static class FileShare
 		FileType.Text => "Text",
 		FileType.Archive => "Archive",
 		FileType.Audio => "Audio",
+		FileType.Song => "Song",
 		FileType.Item => "IsaClient items",
 		FileType.Character => "Character",
 		FileType.Schematic => "Schematic",

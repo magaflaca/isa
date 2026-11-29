@@ -26,8 +26,10 @@ public static class GamePlays
 
 	public const string TicTacToe = "ttt";
 
+	public const string PingPong = "pong";
+
 	/// <summary>The order before you've played anything.</summary>
-	public static readonly string[] Default = { Casino, Gba, Chess, Tetris, Snake, TetrisVersus, TicTacToe };
+	public static readonly string[] Default = { Casino, Gba, Chess, Tetris, Snake, TetrisVersus, TicTacToe, PingPong };
 
 	/// <summary>Plays per game, as "casino=3;chess=12".</summary>
 	[Setting("GamesPlayed")]
@@ -64,6 +66,10 @@ public static class GamePlays
 		else if (game == IsaClient.Games.TicTacToe.Game)
 		{
 			Count(TicTacToe);
+		}
+		else if (game == IsaClient.Games.PingPong.Game)
+		{
+			Count(PingPong);
 		}
 	}
 

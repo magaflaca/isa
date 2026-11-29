@@ -41,6 +41,23 @@ public static class AntiLag
 
 	public static int ActiveDustCount;
 
+	private static readonly System.DateTime[] _lagWarnedAt = new System.DateTime[256];
+
+	public static void WarnLagAttempt(int owner)
+	{
+		if (owner < 0 || owner >= 255 || owner == Main.myPlayer)
+		{
+			return;
+		}
+		Player player = Main.player[owner];
+		if (player == null || !player.active || System.DateTime.UtcNow - _lagWarnedAt[owner] < System.TimeSpan.FromMinutes(2))
+		{
+			return;
+		}
+		_lagWarnedAt[owner] = System.DateTime.UtcNow;
+		ClientChat.Notice(IsaClient.Languages.L10n.F("{0} seems to be trying to lag the game.", player.name));
+	}
+
 	/// <summary>Hooked in Dust.NewDust: true when a new dust must not be created.</summary>
 	public static bool BlockNewDust()
 	{

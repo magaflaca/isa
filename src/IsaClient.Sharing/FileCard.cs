@@ -38,6 +38,7 @@ internal sealed class FileCard : TextSnippet
 		FileType.RainbowLetters => new Color(120, 60, 130),
 		FileType.World => new Color(40, 90, 140),
 		FileType.TileMap => new Color(40, 110, 100),
+		FileType.Song => new Color(150, 110, 40),
 		_ => new Color(70, 76, 120)
 	};
 

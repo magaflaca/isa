@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IsaClient.Core;
+using IsaClient.Songs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
@@ -60,11 +62,22 @@ public static class TetrisArt
 
 	private static KeyboardState _prevKeys;
 
+	[Setting("TetrisArtMusic")]
+	public static bool Music = true;
+
+	private static Song _music;
+
+	public static bool OwnsMusic => _music != null && ReferenceEquals(SongPlayer.Song, _music);
+
+	private const int MusicIntro = 64;
+
+	private const int MusicOutro = 8;
+
 	public static bool Active => _state != State.Off;
 
 	private static double Now => GameArt.Now;
 
-	/// <summary>.tetrisart [stop | clear]</summary>
+	/// <summary>.tetrisart [stop | clear | nomusic | music]</summary>
 	internal static void Command(CommandContext command)
 	{
 		string arg = command.Rest.Trim().ToLowerInvariant();
@@ -82,6 +95,21 @@ public static class TetrisArt
 			Stop(true);
 			return;
 		}
+		if (arg == "nomusic" || arg == "music" || arg == "music off" || arg == "music on")
+		{
+			Music = arg == "music" || arg == "music on";
+			ClientSettings.Save();
+			if (!Music)
+			{
+				StopMusic();
+			}
+			else if (_state == State.Playing)
+			{
+				StartMusic();
+			}
+			ClientChat.Info(Music ? "Tetris art: the Tetris song plays while you play (.tetrisart nomusic turns it off)." : "Tetris art: no music (.tetrisart music turns it back on).");
+			return;
+		}
 		Point center = Main.MouseWorld.ToTileCoordinates();
 		_well = new Rectangle(center.X - Cols / 2, center.Y - Rows / 2, Cols, Rows);
 		if (!WorldGen.InWorld(_well.X - 1, _well.Y - 1, 10) || !WorldGen.InWorld(_well.Right, _well.Bottom, 10))
@@ -90,7 +118,7 @@ public static class TetrisArt
 			return;
 		}
 		Build();
-		ClientChat.Info(IsaClient.Languages.L10n.F("Tetris art: building the well at the cursor ({0} blocks). Arrows move, rotate and drop; End drops at once, Right Shift holds. .tetrisart stops, .tetrisart clear removes it.", _blocks.Count));
+		ClientChat.Info(IsaClient.Languages.L10n.F("Tetris art: building the well at the cursor ({0} blocks). Arrows move, rotate and drop; End drops at once, Right Shift holds. .tetrisart stops, .tetrisart clear removes it, .tetrisart nomusic turns the music off.", _blocks.Count));
 	}
 
 	/// <summary>Clears the inside, then the walls, the floor and the roof.</summary>
@@ -143,6 +171,7 @@ public static class TetrisArt
 		{
 			GameOver();
 		}
+		StopMusic();
 		_blocks.Clear();
 		if (remove && _well.Width > 0)
 		{
@@ -188,10 +217,65 @@ public static class TetrisArt
 		_lines = 0;
 		_state = State.Playing;
 		SoundEngine.PlaySound(SoundID.MenuOpen);
+		StartMusic();
+	}
+
+	private static void StartMusic()
+	{
+		StopMusic();
+		if (!Music)
+		{
+			return;
+		}
+		SongEntry entry = SongLibrary.All.FirstOrDefault(e => e.BuiltIn && e.Song.Title.StartsWith("Tetris", StringComparison.OrdinalIgnoreCase));
+		if (entry == null)
+		{
+			return;
+		}
+		_music = entry.Song.Clone();
+		SongPlayer.Play(_music);
+		int length = _music.LengthTicks;
+		if (length > MusicIntro + MusicOutro * 4)
+		{
+			SongPlayer.LoopStart = MusicIntro;
+			SongPlayer.LoopEnd = length - MusicOutro;
+		}
+	}
+
+	private static void StopMusic()
+	{
+		if (_music != null && ReferenceEquals(SongPlayer.Song, _music))
+		{
+			SongPlayer.Stop();
+			SongPlayer.Speed = 1f;
+		}
+		_music = null;
+	}
+
+	private static void KeepMusic()
+	{
+		if (_music == null)
+		{
+			return;
+		}
+		if (!ReferenceEquals(SongPlayer.Song, _music) || !SongPlayer.Playing)
+		{
+			_music = null;
+			SongPlayer.Speed = 1f;
+			return;
+		}
+		int length = _music.LengthTicks;
+		if (length > MusicIntro + MusicOutro * 4)
+		{
+			SongPlayer.LoopStart = MusicIntro;
+			SongPlayer.LoopEnd = length - MusicOutro;
+		}
+		SongPlayer.Speed = 1f + 0.05f * Math.Min(10, Math.Max(0, (_field?.Level ?? 1) - 1));
 	}
 
 	private static void GameOver()
 	{
+		StopMusic();
 		_state = State.Over;
 		_overAt = Now;
 		int score = _field?.Score ?? 0;
@@ -234,6 +318,10 @@ public static class TetrisArt
 	{
 		if (Main.gameMenu)
 		{
+			if (_music != null)
+			{
+				StopMusic();
+			}
 			_state = State.Off;
 			_blocks.Clear();
 			_field = null;
@@ -279,6 +367,7 @@ public static class TetrisArt
 			}
 		}
 		_prevKeys = keys;
+		KeepMusic();
 		Sync();
 	}
 

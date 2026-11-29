@@ -127,19 +127,25 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `ChatBox` | ChatBox.cs | IsaClient chat input: multi-line text (Shift+Enter), word wrap, a box that grows up to three lines and then scrolls with a left scrollbar, a movable caret, mouse/keyboard selection and clipboard support. |
 | `ChatColor` | ChatColor.cs | Colored chat (.chatcolor): what you type goes out wrapped in Terraria's color tag, [c/FF66FF:text], so every player sees it in that color. |
 | `ChatCopy` | ChatCopy.cs | Right click on a chat message (with the chat open) copies it to the clipboard exactly as it came, tags included ([c/..], [i:..]); Ctrl + right click translates it (IncomingTranslation). |
-| `ChatLanguage` | ChatLanguages.cs | A language the translator knows: the code you type (.translate es en), its names and MyMemory's code. |
+| `ChatLanguage` | ChatLanguages.cs | A language the translator knows: the code you type (.translate es en), its names and the services' code. |
 | `ChatLanguages` | ChatLanguages.cs | The languages of .translate, the most spoken ones first. |
 | `ChatLinks` | ChatLinks.cs | Clickable links in the chat: http(s):// and www. |
 | `ChatTools` | ChatTools.cs | Chat tools: chat spammer, anti chat spam, enhanced chat box and keeping chat between worlds. |
 | `ChatTranslate` | ChatTranslate.cs | Translated chat (.translate es en): what you type is translated before it is sent. |
+| `CommandAutocomplete` | CommandAutocomplete.cs |  |
+| `GoogleTranslator` | GoogleTranslator.cs | Google Translate's free web endpoint (translate.googleapis.com, client gtx): no key, line breaks kept. |
 | `IncomingTranslation` | IncomingTranslation.cs | Translated chat, the other way: messages that arrive are shown in your language, looking exactly as they came (names, items and colors stay; the text inside [c/hex:text] is translated and keeps its color). |
+| `MyMemoryTranslator` | MyMemoryTranslator.cs | The free MyMemory translation service (api.mymemory.translated.net), quota per install e-mail (TranslatorAccounts). |
 | `PipeChat` | PipeChat.cs | Chat between IsaClient players over the pipe (channel Channel), never through the server: .whisper sends one player a private message; .inchat switches what you type to the IsaClient chat (everyone with IsaClient here), or sends one line there. |
 | `PipePictures` | PipePictures.cs | Chat pictures that came through the pipe are put on the chat message they were sent with, so they show exactly as pictures sent in the chat did: under that message, with the server's own format (prefixes, colors). |
 | `PlayerListPanel` | PlayerListPanel.cs | Player List: the overlay and page of connected players, client badges (IsaClient / zMod), vitals and tracker. |
 | `SecretChat` | SecretChat.cs | Secret chat: what you write goes through the server's chat as made-up words ("Kaibo tuemi rasofe."), with no mark, so everyone else reads nonsense; IsaClient turns them back into your words when it shows the message, in a soft violet. |
 | `Spectate` | Spectate.cs | Spectating players from the Player List, optionally with their inventory in your HUD. |
 | `TranslatorException` | Translator.cs | Why a translation failed (shown in the chat). |
-| `Translator` | Translator.cs | The free MyMemory translation service (api.mymemory.translated.net). |
+| `TranslationService` | Translator.cs | Google or MyMemory: the service translations go through (the other one is the fallback). |
+| `ITranslationEngine` | Translator.cs | One translation service: translates a piece of text that fits its size limit. |
+| `Translator` | Translator.cs | Translates through the picked service (Google Translate by default, setting TranslatorService) and falls back to the other; splits long text by each service's limit. |
+| `TranslatorWeb` | TranslatorWeb.cs | The GET request the translation services share; the body comes back even with an error status. |
 | `TranslatorAccounts` | TranslatorAccounts.cs | MyMemory gives every e-mail its own daily quota of free translations. |
 | `TypedHistory` | TypedHistory.cs | The lines you sent in the chat, like a terminal's history: Shift+Up brings back the one before, Shift+Down the next (past the newest, what you were writing). |
 
@@ -222,6 +228,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 
 | Class | File | What it does |
 |---|---|---|
+| `BreakoutArt` | BreakoutArt.cs |  |
 | `Chess` | Chess.cs | Chess with Terraria-styled pixel pieces (Hallowed white, Shadow black). |
 | `ChessBot` | ChessBot.cs | The computer's chess: alpha-beta with iterative deepening, quiescence on captures, a transposition table, killer and history move ordering, and a material + piece-square evaluation that also knows to corner a lone king. |
 | `ChessPosition` | ChessPosition.cs | A chess position and its rules: legal moves (castling, en passant, promotion), check, mate, and the draws (stalemate, fifty moves, threefold repetition, too little material). |
@@ -234,6 +241,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `GameLobby` | GameLobby.cs | Games between IsaClient players over the pipe (PipeNet, channel Channel): invitations to one player or to everyone, accept/decline, turns, results, rematches, and someone leaving or disconnecting halfway. |
 | `GameOverlay` | GameOverlay.cs | Over the game, two little windows that start in the middle of the screen and can be dragged by their top bar: the invitations (who invites you, how the game is set, Play / Decline, the time left; and yours while it waits) and your match: a header with the score, the rival above the board and you below it (avatar, side, captures, turn clock), the board (with a move list for chess), and the result and buttons at the bottom; minimizable to a bar. |
 | `GamePlays` | GamePlays.cs | How many times you've played each game (opened its window or started a match), so the Games page lists the ones you play most first. |
+| `PingPong` | PingPong.cs |  |
 | `PipeGame` | PipeGame.cs | A two-player game played over the pipe or against the computer. |
 | `GameOption` | PipeGame.cs | A choice of a game (who starts, time, the computer's level) kept in the settings. |
 | `ScoreEntry` | Scores.cs | A player's best score in a game. |
@@ -330,6 +338,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `HubPage` | HubSection.cs | A tab inside a section: groups of features, or a page that draws something else (player list, bots). |
 | `HubGroup` | HubSection.cs | A titled block of feature cards. |
 | `HubShare` | HubShare.cs | Sharing: characters, character styles and schematics to link in chat, and what came from others. |
+| `HubSongs` | HubSongs.cs |  |
 | `HubSpriteArt` | HubSpriteArt.cs | Building > Sprite Art: a picker like Journey's item browser, but for the game's sprites (items, NPCs, bosses, projectiles, buffs), with search and categories. |
 | `HubTextArea` | HubTextArea.cs | A text box of several lines for the panel, edited like the enhanced chat: a caret you place with the mouse, selection (drag, Shift+arrows, double click a word, Ctrl+A), Ctrl+C/X/V/Z, Ctrl+arrows and Ctrl+Backspace by words, Shift+Enter for a new line. |
 | `HubTheme` | HubTheme.cs | The colors of the new panel. |
@@ -409,6 +418,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `MusicMenu` | MusicMenu.cs | Cheats → Music: the music module and player. |
 | `NamePlate` | NamePlate.cs | Name line at the top of the inventory viewer's side panel. |
 | `PanelLayout` | PanelLayout.cs | How rows are laid out in a category box. |
+| `PeekJoinButton` | PeekJoinButton.cs | The Peek button of a server in the multiplayer lobby (IsaClient.Networking.PeekJoin): the game's button backing with an eye. |
 | `PlayerFileDropDialog` | PlayerFileDropDialog.cs | Shown when a .plr file is dropped on the game window: what to do with that character. |
 | `PlayerMenu` | PlayerMenu.cs | Cheats → Player: player cheats and the auto clicker. |
 | `PlayerPortrait` | PlayerPortrait.cs | Bestiary-style portrait of the viewed player over the map background of the biome they are in. |
@@ -508,6 +518,9 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `NetDebug` | NetDebug.cs | Netplay information on screen and debug names of packets. |
 | `NetworkVersion` | NetworkVersion.cs | Network version switch ([F5] / paper airplane in the main menu): the Terraria protocol used to join servers. |
 | `PacketPacing` | PacketPacing.cs | How fast world edit sends tile/erase/liquid/paint packets, and when it waits for the server. |
+| `PeekJoin` | PeekJoin.cs | Peek: joins a server without spawning on it (the eye button of a server in the multiplayer lobby). |
+| `PeekMap` | PeekMap.cs | More of the map while peeking (PeekJoin). |
+| `PeekTalk` | PeekTalk.cs | .peektalk: chat while peeking (PeekJoin). |
 | `ProxyMode` | Proxy.cs |  |
 | `Proxy` | Proxy.cs | Personal proxy for the player's game connection, not for evading bans. |
 | `ProxyPool` | ProxyPool.cs | The free proxies, found and kept fresh in the background from the moment the client starts: the public lists are downloaded, every proxy is put through the real tunnel test (Test) twice, the good ones are located (country via ip-api.com) and tested again every few minutes. |
@@ -606,6 +619,44 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `ShareKinds` | StyleLook.cs |  |
 | `StyleLook` | StyleLook.cs | A character-creation style: hair, clothing style, voice and every body color, the same things as the game's "Copy player template" in character creation. |
 
+## IsaClient.Songs
+
+| Class | File | What it does |
+|---|---|---|
+| `ConvertStyle` | Arranger.cs |  |
+| `ConvertOptions` | Arranger.cs |  |
+| `HeardNote` | Arranger.cs |  |
+| `Arranger` | Arranger.cs |  |
+| `AudioDecode` | AudioDecode.cs |  |
+| `BasicPitch` | BasicPitch.cs |  |
+| `DrumFinder` | DrumFinder.cs |  |
+| `SongInstrument` | Instruments.cs |  |
+| `Instruments` | Instruments.cs |  |
+| `MidiImport` | MidiImport.cs |  |
+| `OnnxRuntime` | OnnxRuntime.cs |  |
+| `SongNote` | Song.cs |  |
+| `SongTrack` | Song.cs |  |
+| `Song` | Song.cs |  |
+| `SongArt` | SongArt.cs |  |
+| `SongCommands` | SongCommands.cs |  |
+| `ConvertState` | SongConvert.cs |  |
+| `ConvertJob` | SongConvert.cs |  |
+| `SearchHit` | SongConvert.cs |  |
+| `SongConvert` | SongConvert.cs |  |
+| `SongFileDialog` | SongFileDialog.cs |  |
+| `SongFiles` | SongFiles.cs |  |
+| `HubSongsOptions` | SongFiles.cs |  |
+| `SongFormat` | SongFormat.cs |  |
+| `SongEntry` | SongLibrary.cs |  |
+| `SongLibrary` | SongLibrary.cs |  |
+| `SongMiniPlayer` | SongMiniPlayer.cs |  |
+| `SongPerformer` | SongPerformer.cs |  |
+| `SongRepeat` | SongPlayer.cs |  |
+| `SongPlayer` | SongPlayer.cs |  |
+| `SongSounds` | SongSounds.cs |  |
+| `SongStudio` | SongStudio.cs |  |
+| `SongVisuals` | SongVisuals.cs |  |
+
 ## IsaClient.Transfer
 
 | Class | File | What it does |
@@ -640,6 +691,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | Class | File | What it does |
 |---|---|---|
 | `Chests` | Chests.cs | Chest tools: local chests, long names, locking/unlocking, filling, locked chests. |
+| `CrazyDownload` | CrazyDownload.cs |  |
 | `GroundWipe` | GroundWipe.cs | .wipe / .wipeitems / .autowipe: every item on the ground removed for everyone, as fast as the server allows. |
 | `MapReveal` | MapReveal.cs | Map reveal (.revmap) and world download (.wlddown) for multiplayer. |
 | `MapTools` | MapTools.cs | Map: reveal, refresh, sections and export as an image. |

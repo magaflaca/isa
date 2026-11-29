@@ -1,5 +1,14 @@
 --- a/Terraria.GameContent/ARenderTargetContentByRequest.cs
 +++ b/Terraria.GameContent/ARenderTargetContentByRequest.cs
+@@ -11,7 +11,7 @@
+ 
+ 	private bool _wasRequested;
+ 
+-	public bool IsReady => _wasPrepared;
++	public bool IsReady => _wasPrepared && IsaClient.Rendering.RenderTargetState.Usable(_target);
+ 
+ 	public void Request()
+ 	{
 @@ -26,7 +26,7 @@
  	public void PrepareRenderTarget(GraphicsDevice device, SpriteBatch spriteBatch)
  	{

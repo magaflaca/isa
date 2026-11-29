@@ -207,6 +207,7 @@ public static class GameLobby
 		Register(TicTacToe.Game);
 		Register(Chess.Game);
 		Register(TetrisBattle.Game);
+		Register(PingPong.Game);
 	}
 
 	public static void Register(PipeGame game)
@@ -257,6 +258,8 @@ public static class GameLobby
 		Snake.Update();
 		SnakeArt.Update();
 		TetrisArt.Update();
+		BreakoutArt.Update();
+		PingPong.Update();
 		IsaClient.Gba.PokemonWindow.Update();
 		IsaClient.Psp.PspWindow.Update();
 		IsaClient.Gta.GtaSix.Update();
@@ -274,6 +277,11 @@ public static class GameLobby
 		if (Match != null && Match.VsBot)
 		{
 			UpdateBot(Match);
+			if (Match != null && Match.State == MatchState.Playing && Match.Board is IRealtimeBoard botLive)
+			{
+				botLive.Tick(Match.MySeat, true);
+				CheckOver(Match);
+			}
 		}
 		if (Main.netMode != 1)
 		{
@@ -718,7 +726,7 @@ public static class GameLobby
 				}
 				else
 				{
-					Notice("{0} wants a rematch.", Match.OpponentName);
+					Notice((Match.Game.Windowless ? ("{0} wants a rematch: " + Match.Game.Command + " again to play it.") : "{0} wants a rematch."), Match.OpponentName);
 				}
 			}
 			break;
@@ -754,6 +762,12 @@ public static class GameLobby
 			First = (data.Length >= 4 && data[3] <= 2) ? data[3] : 2,
 			TurnSeconds = (data.Length >= 5) ? data[4] : -1
 		});
+		if (game.Windowless)
+		{
+			ClientChat.Info(IsaClient.Languages.L10n.F("{0} invites you to {1}: type {2} accept to play, or {2} decline.", Name(from), IsaClient.Languages.L10n.T(game.Name), game.Command));
+			SoundEngine.PlaySound(10);
+			return;
+		}
 		ClientChat.Info(IsaClient.Languages.L10n.F(everyone ? "{0} invites everyone to {1}: accept it in the game window." : "{0} invites you to {1}: accept it in the game window.", Name(from), IsaClient.Languages.L10n.T(game.Name)));
 		SoundEngine.PlaySound(10);
 		GameOverlay.Show();

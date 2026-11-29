@@ -334,6 +334,12 @@ public sealed class ClientSession
 
 	public event Action<ClientSession, string> OnStateChanged;
 
+	/// <summary>Map only (PeekMap): the join asks for the map around this tile and the session leaves at the spawn instead of spawning.</summary>
+	public Point? MapOnly;
+
+	/// <summary>A map only session got its sections (they are in Journal) and is leaving.</summary>
+	public event Action<ClientSession> OnMapReceived;
+
 	public ClientSession(int id, string name, string uuid)
 	{
 		Id = id;
@@ -1970,8 +1976,8 @@ public sealed class ClientSession
 	{
 		return Frame(8, delegate(BinaryWriter w)
 		{
-			w.Write(-1);
-			w.Write(-1);
+			w.Write(MapOnly?.X ?? -1);
+			w.Write(MapOnly?.Y ?? -1);
 			w.Write(_team);
 		});
 	}
@@ -2464,6 +2470,12 @@ public sealed class ClientSession
 	{
 		if (Spawned)
 		{
+			return;
+		}
+		if (MapOnly.HasValue)
+		{
+			OnMapReceived?.Invoke(this);
+			Disconnect("map received");
 			return;
 		}
 		SpawnPosition = new Vector2(_spawnTileX * 16 + 8 - PlayerWidth / 2f, _spawnTileY * 16 - PlayerHeight);

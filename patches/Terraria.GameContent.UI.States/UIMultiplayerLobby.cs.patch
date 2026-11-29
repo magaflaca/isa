@@ -1,0 +1,57 @@
+--- a/Terraria.GameContent.UI.States/UIMultiplayerLobby.cs
++++ b/Terraria.GameContent.UI.States/UIMultiplayerLobby.cs
+@@ -401,6 +401,12 @@
+ 				uIImageButton2.SetSnapPoint("Rename", 0);
+ 				Append(uIImageButton2);
+ 				num += 24f;
++				IsaClient.Menu.PeekJoinButton peekButton = new IsaClient.Menu.PeekJoinButton(num);
++				peekButton.OnLeftClick += PeekGame;
++				peekButton.OnMouseOver += PeekMouseOver;
++				peekButton.OnMouseOut += ButtonMouseOut;
++				Append(peekButton);
++				num += 24f;
+ 				UIImageButton uIImageButton3 = new UIImageButton(_buttonDeleteTexture)
+ 				{
+ 					VAlign = 1f,
+@@ -617,6 +623,11 @@
+ 			_buttonLabel.SetText(Language.GetTextValue("UI.Join"));
+ 		}
+ 
++		private void PeekMouseOver(UIMouseEvent evt, UIElement listeningElement)
++		{
++			_buttonLabel.SetText(IsaClient.Languages.L10n.T(IsaClient.Networking.PeekJoin.ButtonLabel));
++		}
++
+ 		private void DeleteMouseOver(UIMouseEvent evt, UIElement listeningElement)
+ 		{
+ 			if (_data.Favorite)
+@@ -649,14 +660,27 @@
+ 
+ 		private void PlayGame(UIMouseEvent evt, UIElement listeningElement)
+ 		{
+-			if (listeningElement != evt.Target)
++			if (listeningElement == evt.Target)
+ 			{
+-				return;
++				JoinServer(peek: false);
+ 			}
++		}
++
++		private void PeekGame(UIMouseEvent evt, UIElement listeningElement)
++		{
++			if (listeningElement == evt.Target)
++			{
++				JoinServer(peek: true);
++			}
++		}
++
++		private void JoinServer(bool peek)
++		{
+ 			Main.autoPass = !string.IsNullOrEmpty(_data.SavedPassword);
+ 			Netplay.ServerPassword = _data.SavedPassword;
+ 			Netplay.ListenPort = _data.ServerPort;
+ 			Main.getIP = _data.ServerIPText;
++			IsaClient.Networking.PeekJoin.Request(peek, Main.getIP, Netplay.ListenPort);
+ 			Main.ServerHasRemoteIP = false;
+ 			Main.ServerHasPassword = false;
+ 			if (_data.ExistingSession != 0L)

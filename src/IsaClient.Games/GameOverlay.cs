@@ -59,9 +59,9 @@ public static class GameOverlay
 
 	private static readonly Color Danger = new Color(150, 60, 70);
 
-	private static bool ShowsInvites => !Main.gameMenu && (GameLobby.Outgoing != null || GameLobby.Invites.Count > 0);
+	private static bool ShowsInvites => !Main.gameMenu && ((GameLobby.Outgoing != null && !GameLobby.Outgoing.Game.Windowless) || GameLobby.Invites.Exists(i => !i.Game.Windowless));
 
-	private static bool ShowsBoard => !Main.gameMenu && GameLobby.Match != null;
+	private static bool ShowsBoard => !Main.gameMenu && GameLobby.Match != null && !GameLobby.Match.Game.Windowless;
 
 	public static void Ensure()
 	{
@@ -143,6 +143,10 @@ public static class GameOverlay
 	/// <summary>Shows the board again if it was minimized, in front.</summary>
 	public static void Show()
 	{
+		if (GameLobby.Match != null && GameLobby.Match.Game.Windowless && GameLobby.Invites.TrueForAll(i => i.Game.Windowless))
+		{
+			return;
+		}
 		_minimized = false;
 		_focused = true;
 		if (_registered)
@@ -260,8 +264,8 @@ public static class GameOverlay
 
 	private static void DrawInvites(SpriteBatch sb, int screenW, int screenH)
 	{
-		List<GameInvite> invites = new List<GameInvite>(GameLobby.Invites);
-		OutgoingInvite outgoing = GameLobby.Outgoing;
+		List<GameInvite> invites = GameLobby.Invites.FindAll(i => !i.Game.Windowless);
+		OutgoingInvite outgoing = (GameLobby.Outgoing != null && !GameLobby.Outgoing.Game.Windowless) ? GameLobby.Outgoing : null;
 		int height = invites.Count * (InviteHeight + 6) + ((outgoing != null) ? 62 : 0) + 4;
 		int boardHalf = (GameLobby.Match != null) ? (BoardSize(GameLobby.Match.Game) / 2 + 120) : 60;
 		Rectangle r = Place(_invites, InviteWidth, height, screenW, screenH, -boardHalf);

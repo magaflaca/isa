@@ -1,0 +1,867 @@
+{
+ "format": "isaclient-songs",
+ "version": 1,
+ "songs": [
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Hedwig's Theme (Harry Potter)",
+   "author": "John Williams",
+   "bpm": 127.6596,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "C#5:2 F#5:3 A5:1 G#5:2 F#5:4 C#6:2 B5:6 G#5:6 F#5:3 A5:1 G#5:2 F5:4 G5:2 C#5:10 C#5:2 F#5:3 A5:1 G#5:2 F#5:4 C#6:2 E6:4 D#6:2 D6:4 A#5:2 D6:3 C#6:1 C6:2 C5:4 A5:2 F#5:10 A5:2 C#6:4 A5:2 C#6:4 A5:2 D6:4 C#6:2 C6:4 G#5:2 A5:3 C#6:1 C6:2 C5:4 C#5:2 C#6:10 A5:2 C#6:4 A5:2 C#6:4 A5:2 E6:4 D#6:2 D6:4 A#5:2 D6:3 C#6:1 C6:2 C5:4 A5:2 F#5:10 C#5:2 F#5:3 A5:1 G#5:2 F#5:4 C#6:2 B5:6 G#5:6 F#5:3 A5:1 G#5:2 F5:4 G5:2 C#5:10 C#5:2 F#5:3 A5:1 G#5:2 F#5:4 C#6:2 E6:4 D#6:2 D6:4 A#5:2 D6:3 C#6:1 C6:2 C5:4 A5:2 F#5:10 A5:2 C#6:4 A5:2 C#6:4 A5:2 D6:4 C#6:2 C6:4 G#5:2 A5:3 C#6:1 C6:2 C5:4 C#5:2 C#6:10 A5:2 C#6:4 A5:2 C#6:4 A5:2 E6:4 D#6:2 D6:4 A#5:2 D6:3 C#6:1 C6:2 C5:4 A5:2 F#5:12 F#5:6"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:194 F#4:3@55 A4:1@55 G#4:2@55 F#4:4@55 C#5:2@55 B4:6@55 G#4:6@55 F#4:3@55 A4:1@55 G#4:2@55 F4:4@55 G4:2@55 C#4:10@55 C#4:2@55 F#4:3@55 A4:1@55 G#4:2@55 F#4:4@55 C#5:2@55 E5:4@55 D#5:2@55 D5:4@55 A#4:2@55 D5:3@55 C#5:1@55 C5:2@55 C4:4@55 A4:2@55 F#4:10@55 A4:2@55 C#5:4@55 A4:2@55 C#5:4@55 A4:2@55 D5:4@55 C#5:2@55 C5:4@55 G#4:2@55 A4:3@55 C#5:1@55 C5:2@55 C4:4@55 C#4:2@55 C#5:10@55 A4:2@55 C#5:4@55 A4:2@55 C#5:4@55 A4:2@55 E5:4@55 D#5:2@55 D5:4@55 A#4:2@55 D5:3@55 C#5:1@55 C5:2@55 C4:4@55 A4:2@55 F#4:12@55 F#4+A4+C#5:6@80"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.85,
+     "pan": -0.15,
+     "notes": "R:2 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 D4:2@70 B4+D5:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 E4:2@70 A4+C#5:4@45 D4:2@70 F#4+A#4:4@45 D4:2@70 B4+D5:4@45 C4:2@70 F#4+A4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 D4:2@70 B4+D5:4@45 G#4:2@70 G#4+C5:4@45 F#4:2@70 A4+C#5:4@45 C4:2@70 F#4+A4:4@45 C#4:2@70 F4+G#4:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 E4:2@70 A4+C#5:4@45 D4:2@70 F#4+A#4:4@45 D4:2@70 B4+D5:4@45 C4:2@70 F#4+A4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 D4:2@70 B4+D5:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 E4:2@70 A4+C#5:4@45 D4:2@70 F#4+A#4:4@45 D4:2@70 B4+D5:4@45 C4:2@70 F#4+A4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 D4:2@70 B4+D5:4@45 G#4:2@70 G#4+C5:4@45 F#4:2@70 A4+C#5:4@45 C4:2@70 F#4+A4:4@45 C#4:2@70 F4+G#4:4@45 C#4:2@70 F4+G#4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 E4:2@70 A4+C#5:4@45 D4:2@70 F#4+A#4:4@45 D4:2@70 B4+D5:4@45 C4:2@70 F#4+A4:4@45 F#4:2@70 A4+C#5:4@45 F#4:2@70 A4+C#5:4@45 F#4:6@70"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.55,
+     "notes": "R:194 ft+c2:60@70 tl:2@50 tl:2@50 tl:2@55 tl:1@55 tl:1@60 tm:1@60 tm:1@65 th:1@70 th:85@75 tl:2@50 tl:2@50 tl:2@55 tl:1@55 tl:1@60 tm:1@60 tm:1@65 th:1@70 th:25@75 ft+c1:6@80"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Tetris (Korobeiniki)",
+   "author": "Traditional",
+   "bpm": 171.4286,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "B5:2 F#5:1 G5:1 A5:2 G5:1 F#5:1 E5:2 E5:1 G5:1 B5:2 A5:1 G5:1 F#5:3 G5:1 A5:2 B5:2 G5:2 E5:2 E5:5 A5:2 C6:1 E6:2 D6:1 C6:1 B5:3 G5:1 B5:2 A5:1 G5:1 F#5:2 F#5:1 G5:1 A5:2 B5:2 G5:2 E5:2 E5:4 B5:2@55 F#5:1@55 G5:1@55 A5:2@55 G5:1@55 F#5:1@55 E5:2@55 E5:1@55 G5:1@55 B5:2@55 A5:1@55 G5:1@55 F#5:3@55 G5:1@55 A5:2@55 B5:2@55 G5:2@55 E5:2@55 E5:5@55 A5:2@55 C6:1@55 E6:2@55 D6:1@55 C6:1@55 B5:3@55 G5:1@55 B5:2@55 A5:1@55 G5:1@55 F#5:2@55 F#5:1@55 G5:1@55 A5:2@55 B5:2@55 G5:2@55 E5:2@55 E5:4@55 E5:1@50 G5:1@50 B5:1@50 G5:1@50 E5:1@50 G5:1@50 B5:1@50 G5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 E5:1@50 G5:1@50 B5:1@50 G5:1@50 E5:1@50 G5:1@50 B5:1@50 G5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 E5:1@50 G5:1@50 B5:1@50 G5:1@50 E5:1@50 G5:1@50 B5:1@50 G5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 E5:1@50 G5:1@50 B5:1@50 G5:1@50 E5:1@50 G5:1@50 B5:1@50 G5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 D#5:1@50 F#5:1@50 B5:1@50 F#5:1@50 B5:2 F#5:1 G5:1 A5:2 G5:1 F#5:1 E5:2 E5:1 G5:1 B5:2 A5:1 G5:1 F#5:3 G5:1 A5:2 B5:2 G5:2 E5:2 E5:5 A5:2 C6:1 E6:2 D6:1 C6:1 B5:3 G5:1 B5:2 A5:1 G5:1 F#5:2 F#5:1 G5:1 A5:2 B5:2 G5:2 E5:2 E5:4 E6:8"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:64 B4:2 F#4:1 G4:1 A4:2 G4:1 F#4:1 E4:2 E4:1 G4:1 B4:2 A4:1 G4:1 F#4:3 G4:1 A4:2 B4:2 G4:2 E4:2 E4:5 A4:2 C5:1 E5:2 D5:1 C5:1 B4:3 G4:1 B4:2 A4:1 G4:1 F#4:2 F#4:1 G4:1 A4:2 B4:2 G4:2 E4:2 E4:4 B4:4 G4:4 A4:4 F#4:4 G4:4 E4:4 D#4:4 F#4:4 B4:4 G4:4 A4:4 F#4:4 G4:2 B4:2 E5:4 D#5:8 B4:2@80 F#4:1@80 G4:1@80 A4:2@80 G4:1@80 F#4:1@80 E4:2@80 E4:1@80 G4:1@80 B4:2@80 A4:1@80 G4:1@80 F#4:3@80 G4:1@80 A4:2@80 B4:2@80 G4:2@80 E4:2@80 E4:5@80 A4:2@80 C5:1@80 E5:2@80 D5:1@80 C5:1@80 B4:3@80 G4:1@80 B4:2@80 A4:1@80 G4:1@80 F#4:2@80 F#4:1@80 G4:1@80 A4:2@80 B4:2@80 G4:2@80 E4:2@80 E4:4@80 E4+B4+E5:8"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.8,
+     "pan": -0.15,
+     "notes": "F#4:2@80 B4+D5:2@55 F#4:2@75 B4+D5:2@50 E4:2@80 G4+B4:2@55 E4:2@75 G4+B4:2@50 F#4:2@80 B4+D5:2@55 F#4:2@75 B4+D5:2@50 E4:2@80 G4+B4:2@55 E4:2@75 G4+B4:2@50 C4:2@80 A4+C5:2@55 C4:2@75 A4+C5:2@50 D4:2@80 G4+B4:2@55 D4:2@75 G4+B4:2@50 F#4:2@80 B4+D5:2@55 F#4:2@75 B4+D5:2@50 E4:2@80 G4+B4:2@55 E4:2@75 G4+B4:2@50 F#4:4@70 F#4:4@60 E4:4@70 E4:4@60 F#4:4@70 F#4:4@60 E4:4@70 E4:4@60 C4:4@70 C4:4@60 D4:4@70 D4:4@60 F#4:4@70 F#4:4@60 E4:4@70 E4:4@60 E4:8@60 D#4:8@60 E4:8@60 D#4:8@60 E4:8@60 D#4:8@60 E4:8@60 D#4:8@60 F#4:4@75 F#4:4@70 E4:4@75 E4:4@70 F#4:4@75 F#4:4@70 E4:4@75 E4:4@70 C4:4@75 C4:4@70 D4:4@75 D4:4@70 F#4:4@75 F#4:4@70 E4:4@75 E4:4@70 E4:8@80"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 0.7,
+     "pan": -0.3,
+     "notes": "R:64 Bm:2 Bm:2 Bm:2 Bm:2 Em:2 Em:2 Em:2 Em:2 Bm:2 Bm:2 Bm:2 Bm:2 Em:2 Em:2 Em:2 Em:2 Am:2 Am:2 Am:2 Am:2 G:2 G:2 G:2 G:2 Bm:2 Bm:2 Bm:2 Bm:2 Em:2 Em:2 Em:2 Em:66 Bm:2 Bm:2 Bm:2 Bm:2 Em:2 Em:2 Em:2 Em:2 Bm:2 Bm:2 Bm:2 Bm:2 Em:2 Em:2 Em:2 Em:2 Am:2 Am:2 Am:2 Am:2 G:2 G:2 G:2 G:2 Bm:2 Bm:2 Bm:2 Bm:2 Em:2 Em:2 Em:2 Em:2 Em:8"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.6,
+     "notes": "R:64 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 s:1 s:57 s:1 s:1 th:1 th:1 tm:1 tm:1 ft:1 ft:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "He's a Pirate (Pirates of the Caribbean)",
+   "author": "Klaus Badelt",
+   "bpm": 171.4286,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "A4:1 C5:1 D5:2 D5:2 D5:1 E5:1 F5:2 F5:2 F5:1 G5:1 E5:2 E5:2 D5:1 C5:1 D5:4 A4:1 C5:1 D5:2 D5:2 D5:1 E5:1 F5:2 F5:2 F5:1 G5:1 E5:2 E5:2 D5:1 C5:1 D5:4 A4:1 C5:1 D5:2 D5:2 D5:1 F5:1 G5:2 G5:2 G5:1 A5:1 A#5:2 A#5:2 A5:1 G5:1 A5:2 D5:2 D5:1 E5:1 F5:2 F5:2 G5:2 A5:2 D5:2 D5:1 F5:1 E5:2 E5:2 F5:1 D5:1 E5:4 A4:1 C5:1 D5:2 D5:2 D5:1 E5:1 F5:2 F5:2 F5:1 G5:1 E5:2 E5:2 D5:1 C5:1 D5:4 A4:1 C5:1 D5:2 D5:2 D5:1 E5:1 F5:2 F5:2 F5:1 G5:1 E5:2 E5:2 D5:1 C5:1 D5:4 A4:1 C5:1 D5:2 D5:2 D5:1 F5:1 G5:2 G5:2 G5:1 A5:1 A#5:2 A#5:2 A5:1 G5:1 A5:2 D5:2 D5:1 E5:1 F5:2 F5:2 G5:2 A5:2 D5:2 D5:1 F5:1 E5:2 E5:2 D5:1 C5:1 D5:6 D4+F4+A4+D5:6"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:98 D6:2@55 D6:2@55 D6:1@55 E6:1@55 F6:2@55 F6:2@55 F6:1@55 G6:1@55 E6:2@55 E6:2@55 D6:1@55 C6:1@55 D6:4@55 A5:1@55 C6:1@55 D6:2@55 D6:2@55 D6:1@55 E6:1@55 F6:2@55 F6:2@55 F6:1@55 G6:1@55 E6:2@55 E6:2@55 D6:1@55 C6:1@55 D6:4@55 A5:1@55 C6:1@55 D6:2@55 D6:2@55 D6:1@55 F6:1@55 G6:2@55 G6:2@55 G6:1@55 A6:1@55 A#6:2@55 A#6:2@55 A6:1@55 G6:1@55 A6:2@55 D6:2@55 D6:1@55 E6:1@55 F6:2@55 F6:2@55 G6:2@55 A6:2@55 D6:2@55 D6:1@55 F6:1@55 E6:2@55 E6:2@55 D6:1@55 C6:1@55 D6:6@55 D6:6@70"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.8,
+     "pan": -0.15,
+     "notes": "R:2 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 C4:1@85 C4:1@40 C4:1@55 C4:1@80 C4:1@40 C4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 C4:1@85 C4:1@40 C4:1@55 C4:1@80 C4:1@40 C4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 G4:1@85 G4:1@40 G4:1@55 G4:1@80 G4:1@40 G4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 F4:1@85 F4:1@40 F4:1@55 F4:1@80 F4:1@40 F4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 C#4:1@85 C#4:1@40 C#4:1@55 C#4:1@80 C#4:1@40 C#4:1@55 C#4:1@85 C#4:1@40 C#4:1@55 C#4:1@80 C#4:1@40 C#4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 C4:1@85 C4:1@40 C4:1@55 C4:1@80 C4:1@40 C4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 C4:1@85 C4:1@40 C4:1@55 C4:1@80 C4:1@40 C4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 G4:1@85 G4:1@40 G4:1@55 G4:1@80 G4:1@40 G4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 F4:1@85 F4:1@40 F4:1@55 F4:1@80 F4:1@40 F4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:1@55 C#4:1@85 C#4:1@40 C#4:1@55 C#4:1@80 C#4:1@40 C#4:1@55 D4:1@85 D4:1@40 D4:1@55 D4:1@80 D4:1@40 D4:7@55"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.7,
+     "pan": 0.15,
+     "notes": "R:98 F4+A4:3@60 F4+A4:3@50 F4+A#4:3@60 F4+A#4:3@50 E4+G4:3@60 E4+G4:3@50 F4+A4:3@60 F4+A4:3@50 F4+A4:3@60 F4+A4:3@50 F4+A#4:3@60 F4+A#4:3@50 E4+G4:3@60 E4+G4:3@50 F4+A4:3@60 F4+A4:3@50 F4+A4:3@60 F4+A4:3@50 G4+A#4:3@60 G4+A#4:3@50 F4+A#4:3@60 F4+A#4:3@50 F4+A4:3@60 F4+A4:3@50 F4+A4:3@60 F4+A4:3@50 F4+A4:3@60 F4+A4:3@50 E4+A4:3@60 E4+A4:3@50 F4+A4:3@60 F4+A4:9@50"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.65,
+     "notes": "R:2 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 k:3 s:3 s:1 s:1 th:1 tm:1 ft:1 ft:1 k+c1:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 k+chh:1 chh:1 chh:1 s+chh:1 chh:1 chh:1 s:1 s:1 th:1 tm:1 ft:1 ft:1 k+c1:6"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "La Cucaracha",
+   "author": "Traditional",
+   "bpm": 200.0,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "G4:1 G4:1 G4:1 C5:3 E5:2 G4:1 G4:1 G4:1 C5:3 E5:5 C5:2 C5:1 B4:1 B4:1 A4:1 A4:1 G4:1 G4:5 G4:1 G4:1 G4:1 B4:3 D5:2 G4:1 G4:1 G4:1 B4:3 D5:5 G5:2 A5:1 G5:1 F5:1 E5:1 D5:2 C5:5 G4:1 G4:1 G4:1 C5:3 E5:2 G4:1 G4:1 G4:1 C5:3 E5:5 C5:2 C5:1 B4:1 B4:1 A4:1 A4:1 G4:1 G4:5 G4:1 G4:1 G4:1 B4:3 D5:2 G4:1 G4:1 G4:1 B4:3 D5:5 G5:2 A5:1 G5:1 F5:1 E5:1 D5:2 C5:8"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:67 C6:3 E6:2 G5:1 G5:1 G5:1 C6:3 E6:5 C6:2 C6:1 B5:1 B5:1 A5:1 A5:1 G5:1 G5:5 G5:1 G5:1 G5:1 B5:3 D6:2 G5:1 G5:1 G5:1 B5:3 D6:5 G6:2 A6:1 G6:1 F6:1 E6:1 D6:2 C6:8"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "R:3 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "R:67 C3:1 C3:2 C3:1 C3:2 C3:1 C3:1 C3:1 C3:2 C3:1 C3:2 C3:1 C3:1 G2:1 G2:2 G2:1 G2:2 G2:1 G2:1 G2:1 G2:2 G2:1 G2:2 G2:1 G2:1 G2:1 G2:2 G2:1 G2:2 G2:1 G2:1 G2:1 G2:2 G2:1 G2:2 G2:1 G2:1 G2:1 G2:2 G2:1 G2:2 G2:1 G2:1 C3:1 C3:2 C3:1 C3:2 C3:1 C3:1"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "R:3 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 s:1 s:1 th:1 th:1 tm:1 tm:1 ft:1 ft:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Ode to Joy",
+   "author": "Ludwig van Beethoven",
+   "bpm": 130.4348,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "E5:2 E5:2 F5:2 G5:2 G5:2 F5:2 E5:2 D5:2 C5:2 C5:2 D5:2 E5:2 E5:3 D5:1 D5:4 E5:2 E5:2 F5:2 G5:2 G5:2 F5:2 E5:2 D5:2 C5:2 C5:2 D5:2 E5:2 D5:3 C5:1 C5:4 D5:2 D5:2 E5:2 C5:2 D5:2 E5:1 F5:1 E5:2 C5:2 D5:2 E5:1 F5:1 E5:2 D5:2 C5:2 D5:2 G4:4 E5:2 E5:2 F5:2 G5:2 G5:2 F5:2 E5:2 D5:2 C5:2 C5:2 D5:2 E5:2 D5:3 C5:1 C5:4 E5:2 E5:2 F5:2 G5:2 G5:2 F5:2 E5:2 D5:2 C5:2 C5:2 D5:2 E5:2 E5:3 D5:1 D5:4 E5:2 E5:2 F5:2 G5:2 G5:2 F5:2 E5:2 D5:2 C5:2 C5:2 D5:2 E5:2 D5:3 C5:1 C5:4 D5:2 D5:2 E5:2 C5:2 D5:2 E5:1 F5:1 E5:2 C5:2 D5:2 E5:1 F5:1 E5:2 D5:2 C5:2 D5:2 G4:4 E5:2 E5:2 F5:2 G5:2 G5:2 F5:2 E5:2 D5:2 C5:2 C5:2 D5:2 E5:2 D5:3 C5:1 C5:4"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:128 E6:2 E6:2 F6:2 G6:2 G6:2 F6:2 E6:2 D6:2 C6:2 C6:2 D6:2 E6:2 E6:3 D6:1 D6:4 E6:2 E6:2 F6:2 G6:2 G6:2 F6:2 E6:2 D6:2 C6:2 C6:2 D6:2 E6:2 D6:3 C6:1 C6:4 D6:2 D6:2 E6:2 C6:2 D6:2 E6:1 F6:1 E6:2 C6:2 D6:2 E6:1 F6:1 E6:2 D6:2 C6:2 D6:2 G5:4 E6:2 E6:2 F6:2 G6:2 G6:2 F6:2 E6:2 D6:2 C6:2 C6:2 D6:2 E6:2 D6:3 C6:1 C6:4"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 C:2 C:2 G:2 G:2 C:2 C:2 G:2 G:2 C:2 C:2 G:2 G:2 C:2 C:2 D:2 D:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 C:2 C:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 C:2 C:2 G:2 G:2 C:2 C:2 G:2 G:2 C:2 C:2 G:2 G:2 C:2 C:2 D:2 D:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 C:2 C:2"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "R:128 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 D3:1 D3:1 D3:1 D3:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 s:1 s:1 th:1 th:1 tm:1 tm:1 ft:1 ft:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Jingle Bells",
+   "author": "James Lord Pierpont",
+   "bpm": 176.4706,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "B5:2 B5:2 B5:4 B5:2 B5:2 B5:4 B5:2 D6:2 G5:3 A5:1 B5:8 C6:2 C6:2 C6:3 C6:1 C6:2 B5:2 B5:2 B5:1 B5:1 B5:2 A5:2 A5:2 B5:2 A5:4 D6:4 B5:2 B5:2 B5:4 B5:2 B5:2 B5:4 B5:2 D6:2 G5:3 A5:1 B5:8 C6:2 C6:2 C6:3 C6:1 C6:2 B5:2 B5:2 B5:1 B5:1 D6:2 D6:2 C6:2 A5:2 G5:8 B5:2 B5:2 B5:4 B5:2 B5:2 B5:4 B5:2 D6:2 G5:3 A5:1 B5:8 C6:2 C6:2 C6:3 C6:1 C6:2 B5:2 B5:2 B5:1 B5:1 B5:2 A5:2 A5:2 B5:2 A5:4 D6:4 B5:2 B5:2 B5:4 B5:2 B5:2 B5:4 B5:2 D6:2 G5:3 A5:1 B5:8 C6:2 C6:2 C6:3 C6:1 C6:2 B5:2 B5:2 B5:1 B5:1 D6:2 D6:2 C6:2 A5:2 G5:8"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:2 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+C5+E5:4 G4+C5+E5:4 G4+B4+D5:4 G4+B4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+C5+E5:4 G4+C5+E5:4 G4+B4+D5:4 G4+B4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 G4+B4+D5:4 G4+B4+D5:2 B4:2 B4:2 B4:4 B4:2 B4:2 B4:4 B4:2 D5:2 G4:3 A4:1 B4:8 C5:2 C5:2 C5:3 C5:1 C5:2 B4:2 B4:2 B4:1 B4:1 B4:2 A4:2 A4:2 B4:2 A4:4 D5:4 B4:2 B4:2 B4:4 B4:2 B4:2 B4:4 B4:2 D5:2 G4:3 A4:1 B4:8 C5:2 C5:2 C5:3 C5:1 C5:2 B4:2 B4:2 B4:1 B4:1 D5:2 D5:2 C5:2 A4:2 G4:8"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "R:128 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 D:2 D:2 D:2 D:2 D:2 D:2 D:2 D:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 D:2 D:2 D:2 D:2 G:2 G:2 G:2 G:2"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 C3:4 C3:4 G2:4 G2:4 D3:4 D3:4 D3:4 D3:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 C3:4 C3:4 G2:4 G2:4 D3:4 D3:4 G2:4 G2:4 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 s:1 s:1 th:1 th:1 tm:1 tm:1 ft:1 ft:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Twinkle, Twinkle, Little Star",
+   "author": "Traditional",
+   "bpm": 136.3636,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "G5:2 G5:2 D6:2 D6:2 E6:2 E6:2 D6:4 C6:2 C6:2 B5:2 B5:2 A5:2 A5:2 G5:4 D6:2 D6:2 C6:2 C6:2 B5:2 B5:2 A5:4 D6:2 D6:2 C6:2 C6:2 B5:2 B5:2 A5:4 G5:2 G5:2 D6:2 D6:2 E6:2 E6:2 D6:4 C6:2 C6:2 B5:2 B5:2 A5:2 A5:2 G5:4 G5:1 B5:1 D6:1 B5:1 G5:1 B5:1 D6:1 B5:1 E5:1 G5:1 C6:1 G5:1 G5:1 B5:1 D6:1 B5:1 E5:1 G5:1 C6:1 G5:1 G5:1 B5:1 D6:1 B5:1 F#5:1 A5:1 D6:1 A5:1 G5:1 B5:1 D6:1 B5:1 G5:1 B5:1 D6:1 B5:1 E5:1 G5:1 C6:1 G5:1 G5:1 B5:1 D6:1 B5:1 F#5:1 A5:1 D6:1 A5:1 G5:1 B5:1 D6:1 B5:1 E5:1 G5:1 C6:1 G5:1 G5:1 B5:1 D6:1 B5:1 F#5:1 A5:1 D6:1 A5:1 G5:1 B5:1 D6:1 B5:1 G5:1 B5:1 D6:1 B5:1 E5:1 G5:1 C6:1 G5:1 G5:1 B5:1 D6:1 B5:1 E5:1 G5:1 C6:1 G5:1 G5:1 B5:1 D6:1 B5:1 F#5:1 A5:1 D6:1 A5:1 G5:1 B5:1 D6:1 B5:1"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "G4:1 B4:1 D5:1 B4:1 G4:1 B4:1 D5:1 B4:1 E4:1 G4:1 C5:1 G4:1 G4:1 B4:1 D5:1 B4:1 E4:1 G4:1 C5:1 G4:1 G4:1 B4:1 D5:1 B4:1 F#4:1 A4:1 D5:1 A4:1 G4:1 B4:1 D5:1 B4:1 G4:1 B4:1 D5:1 B4:1 E4:1 G4:1 C5:1 G4:1 G4:1 B4:1 D5:1 B4:1 F#4:1 A4:1 D5:1 A4:1 G4:1 B4:1 D5:1 B4:1 E4:1 G4:1 C5:1 G4:1 G4:1 B4:1 D5:1 B4:1 F#4:1 A4:1 D5:1 A4:1 G4:1 B4:1 D5:1 B4:1 G4:1 B4:1 D5:1 B4:1 E4:1 G4:1 C5:1 G4:1 G4:1 B4:1 D5:1 B4:1 E4:1 G4:1 C5:1 G4:1 G4:1 B4:1 D5:1 B4:1 F#4:1 A4:1 D5:1 A4:1 G4:1 B4:1 D5:1 B4:1 G4:2 G4:2 D5:2 D5:2 E5:2 E5:2 D5:4 C5:2 C5:2 B4:2 B4:2 A4:2 A4:2 G4:4 D5:2 D5:2 C5:2 C5:2 B4:2 B4:2 A4:4 D5:2 D5:2 C5:2 C5:2 B4:2 B4:2 A4:4 G4:2 G4:2 D5:2 D5:2 E5:2 E5:2 D5:4 C5:2 C5:2 B4:2 B4:2 A4:2 A4:2 G4:4"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "G:4 G:4 C:4 G:4 C:4 G:4 D:4 G:4 G:4 C:4 G:4 D:4 G:4 C:4 G:4 D:4 G:4 G:4 C:4 G:4 C:4 G:4 D:4 G:4 G:4 G:4 C:4 G:4 C:4 G:4 D:4 G:4 G:4 C:4 G:4 D:4 G:4 C:4 G:4 D:4 G:4 G:4 C:4 G:4 C:4 G:4 D:4 G:4"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "R:96 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Frère Jacques (round)",
+   "author": "Traditional",
+   "bpm": 150.0,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "C5:2 D5:2 E5:2 C5:2 C5:2 D5:2 E5:2 C5:2 E5:2 F5:2 G5:4 E5:2 F5:2 G5:4 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 C5:2 G4:2 C5:4 C5:2 G4:2 C5:4 C5:2 D5:2 E5:2 C5:2 C5:2 D5:2 E5:2 C5:2 E5:2 F5:2 G5:4 E5:2 F5:2 G5:4 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 C5:2 G4:2 C5:4 C5:2 G4:2 C5:36"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:16 C6:2 D6:2 E6:2 C6:2 C6:2 D6:2 E6:2 C6:2 E6:2 F6:2 G6:4 E6:2 F6:2 G6:4 G6:1 A6:1 G6:1 F6:1 E6:2 C6:2 G6:1 A6:1 G6:1 F6:1 E6:2 C6:2 C6:2 G5:2 C6:4 C6:2 G5:2 C6:4 C6:2 D6:2 E6:2 C6:2 C6:2 D6:2 E6:2 C6:2 E6:2 F6:2 G6:4 E6:2 F6:2 G6:4 G6:1 A6:1 G6:1 F6:1 E6:2 C6:2 G6:1 A6:1 G6:1 F6:1 E6:2 C6:2 C6:2 G5:2 C6:4 C6:2 G5:2 C6:20"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:32 C5:2 D5:2 E5:2 C5:2 C5:2 D5:2 E5:2 C5:2 E5:2 F5:2 G5:4 E5:2 F5:2 G5:4 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 C5:2 G4:2 C5:4 C5:2 G4:2 C5:4 C5:2 D5:2 E5:2 C5:2 C5:2 D5:2 E5:2 C5:2 E5:2 F5:2 G5:4 E5:2 F5:2 G5:4 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 G5:1 A5:1 G5:1 F5:1 E5:2 C5:2 C5:2 G4:2 C5:4 C5:2 G4:2 C5:4"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2 C:2"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "R:32 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:8"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "R:32 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 s:1 s:1 th:1 th:1 tm:1 tm:1 ft:1 ft:1 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Happy Birthday",
+   "author": "Mildred and Patty Hill",
+   "bpm": 136.3636,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 3,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "D4:3 D4:1 E4:4 D4:4 G4:4 F#4:8 D4:3 D4:1 E4:4 D4:4 A4:4 G4:8 D4:3 D4:1 D5:4 B4:4 G4:4 F#4:4 E4:4 C5:3 C5:1 B4:4 G4:4 A4:4 G4:8 D4:3 D4:1 E4:4 D4:4 G4:4 F#4:8 D4:3 D4:1 E4:4 D4:4 A4:4 G4:8 D4:3 D4:1 D5:4 B4:4 G4:4 F#4:4 E4:4 C5:3 C5:1 B4:4 G4:4 A4:4 G4:12"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:100 E5:4 D5:4 G5:4 F#5:8 D5:3 D5:1 E5:4 D5:4 A5:4 G5:8 D5:3 D5:1 D6:4 B5:4 G5:4 F#5:4 E5:4 C6:3 C6:1 B5:4 G5:4 A5:4 G5:12"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "R:8 G:4 G:8 D:4 D:8 D:4 D:8 G:4 G:8 G:4 G:8 Am:4 Am:8 G:4 G:8 G:4 G:8 G:4 G:8 D:4 D:8 D:4 D:8 G:4 G:8 G:4 G:8 Am:4 Am:8 G:4 G:8 G:4 G:4"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "R:4 G2:12 D3:12 D3:12 G2:12 G2:12 A2:12 G2:12 G2:12 G2:12 D3:12 D3:12 G2:12 G2:12 A2:12 G2:12 G2:12"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "R:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k:4 chh:4 chh:4 k+c1:12"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Für Elise",
+   "author": "Ludwig van Beethoven",
+   "bpm": 107.1429,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 3,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "E5:1 D#5:1 E5:1 D#5:1 E5:1 B4:1 D5:1 C5:1 A4:3 C4:1 E4:1 A4:1 B4:3 E4:1 G#4:1 B4:1 C5:3 E4:1 E5:1 D#5:1 E5:1 D#5:1 E5:1 B4:1 D5:1 C5:1 A4:3 C4:1 E4:1 A4:1 B4:3 E4:1 C5:1 B4:1 A4:4 E5:1 D#5:1 E5:1 D#5:1 E5:1 B4:1 D5:1 C5:1 A4:3 C4:1 E4:1 A4:1 B4:3 E4:1 G#4:1 B4:1 C5:3 E4:1 E5:1 D#5:1 E5:1 D#5:1 E5:1 B4:1 D5:1 C5:1 A4:3 C4:1 E4:1 A4:1 B4:3 E4:1 C5:1 B4:1 A4:6"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:50 E6:1 D#6:1 E6:1 B5:1 D6:1 C6:1 A5:3 C5:1 E5:1 A5:1 B5:3 E5:1 G#5:1 B5:1 C6:3 E5:1 E6:1 D#6:1 E6:1 D#6:1 E6:1 B5:1 D6:1 C6:1 A5:3 C5:1 E5:1 A5:1 B5:3 E5:1 C6:1 B5:1 A5:6"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "R:14 E2:24 E2:24 E2:24 E2:12"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Canon in D",
+   "author": "Johann Pachelbel",
+   "bpm": 125.0,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "G4:4 D4:4 E4:4 B4:4 C5:4 G4:4 C5:4 D5:4 G4:4 D4:4 E4:4 B4:4 C5:4 G4:4 C5:4 D5:4 G4:4 D4:4 E4:4 B4:4 C5:4 G4:4 C5:4 D5:4 G4:4 D4:4 E4:4 B4:4 C5:4 G4:4 C5:4 D5:4 G4:4 D4:4 E4:4 B4:4 C5:4 G4:4 C5:4 D5:4 G4+B4+D5:8"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:32 B5:4 A5:4 G5:4 F#5:4 E5:4 D5:4 E5:4 F#5:4 G5:4 F#5:4 E5:4 D5:4 C5:4 B4:4 C5:4 A4:4 G4:2 B4:2 D5:2 C5:2 B4:2 G4:2 B4:2 A4:2 G4:2 E4:2 G4:2 D4:2 C4:2 E4:2 D4:2 C4:2 B5:4 A5:4 G5:4 F#5:4 E5:4 D5:4 E5:4 F#5:12"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:64 B6:4 A6:4 G6:4 F#6:4 E6:4 D6:4 E6:4 F#6:4 G6:4 F#6:4 E6:4 D6:4 C6:4 B5:4 C6:4 A5:4 G5:2 B5:2 D6:2 C6:2 B5:2 G5:2 B5:2 A5:2 G5:2 E5:2 G5:2 D5:2 C5:2 E5:2 D5:2 C5:2 G6:8"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "G:2 G:2 D:2 D:2 Em:2 Em:2 Bm:2 Bm:2 C:2 C:2 G:2 G:2 C:2 C:2 D:2 D:2 G:2 G:2 D:2 D:2 Em:2 Em:2 Bm:2 Bm:2 C:2 C:2 G:2 G:2 C:2 C:2 D:2 D:2 G:2 G:2 D:2 D:2 Em:2 Em:2 Bm:2 Bm:2 C:2 C:2 G:2 G:2 C:2 C:2 D:2 D:2 G:2 G:2 D:2 D:2 Em:2 Em:2 Bm:2 Bm:2 C:2 C:2 G:2 G:2 C:2 C:2 D:2 D:2 G:2 G:2 D:2 D:2 Em:2 Em:2 Bm:2 Bm:2 C:2 C:2 G:2 G:2 C:2 C:2 D:2 D:2 G:8"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "R:128 G2:1 G2:1 G2:1 G2:1 D3:1 D3:1 D3:1 D3:1 G2:1 G2:1 G2:1 G2:1 D3:1 D3:1 D3:1 D3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 D3:1 D3:1 D3:1 D3:1 G2:8"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "R:96 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k:2 chh:2 s:2 chh:2 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 s:1 s:1 th:1 th:1 tm:1 tm:1 ft:1 ft:1 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "When the Saints Go Marching In",
+   "author": "Traditional",
+   "bpm": 200.0,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:2 G4:2 B4:2 C5:2 D5:10 G4:2 B4:2 C5:2 D5:10 G4:2 B4:2 C5:2 D5:4 B4:4 G4:4 B4:4 A4:10 B4:2 B4:2 A4:2 G4:6 G4:2 B4:2 D5:4 D5:2 C5:10 B4:2 C5:2 D5:2 B4:4 G4:4 A4:8 G4:10 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+C5+E5:4 G4+C5+E5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 G4+B4+D5:4 F#4+A4+D5:4 F#4+A4+D5:4 G4+B4+D5:4 G4+B4+D5:2"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:130 G5:2 B5:2 C6:2 D6:10 G5:2 B5:2 C6:2 D6:10 G5:2 B5:2 C6:2 D6:4 B5:4 G5:4 B5:4 A5:10 B5:2 B5:2 A5:2 G5:6 G5:2 B5:2 D6:4 D6:2 C6:10 B5:2 C6:2 D6:2 B5:4 G5:4 A5:8 G5:8"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 D:2 D:2 D:2 D:2 D:2 D:2 D:2 D:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 D:2 D:2 D:2 D:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 D:2 D:2 D:2 D:2 D:2 D:2 D:2 D:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 C:2 C:2 C:2 C:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 G:2 D:2 D:2 D:2 D:2 G:2 G:2 G:2 G:2"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 G2:4 D3:4 D3:4 D3:4 D3:4 G2:4 G2:4 G2:4 G2:4 C3:4 C3:4 G2:4 G2:4 G2:4 G2:4 D3:4 D3:4 G2:4 G2:4 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 C3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 D3:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1 G2:1"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 k:2 s+chh:2 s:1 s:1 th:1 th:1 tm:1 tm:1 ft:1 ft:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+chh:1 chh:1 s+chh:1 chh:1 k+chh:1 k+chh:1 s+chh:1 chh:1 k+c1:8"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Instrument Test",
+   "author": "IsaClient",
+   "bpm": 150.0,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "C5:1 E5:1 G5:1 C6:39"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "notes": "R:6 C6:1 E6:1 G6:1 C7:33"
+    },
+    {
+     "instrument": "axe",
+     "volume": 1.0,
+     "notes": "R:12 C3:1 E3:1 G3:1 C4:27"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 1.0,
+     "notes": "R:18 G:2 Am:2 Bm:2 C:2 D:2 Em:14"
+    },
+    {
+     "instrument": "drums",
+     "volume": 1.0,
+     "notes": "R:30 k:1 tl:1 tm:1 th:1 s:1 ft:1 chh:1 hh:1 c1:2 c2:2"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Somebody That I Used to Know",
+   "author": "Gotye",
+   "bpm": 117.1875,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 0.9,
+     "pan": 0.15,
+     "notes": "R:4 F5:3 F5:1 C5:4 G5:4 G5:4 A5:2 A#5:1 C6:3 A5:2 G5:8 F5:4 F5:4 E5:4 E5:4 D5:4 D5:4 C5:8 C5:4 C5:4 G5:4 G5:4 A5:2 A#5:2 C6:2 A5:2 G5:8 D5:4 D5:8 E5:4 D5:4 D5:7 G5:205 C6:4 C6:1 A5:3 G5:6 D5:50 C6:6 A5:2 G5:5 G5:27 F5:3 F5:1 C5:4 G5:4 G5:4 A5:2 A#5:1 C6:3 A5:2 G5:8 F5:4 F5:4 E5:4 E5:4 D5:4 D5:4 C5:20"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.7,
+     "pan": -0.15,
+     "notes": "E4+G4:2@62 C4:2@45 D4:3@62 D4:1@45 D4+F4:1@62 D4:3@45 C4:4@62 C4+E4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:2@62 C4+G4:2@45 D4+G4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:1@62 C4:1@45 C4+G4:2@45 D4:2@62 D4:2@45 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:2@62 C4+G4:2@45 D4:2@62 D4:2@45 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:1@62 C4:1@45 C4+G4:2@45 D4:2@62 D4:2@45 D4+F4:2@62 D4:1@45 C4:1@45 C4:4@62 C4+E4:2@62 C4:1@45 D4+G4:4@45 D4+F4:3@45 D4:1@45 C4:5@45 C4+E4:2@62 C4+G4:1@45 D4:1@45 G4:3@62 D4+F4:2@45 D4+A4:2@45 C4:5@45 E4+G4:2@62 C4+G4:1@45 D4:5@45 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:2@62 C4:1@45 D4:2@45 D4:3@45 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:2@62 C4+G4:2@45 D4:2@62 G4:2@45 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:2@62 C4+E4:2@45 D4:4@62 D4+F4:1@62 D4:1@45 D4:1@45 C4:1@45 C4:3@62 C4:1@45 E4+G4:2@62 C4+G4:2@45 D4:2@62 D4:2@45 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:1@62 C4:1@45 C4+G4:2@45 D4:2@62 D4:2@45 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:2@62 C4+E4:2@45 D4:3@62 D4+F4:1@45 D4+A4:2@62 D4:2@45 C4:3@62 C4+G4:1@45 E4+G4:2@62 C4+G4:2@45 D4:3@62 F4:1@45 D4+F4:2@62 D4:2@45 C4:3@62 C4+E4:2@45 C4+E4:1@45 E4+G4:1@45 D4:4@45 D4:1@45 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:1@62 C4:2@45 D4:5@45 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:1@45 C4:1@45 C4:3@62 E4:1@45 C4+E4:1@62 C4:1@45 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:3@62 E4:1@45 C4+E4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4+A4:2@45 C4:4@62 E4+G4:2@62 C4:2@45 D4:1@62 D4:1@45 D4:1@45 D4+F4:2@45 D4:3@45 C4:3@62 C4+G4:1@45 E4:2@62 C4+G4:1@45 D4:4@45 D4+F4:3@45 D4+A4:1@45 C4:4@45 G4:1@45 E4+G4:2@62 C4:2@45 D4:3@62 D4:1@45 D4+F4:1@62 D4:3@45 C4:4@62 C4+E4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 E4+G4:2@62 C4+G4:2@45 D4+G4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 C4+E4:2@62 C4+G4:2@45 D4:4@62 D4+F4:2@62 D4:2@45 C4:4@62 D4:16@60"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:134 A5:2 A5:2 A5:2 G5:2 G5:2 G5:2 G5:2 C6:4 C6:2 A5:2 G5:4 G5:2 A5:5 A5:16 F5:2 D5:15 A5:2 A5:2 G5:2 G5:2 G5:2 G5:1 C6:5 C6:2 A5:2 A5:4 G5:3 G5:5 F5:2 F5:2 G5:2 F5:4 E5:2 A5:4 D5:2 D5:2 D5:6 D5:4 D5:2 A5:2 A5:2 G5:2 G5:2 G5:2 G5:2 C6:4 C6:4 C6:4 C5:2 E5:2 D5:4 D5:4 D5:32 C6:4@50 C6:1@50 A5:3@50 G5:6@50 D5:50@50 C6:6@50 A5:2@50 G5:5@50 G5:87@50 D5+F5+A5:16@75"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.55,
+     "notes": "R:128 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k:4@50 s:4@35 k:2@45 k:2@40 s:4@35 k+chh:2@60 chh:2@35 s+chh:2@55 chh:2@35 k+chh:2@55 k+chh:2@50 s+chh:2@55 chh:2@35 k+chh:2@60 chh:2@35 s+chh:2@55 chh:2@35 k+chh:2@55 k+chh:2@50 s+chh:2@55 chh:2@35 k+chh:2@60 chh:2@35 s+chh:2@55 chh:2@35 k+chh:2@55 k+chh:2@50 s+chh:2@55 chh:2@35 k+chh:2@60 chh:2@35 s+chh:2@55 chh:2@35 k+chh:2@55 k+chh:2@50 s+chh:2@55 chh:2@35 k+chh:2@60 chh:2@35 s+chh:2@55 chh:2@35 k+chh:2@55 k+chh:2@50 s+chh:2@55 chh:2@35 k+chh:2@60 chh:2@35 s+chh:2@55 chh:2@35 k+chh:2@55 k+chh:2@50 s+chh:2@55 chh:2@35 k+chh:2@60 chh:2@35 s+chh:2@55 chh:2@35 k+chh:2@55 k+chh:2@50 s+chh:2@55 chh:2@35 s:1@50 s:1@50 s:1@55 s:1@60 th:2@60 th:2@60 tm:2@65 tm:2@65 ft:2@70 ft:66@75 k+c2:16@55"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Alors on danse",
+   "author": "Stromae",
+   "bpm": 117.1875,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5:4 G#5:4 G#5:4 G#5:2 E5:3 A5:3 D#5:4 D#5:3 D#5:5 C#5+E5+G#5:16@80"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.7,
+     "pan": -0.15,
+     "notes": "C#4:1@50 C#4:2@36 G#4:1@36 G#4:1@50 G#4:3@36 G#4:3@50 G#4:1@36 G#4:1@50 E4:1@36 E4:2@36 A4:1@50 A4:1@36 E4:1@36 D#4:1@36 D#4:1@50 D#4:2@36 D#4:1@36 D#4:1@50 D#4:2@36 D#4:2@36 G#4:1@36 G#4:2@36 C#4:1@50 C#4:2@36 G#4:1@36 G#4:1@50 G#4:3@36 G#4:3@50 G#4:1@36 G#4:1@50 E4:1@36 E4:2@36 A4:1@50 A4:1@36 E4:1@36 D#4:1@36 D#4:1@50 D#4:2@36 D#4:1@36 D#4:1@50 D#4:2@36 D#4:2@36 G#4:1@36 G#4:2@36 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:1@43 C#4:2@32 G#4:1@32 G#4:1@43 G#4:3@32 G#4:3@43 G#4:1@32 G#4:1@43 E4:1@32 E4:2@32 A4:1@43 A4:1@32 E4:1@32 D#4:1@32 D#4:1@43 D#4:2@32 D#4:1@32 D#4:1@43 D#4:2@32 D#4:2@32 G#4:1@32 G#4:2@32 C#4:1@43 C#4:2@32 G#4:1@32 G#4:1@43 G#4:3@32 G#4:3@43 G#4:1@32 G#4:1@43 E4:1@32 E4:2@32 A4:1@43 A4:1@32 E4:1@32 D#4:1@32 D#4:1@43 D#4:2@32 D#4:1@32 D#4:1@43 D#4:2@32 D#4:2@32 G#4:1@32 G#4:2@32 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:1@62 C#4:2@45 G#4:1@45 G#4:1@62 G#4:3@45 G#4:3@62 G#4:1@45 G#4:1@62 E4:1@45 E4:2@45 A4:1@62 A4:1@45 E4:1@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:1@45 D#4:1@62 D#4:2@45 D#4:2@45 G#4:1@45 G#4:2@45 C#4:16@60"
+    },
+    {
+     "instrument": "bell",
+     "volume": 0.9,
+     "pan": 0.15,
+     "notes": "R:66 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:5 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:5 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:5 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:7 E6:5 E6:3 E6:14 D#6:2 C#6:2 E6:6 E6:5 E6:3 E6:14 D#6:2 C#6:2 E6:4 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:5 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:5 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:5 E5:2 E5:2 E5:1 E5:1 E5:2 E5:2 E5:1 E5:1 E5:4 E5:2 F#5:2 D#5:3 D#5:2 D#5:1 D#5:1 E5:19"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.65,
+     "notes": "R:64 k+c1:2@85 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 s:1@50 s:1@50 s:1@55 s:1@60 th:2@60 th:2@60 tm:2@65 tm:2@65 ft:2@70 ft:66@75 k+c1:2@85 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k:2@80 chh:2@40 k+s:2@75 chh:2@40 k+c1:16@80"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "La Comparsa",
+   "author": "Ernesto Lecuona",
+   "bpm": 171.4286,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "pan": 0.15,
+     "notes": "R:34 G5:12 F#5:2 G5:2 E5:2 E5:7 E5:3 E5:4 D6:4 D6:8 C6:2 B5:1 C6:2 A5:7 A5:1 C6:3 C6:4 G5:12@40 F#5:2@40 G5:2@40 E5:2@40 E5:7@40 E5:3@40 E5:4@40 D6:4@40 D6:8@40 C6:2@40 B5:1@40 C6:2@40 A5:7@40 A5:1@40 C6:3@40 C6:2@40 A5:2@40 F#5:2@40 D#5:4@40 E5:10@40 G5:12 F#5:2 G5:2 E5:2 E5:7 E5:3 E5:4 D6:4 D6:8 C6:2 B5:1 C6:2 A5:7 A5:1 C6:3 C6:2 A5:2 F#5:2 D#5:4 E5:8 E6:8@55"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:98 G4:12 F#4:2 G4:2 E4:2 E4:7 E4:3 E4:4 D5:4 D5:8 C5:2 B4:1 C5:2 A4:7 A4:1 C5:3 C5:2 A4:2 F#4:2 D#4:4 E4:10 G4:12@55 F#4:2@55 G4:2@55 E4:2@55 E4:7@55 E4:3@55 E4:4@55 D5:4@55 D5:8@55 C5:2@55 B4:1@55 C5:2@55 A4:7@55 A4:1@55 C5:3@55 C5:2@55 A4:2@55 F#4:2@55 D#4:4@55 E4:8@55 E4+G4+B4:8@75"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.8,
+     "pan": -0.15,
+     "notes": "E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G#4:2@45 D5:2@40 E4:3@60 B4:1@40 G#4:2@45 D5:2@40 C4:3@60 A4:1@40 E4:2@45 A4:2@40 C4:3@60 A4:1@40 E4:2@45 A4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G#4:2@45 D5:2@40 E4:3@60 B4:1@40 G#4:2@45 D5:2@40 C4:3@60 A4:1@40 E4:2@45 A4:2@40 C4:3@60 A4:1@40 E4:2@45 A4:2@40 B4:3@60 F#4:1@40 D#4:2@45 A4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4:3@60 B4:1@40 G#4:2@45 D5:2@40 E4:3@60 B4:1@40 G#4:2@45 D5:2@40 C4:3@60 A4:1@40 E4:2@45 A4:2@40 C4:3@60 A4:1@40 E4:2@45 A4:2@40 B4:3@60 F#4:1@40 D#4:2@45 A4:2@40 E4:3@60 B4:1@40 G4:2@45 B4:2@40 E4+G4+B4:8@55"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 0.55,
+     "pan": -0.3,
+     "notes": "R:96 Em:8@40 Em:8@40 Em:8@40 Em:24@40 Am:8@40 Am:16@40 Em:8@40 Em:8@40 Em:8@40 Em:8@40 Em:24@40 Am:8@40 Am:16@40 Em:8@40 Em:8@45"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.5,
+     "notes": "R:176 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k:3@45 chh:1@30 s:2@35 chh:2@30 k+c2:8@50"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "For the Damaged Coda",
+   "author": "Blonde Redhead",
+   "bpm": 146.3415,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "A#5:2 F5:2 A#5:2 F5:2 G#5:2 F5:2 G#5:2 F5:2 G5:2 F5:2 G5:2 D5:2 D#5:4 C5:2 C5:2 A#5:4 G#5:4 G5:4 G#5:4 G5:4 F5:2 D#5:2 G5:6 C6:2 A#5:4 G#5:4 G5:4 G#5:4 G5:4 F5:2 D#5:6 G5:4 A#5:4 G#5:4 G5:4 G#5:4 G5:4 F5:2 D#5:2 G5:6 C6:2 A#5:4 G#5:4 G5:4 G#5:4 G5:4 F5:2 D#5:6 G5:4 D5:4@50 F5:2@50 G#4:2@50 D#5:4@50 F5:4@50 D5:4@50 F4:2@50 D#5:8@50 D#5:2@50 D5:4@50 F5:4@50 D#5:4@50 G#4:4@50 G4:2@50 G4:2@50 F4:2@50 D#4:2@50 G4:2@50 C5:2@50 G5:2@50 D#4:2@50 F5:2@50 F5:2@50 G5:2@50 D5:4@50 C5:2@50 G5:2@50 D#4:2@50 F5:2@50 F5:2@50 G5:2@50 D#5:2@50 G4:2@50 C5:2@50 G5:2@50 C5:2@50 F5:2@50 F5:2@50 G5:2@50 G5:3@50 C5:2@50 G5:2@50 D5:1@50 G5:1@50 D#5:1@50 G4:16@50 A#5:4 G#5:4 G5:4 G#5:4 G5:4 F5:2 D#5:2 G5:6 C6:2 A#5:4 G#5:4 G5:4 G#5:4 G5:4 F5:2 D#5:6 G5:4 C5+D#5+G5:16@80"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.7,
+     "pan": -0.15,
+     "notes": "C#4+A#4:4@62 C#4+A#4:4@62 C4+G#4:2@62 G#4:2@45 G#4:4@62 D4+G4:4@62 G4:2@62 D4:2@45 D#4:4@62 G#4:2@62 G#4:2@45 C4+D4:2@62 F4:1@45 F4:1@45 D4+F4:2@62 F4:2@45 D#4+A#4:2@62 G4:2@45 D#4+A#4:2@62 G4:2@45 G4+B4:2@62 D4+B4:2@45 G4+B4:2@62 D4+B4:1@45 D4:1@45 C4+G4:2@62 D#4:2@45 C4+D#4:2@62 C4+D#4:1@45 C4+D#4:1@45 C4+D4:2@62 F4:2@45 D4+F4:2@62 F4:2@45 D#4+A#4:2@62 G4:2@45 D#4+A#4:2@62 G4:2@45 G4+B4:2@62 D4:2@45 G4+B4:2@62 D4+B4:2@45 C4+D4:2@62 C4:2@45 C4:2@62 C4:1@45 C4:1@45 D4:2@62 D4:2@45 D4+F4:1@62 F4:1@45 D4+F4:2@45 D#4:2@62 D#4:2@45 D#4+G4:2@62 D#4:1@45 D#4:1@45 B4:2@62 B4:1@45 B4:1@45 D4+G4:2@62 B4:1@45 B4:1@45 C4:1@62 C4:1@45 C4:2@45 C4+D#4:2@62 C4:2@45 D4:2@62 D4:2@45 D4+F4:1@62 F4:1@45 D4+F4:2@45 D#4:2@62 D#4:2@45 D#4+G4:2@62 D#4:2@45 B4:2@62 B4:2@45 D4+G4:1@62 B4:1@45 D4+B4:1@45 G4:1@45 C4:1@62 C4:1@45 C4:2@45 C4:1@62 C4:2@45 C4:1@45 D4:2@62 D4:2@45 F4+A#4:1@62 F4:1@45 D4+F4:2@45 D#4+A#4:2@62 D#4:2@45 G4+A#4:1@62 D#4:1@45 D#4:2@45 G4+B4:2@62 D#4+B4:2@45 D4+G4:1@62 D4:1@45 D4+B4:2@45 C4+G4:2@62 C4:2@45 C4+D#4:2@62 C4+D#4:1@45 C4:1@45 D4:2@62 D4:2@45 F4+A#4:1@62 F4+A#4:1@45 D4+F4:2@45 D#4:2@62 D#4:1@45 D#4:1@45 G4+A#4:1@62 D#4:1@45 D#4:2@45 G4+B4:2@62 D#4+B4:2@45 D4+G4:1@62 D4:1@45 D4+G4:2@45 C4+D4:1@62 C4:1@45 C4:1@45 C4:1@45 C4+G4:2@62 C4:2@45 D4:2@62 D4:2@45 D4:2@62 D4:2@45 D#4:2@62 D#4:4@45 D#4:2@45 B4:5@62 B4:3@45 C4+G4:1@62 C4:1@45 C4:2@45 C4+G4:4@62 D4:2@62 D4:2@45 D4:2@62 D4:2@45 D#4:2@62 D#4:4@45 D#4:2@45 G4+B4:2@62 D4:2@45 G4+B4:2@62 D4+B4:2@45 C4+D4:2@62 C4:2@45 C4:2@62 C4:1@45 C4:1@45 D4:2@62 D4:2@45 D4+F4:1@62 F4:1@45 D4+F4:2@45 D#4:2@62 D#4:2@45 D#4+G4:2@62 D#4:1@45 D#4:1@45 B4:2@62 B4:1@45 B4:1@45 D4+G4:2@62 B4:1@45 B4:1@45 C4:1@62 C4:1@45 C4:2@45 C4+D#4:2@62 C4:2@45 D4:2@62 D4:2@45 D4+F4:1@62 F4:1@45 D4+F4:2@45 D#4:2@62 D#4:2@45 D#4+G4:2@62 D#4:2@45 B4:2@62 B4:2@45 D4+G4:1@62 B4:1@45 D4+B4:1@45 G4:1@45 C4:1@62 C4:1@45 C4:2@45 C4:1@62 C4:2@45 C4:1@45 C4+G4:16@60"
+    },
+    {
+     "instrument": "bell",
+     "volume": 0.9,
+     "pan": 0.15,
+     "notes": "R:160 D6:4 F6:2 G#5:2 D#6:4 F6:4 D6:4 F5:2 D#6:8 D#6:2 D6:4 F6:4 D#6:4 G#5:4 G5:2 G5:2 F5:2 D#5:2 G5:2 C6:2 G6:2 D#5:2 F6:2 F6:2 G6:2 D6:4 C6:2 G6:2 D#5:2 F6:2 F6:2 G6:2 D#6:2 G5:2 C6:2 G6:2 C6:2 F6:2 F6:2 G6:2 G6:3 C6:2 G6:2 D6:1 G6:1 D#6:1 G5:16 A#6:4@40 G#6:4@40 G6:4@40 G#6:4@40 G6:4@40 F6:2@40 D#6:2@40 G6:6@40 C7:2@40 A#6:4@40 G#6:4@40 G6:4@40 G#6:4@40 G6:4@40 F6:2@40 D#6:6@40 G6:4@40 C6:16@45"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.5,
+     "notes": "R:160 c2:208@40"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "The Godfather (Love Theme)",
+   "author": "Nino Rota",
+   "bpm": 111.1111,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "B4:2 E5:2 G5:2 F#5:2 E5:2 G5:2 E5:2 F#5:2 E5:2 C5:2 D5:2 B4:4 B4:6 B4:2 E5:2 G5:2 F#5:2 E5:2 G5:2 E5:2 F#5:2 E5:2 B4:2 A#4:2 A4:4 A4:8 A4:2 C5:2 D#5:2 F#5:2 F#5:8 A4:2 C5:2 D#5:2 E5:2 E5:8 G4:2 D5:2 C5:2 B4:2 D5:2 C5:2 C5:2 B4:2 E5:3 E5:1 D#5:2 D5:2 C5:2 B4:2 F#4:2 B4:2 E4:6 B4:2 E5:2@50 G5:2@50 F#5:2@50 E5:2@50 G5:2@50 E5:2@50 F#5:2@50 E5:2@50 C5:2@50 D5:2@50 B4:4@50 B4:6@50 B4:2@50 E5:2@50 G5:2@50 F#5:2@50 E5:2@50 G5:2@50 E5:2@50 F#5:2@50 E5:2@50 B4:2@50 A#4:2@50 A4:4@50 A4:8@50 A4:2@50 C5:2@50 D#5:2@50 F#5:2@50 F#5:8@50 A4:2@50 C5:2@50 D#5:2@50 E5:2@50 E5:8@50 G4:2@50 D5:2@50 C5:2@50 B4:2@50 D5:2@50 C5:2@50 C5:2@50 B4:2@50 E5:3@50 E5:1@50 D#5:2@50 D5:2@50 C5:2@50 B4:2@50 F#4:2@50 B4:2@50 E4:8@50 E4+G4+B4:8@80"
+    },
+    {
+     "instrument": "bell",
+     "volume": 0.9,
+     "pan": 0.15,
+     "notes": "R:138 E6:2 G6:2 F#6:2 E6:2 G6:2 E6:2 F#6:2 E6:2 C6:2 D6:2 B5:4 B5:6 B5:2 E6:2 G6:2 F#6:2 E6:2 G6:2 E6:2 F#6:2 E6:2 B5:2 A#5:2 A5:4 A5:8 A5:2 C6:2 D#6:2 F#6:2 F#6:8 A5:2 C6:2 D#6:2 E6:2 E6:8 G5:2 D6:2 C6:2 B5:2 D6:2 C6:2 C6:2 B5:2 E6:3 E6:1 D#6:2 D6:2 C6:2 B5:2 F#5:2 B5:2 E5:8 E6:8@60"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.85,
+     "pan": -0.15,
+     "notes": "R:2 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 C4:1@50 E4:1@35 A4:1@35 E4:1@35 C4:1@45 E4:1@35 A4:1@35 E4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 C4:1@50 E4:1@35 A4:1@35 E4:1@35 C4:1@45 E4:1@35 A4:1@35 E4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 D4:1@50 G4:1@35 B4:1@35 G4:1@35 D4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 C4:1@50 E4:1@35 A4:1@35 E4:1@35 C4:1@45 E4:1@35 A4:1@35 E4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 C4:1@50 E4:1@35 A4:1@35 E4:1@35 C4:1@45 E4:1@35 A4:1@35 E4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 C4:1@50 E4:1@35 A4:1@35 E4:1@35 C4:1@45 E4:1@35 A4:1@35 E4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 D4:1@50 G4:1@35 B4:1@35 G4:1@35 D4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 C4:1@50 E4:1@35 A4:1@35 E4:1@35 C4:1@45 E4:1@35 A4:1@35 E4:1@35 D#4:1@50 F#4:1@35 B4:1@35 F#4:1@35 D#4:1@45 F#4:1@35 B4:1@35 F#4:1@35 E4:1@50 G4:1@35 B4:1@35 G4:1@35 E4:1@45 G4:1@35 B4:1@35 G4:1@35 E4:8@60"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 0.6,
+     "pan": -0.3,
+     "notes": "R:2 Em:8@40 Em:8@40 Am:8@40 Em:8@40 Em:8@40 Em:8@40 Em:8@40 Am:32@40 Em:8@40 G:8@40 Em:8@40 Am:16@40 Em:8@40 Em:8@40 Em:8@40 Am:8@40 Em:8@40 Em:8@40 Em:8@40 Em:8@40 Am:32@40 Em:8@40 G:8@40 Em:8@40 Am:16@40 Em:8@40 Em:8@45"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.5,
+     "notes": "R:138 ft+c2:80@55 tl:2@40 tl:2@45 tm:2@50 th:2@55 ft+c1:48@60 ft+c1:8@70"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "The Pink Panther",
+   "author": "Henry Mancini",
+   "bpm": 171.4286,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:47 D#4:1 E4:11 F#4:1 G4:11 D#4:1 E4:2 F#4:1 G4:2 C5:1 B4:2 E4:1 G4:2 B4:1 A#4:12 A4:2 G4:1 E4:2 D4:1 E4:17 D#4:1 E4:11 F#4:1 G4:11 D#4:1 E4:2 F#4:1 G4:2 C5:1 B4:2 G4:1 B4:2 E5:1 D#5:12 D5:2 B4:1 A4:2 G4:1 E4:17 D#4:1 E4:11 F#4:1 G4:11 D#4:1 E4:2 F#4:1 G4:2 C5:1 B4:2 E4:1 G4:2 B4:1 A#4:12 A4:2 G4:1 E4:2 D4:1 E4:17 D#4:1 E4:11 F#4:1 G4:11 D#4:1 E4:2 F#4:1 G4:2 C5:1 B4:2 G4:1 B4:2 E5:1 D#5:12 D5:2 B4:1 A4:2 G4:1 E4:17 D#4:1 E4+B4:12@90"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "pan": 0.2,
+     "notes": "R:192 E5:11@40 F#5:1@40 G5:11@40 D#5:1@40 E5:2@40 F#5:1@40 G5:2@40 C6:1@40 B5:2@40 E5:1@40 G5:2@40 B5:1@40 A#5:12@40 A5:2@40 G5:1@40 E5:2@40 D5:1@40 E5:17@40 D#5:1@40 E5:11@40 F#5:1@40 G5:11@40 D#5:1@40 E5:2@40 F#5:1@40 G5:2@40 C6:1@40 B5:2@40 G5:1@40 B5:2@40 E6:1@40 D#6:12@40 D6:2@40 B5:1@40 A5:2@40 G5:1@40 E5:17@40 D#5:1@40 E6:12@50"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.8,
+     "pan": -0.15,
+     "notes": "E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 C4:3@70 E4:3@50 G4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 D#4:3@70 F#4:3@50 A4:3@55 B4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 C4:3@70 E4:3@50 G4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 D#4:3@70 F#4:3@50 A4:3@55 B4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:3@70 G4:3@50 A4:3@55 A#4:3@60 E4:12@70"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.55,
+     "notes": "k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+chh:3@45 s+chh:2@30 chh:1@30 k+chh:3@40 s+chh:2@30 chh:1@30 k+c2:12@55"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Plants vs. Zombies (Grasswalk)",
+   "author": "Laura Shigihara",
+   "bpm": 117.1875,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 0.9,
+     "pan": 0.15,
+     "notes": "R:4 D#5:2 E5:2 A5:12 D#5:2 E5:2 G5:2 F#5:2 F5:2 E5:2 D#5:6 D#5:10 C5:4 C5:12 E6:4 D#5:2 E5:2 A5:1 E6:3 E6:4 C6:4 D#5:2 E5:2 G5:2 F#5:2 F5:2 E5:2 A5:2 G#5:2 E5:2 G5:2 F#5:2 D5:2 F5:2 E5:4 C5:2 C5:204 A5:2 A5:2@78 D5:2 D5:2@78 D5:2@61 D5:2@47 E5:2 F5:2 B5:2 B5:2@78 B5:2@61 B5:2@47 B5:2@37 B5:2@29 E5:2 D#5:2 C6:2 C6:2@78 C6:2@61 C6:2@47 G5:2 G5:2@78 G5:2@61 G5:2@47 D6:2 D6:2@78 D6:2@61 D6:2@47 D6:2@37 D6:2@29 D6:2@23 D6:2@18 A5:2 G#5:2 A5:2 B5:2 C6:2 C6:2@78 C6:2@61 C6:2@47 A5:2 G#5:2 A5:2 B5:2 C6:2 C6:2@78 D6:2 D6:2@78 B5:2 B5:2@78 B5:2@61 B5:2@47 E5:2 E5:2@78 E5:2@61 E5:2@47 G#5:2 G#5:2@78 G#5:2@61 G#5:2@47 B5:2 B5:2@78 E6:2 E6:2@78 A6:4@40 G#6:2@40 E6:2@40 G6:4@40 F#6:2@40 D6:2@40 A6:2@40 E6:2@40 C6:2@40 G#6:1@40 E6:1@40 C6:1@40 D6:1@40 C6:2@40 E6:2@40 G#6:2@40 A5:6@40 B5:2@40 C6:4@40 C6:1@40 E6:1@40 B5:2@40 A6:2@40 C7:1@40 G#6:3@40 A6:2@40 D#6:2@40 E6:2@40 G6:1@40 G#6:3@40 A6:5@40 G#6:1@40 E6:2@40 G6:2@40 C6:2@40 F#6:2@40 D6:2@40 A6:2@40 E6:2@40 C6:1@40 G#6:1@40 D#6:2@40 E6:2@40 A6:2@40 E6:1@40 C6:1@40 E6:2@40 C6:6@40 B5:2@40 C6:2@40 C6:2@40 C6:2@40 C6:2@40 A6:8@40 G5:88@40"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.7,
+     "pan": -0.15,
+     "notes": "A4:4@62 E4:2@62 A4:2@45 A4:4@62 E4:4@62 A4:4@62 E4:2@62 A4:6@45 E4:2@62 E4:2@45 F4+A4:2@62 G#4:2@45 E4:2@62 G4:2@45 F#4:2@62 D4:2@45 C4+F4:2@62 E4:1@45 F4:1@45 C4+F4:6@62 F4:2@45 F4:2@62 F#4:2@45 G4:2@62 G#4:2@45 A4:1@62 A4:3@45 E4:2@62 A4:2@45 A4:4@62 E4:4@62 A4:4@62 E4:2@62 A4:6@45 E4:2@62 E4:2@45 F4:5@62 F4:1@45 F4:1@45 C4:1@45 C4:4@62 C4:2@62 C4:2@45 F4:9@62 F4:1@45 F4:2@45 E4:1@62 E4+A#4:1@45 D#4:1@45 D#4:1@45 A4:3@62 E4:1@45 E4+A4:2@62 E4+A4:1@45 E4:1@45 E4:4@62 E4:1@62 E4:1@45 E4:1@45 E4:1@45 E4+A4:2@62 E4:1@45 A4:1@45 E4+A4:2@62 E4+A4:2@45 E4+A4:1@62 E4:1@45 E4:2@45 E4:1@62 E4:1@45 E4:1@45 E4:1@45 F4:4@62 C4:4@62 C4:1@62 C4:3@45 C4:1@62 C4:2@45 F4:1@45 F4:2@62 F4:1@45 C4+F4:1@45 C4+F4:2@62 F4:1@45 G4:1@45 C4+G4:2@62 G4:1@45 G4:1@45 D4+G4:3@62 A4:1@45 A4:3@62 E4:1@45 E4+A4:2@62 E4+A4:1@45 E4:1@45 E4:4@62 E4:1@62 E4:1@45 E4:2@45 E4+A4:1@62 A4:1@45 A4:2@45 E4:2@62 E4+A4:2@45 E4:2@62 E4:2@45 E4:2@62 E4:2@45 E4+F4:4@62 C4:3@62 C4:1@45 C4:4@62 C4:4@62 C4+F4:1@62 F4:1@45 F4:1@45 C4:5@45 C4+G4:4@62 G4+B4:4@62 A4:1@62 B4:5@45 E4:2@45 A4:4@62 E4:3@62 A4:1@45 A4:8@62 E4:2@62 F#4:2@45 G4:2@62 G#4:2@45 A4:6@62 E4:2@45 A4:4@62 E4:3@62 A4:1@45 A4:2@62 A4:6@45 E4:2@62 F#4:2@45 G4:2@62 G#4:2@45 D4:4@53 A4:3@53 D4:1@38 D4:2@53 C4:2@38 B4:2@53 A4:2@38 G#4:4@53 B4:4@53 E4:2@53 D4:2@38 C4:2@53 C4:1@38 B4:1@38 A4:2@53 A4:2@38 E4:2@53 E4:2@38 G4:4@53 E4:2@53 E4:2@38 F#4:4@53 D4:4@53 C4:2@53 B4:2@38 A4:2@53 G4+A4:2@38 F4:6@53 C4:2@38 F4:3@53 F4:1@38 F4:4@53 F#4:5@53 A4:1@38 E4+A4:2@38 D#4:3@53 F#4:1@38 F#4:4@53 G#4:32@53 A4:3@62 E4:1@45 E4+A4:2@62 E4+A4:1@45 E4:1@45 E4:4@62 E4:1@62 E4:1@45 E4:1@45 E4:1@45 E4+A4:2@62 E4:1@45 A4:1@45 E4+A4:2@62 E4+A4:2@45 E4+A4:1@62 E4:1@45 E4:2@45 E4:1@62 E4:1@45 E4:1@45 E4:1@45 F4:4@62 C4:4@62 C4:1@62 C4:3@45 C4:1@62 C4:2@45 F4:1@45 F4:2@62 F4:1@45 C4+F4:1@45 C4+F4:2@62 F4:1@45 G4:1@45 C4+G4:2@62 G4:1@45 G4:1@45 D4+G4:3@62 A4:1@45 A4:3@62 E4:1@45 E4+A4:2@62 E4+A4:1@45 E4:1@45 E4:4@62 E4:1@62 E4:1@45 E4:2@45 E4+A4:1@62 A4:1@45 A4:2@45 E4:2@62 E4+A4:2@45 E4:2@62 E4:2@45 E4:2@62 E4:2@45 E4+F4:4@62 C4:3@62 C4:1@45 C4:4@62 C4:4@62 C4+F4:1@62 F4:1@45 F4:1@45 C4:5@45 C4+G4:4@62 G4+B4:4@62 A4:1@62 B4:5@45 E4:2@45 A4:4@62 E4:3@62 A4:1@45 A4:8@62 E4:2@62 F#4:2@45 G4:2@62 G#4:2@45 A4:6@62 E4:2@45 A4:4@62 E4:3@62 A4:1@45 A4:2@62 A4:6@45 E4:2@62 F#4:2@45 G4:2@62 G#4:2@45 A4:16@60"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:128 A5:4 G#5:2 E5:2 G5:4 F#5:2 D5:2 A5:2 E5:2 C5:2 G#5:1 E5:1 C5:1 D5:1 C5:2 E5:2 G#5:2 A4:6 B4:2 C5:4 C5:1 E5:1 B4:2 A5:2 C6:1 G#5:3 A5:2 D#5:2 E5:2 G5:1 G#5:3 A5:5 G#5:1 E5:2 G5:2 C5:2 F#5:2 D5:2 A5:2 E5:2 C5:1 G#5:1 D#5:2 E5:2 A5:2 E5:1 C5:1 E5:2 C5:6 B4:2 C5:2 C5:2 C5:2 C5:2 A5:8 G4:8 A5:4 G#5:2 E5:2 G5:4 F#5:4 E5:16 A5:4 G#5:2 E5:2 G5:4 F#5:4 E5:16 A4:2@75 A4:2@58 D4:2@75 D4:2@58 D4:2@46 D4:2@36 E4:2@75 F4:2@75 B4:2@75 B4:2@58 B4:2@46 B4:2@36 B4:2@28 B4:2@22 E4:2@75 D#4:2@75 C5:2@75 C5:2@58 C5:2@46 C5:2@36 G4:2@75 G4:2@58 G4:2@46 G4:2@36 D5:2@75 D5:2@58 D5:2@46 D5:2@36 D5:2@28 D5:2@22 D5:2@17 D5:2@13 A4:2@75 G#4:2@75 A4:2@75 B4:2@75 C5:2@75 C5:2@58 C5:2@46 C5:2@36 A4:2@75 G#4:2@75 A4:2@75 B4:2@75 C5:2@75 C5:2@58 D5:2@75 D5:2@58 B4:2@75 B4:2@58 B4:2@46 B4:2@36 E4:2@75 E4:2@58 E4:2@46 E4:2@36 G#4:2@75 G#4:2@58 G#4:2@46 G#4:2@36 B4:2@75 B4:2@58 E5:2@75 E5:2@58 A5:4 G#5:2 E5:2 G5:4 F#5:2 D5:2 A5:2 E5:2 C5:2 G#5:1 E5:1 C5:1 D5:1 C5:2 E5:2 G#5:2 A4:6 B4:2 C5:4 C5:1 E5:1 B4:2 A5:2 C6:1 G#5:3 A5:2 D#5:2 E5:2 G5:1 G#5:3 A5:5 G#5:1 E5:2 G5:2 C5:2 F#5:2 D5:2 A5:2 E5:2 C5:1 G#5:1 D#5:2 E5:2 A5:2 E5:1 C5:1 E5:2 C5:6 B4:2 C5:2 C5:2 C5:2 C5:2 A5:8 G4:8 A5:4 G#5:2 E5:2 G5:4 F#5:4 E5:16 A5:4 G#5:2 E5:2 G5:4 F#5:4 E5:16 A4+C5+E5:16@80"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.5,
+     "notes": "R:128 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 s:1@40 s:1@40 s:1@45 s:1@50 th:2@50 tm:2@55 ft:4@60 c1:4@60 c2:112@40 s:1@35 s:1@35 s:1@40 s:1@45 th:2@45 tm:2@50 ft:4@55 c1:4@55 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k:4@50 s:2@35 s:2@30 k:4@45 s:4@35 k+c2:16@55"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Plants vs. Zombies (Main Theme)",
+   "author": "Laura Shigihara",
+   "bpm": 107.9137,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:12 C#5:2 D5:2 D5:2 D5:2 A#4:2 G4:2 G4:2 G4:2 A#4:2 G4:2 G4:2 G4:2 D5:2 D5:2 G4:2 G4:2 C#5:2 D5:2 C#5:2 D5:2 A#4:2 G4:2 G4:2 G4:2 A#4:2 G4:2 G4:2 G4:2 D5:2 D5:2 G4:2 G4:2 D5:1 D5:1 D5:1 D5:1 D5:1 D5:1 D5:2 D5:1 A#4:1 D5:1 D5:1 A#5:2 G5:1 D5:1 C#5:1 C#5:1 C#5:2 C#5:2 C#5:1 C#5:1 D5:2 G4:2 D5:2 D5:2 A#4:1 A#4:1 A#4:2 A#4:1 A#4:1 A#4:2 A#4:1 G4:1 D5:1 A#4:1 A#4:2 G5:1 A#4:1 G4:2 G4:2 G4:2 A#4:2 C#5:1 G4:1 D5:2 G5:1 G4:1 A#5:2 D5:1 D5:1 D5:1 D5:1 D5:1 D5:1 D5:2 D5:1 A#4:1 D5:1 D5:1 A#5:2 G5:1 D5:1 C#5:1 C#5:1 C#5:2 C#5:2 C#5:1 C#5:1 D5:2 G4:2 D5:2 D5:2 A#4:1 A#4:1 A#4:2 A#4:2 A#4:2 A#4:1 G4:1 D5:2 A#4:2 G5:2 C#5:2 D5:2 G4:2 A#4:2 C#5:2 D5:2 G5:2 A#5:2 C#5:2 D5:2 D5:2 D5:2 A#4:2 G4:2 G4:2 G4:2 A#4:2 G4:2 G4:2 G4:2 D5:2 D5:2 G4:2 G4:2 C#5:2 D5:2 C#5:2 D5:2 A#4:2 G4:2 G4:2 G4:2 A#4:2 G4:2 G4:2 G4:2 G5:2 D5:2 A#4:2 A#4:2 G5:2 G5:1 G5:1 G5:2 G5:1 G5:1 G5:2 G5:1 G5:1 G5:2 F5:1 G5:1 A#5:1 F5:1 F5:1 F5:1 A#5:1 F5:1 D#5:1 F5:1 D#5:2 D#5:1 D#5:1 A#5:1 D#5:1 D#5:1 A#4:1 D5:1 D5:1 A#4:1 D5:1 D5:2 D5:1 D5:1 D5:1 A5:1 D5:1 D5:1 D5:2 D#5:1 D5:1 G5:1 C5:1 C5:2 C5:2 D5:2 C5:1 A#4:1 D5:2 G5:2 F#5:1 A#4:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:2 G5:1 G5:1 G5:2 A#5:1 F5:1 F5:1 F5:1 A#5:1 F5:1 D#5:1 F5:1 D#5:1 D#5:1 D#5:2 A#5:1 D#5:1 D#5:2 D5:1 D5:1 D5:1 D5:1 D5:2 D5:2 D5:1 D5:2 D5:1 D5:2 D5:1 D5:1 G4:8 D4:2 F#4:2 A4:2 D5:2 G5:2 G5:1 G5:1 G5:2 G5:1 G5:1 G5:2 G5:1 G5:1 G5:2 F5:1 G5:1 A#5:1 F5:1 F5:1 F5:1 A#5:1 F5:1 D#5:1 F5:1 D#5:2 D#5:1 D#5:1 A#5:1 D#5:1 D#5:1 A#4:1 D5:1 D5:1 A#4:1 D5:1 D5:2 D5:1 D5:1 D5:1 A5:1 D5:1 D5:1 D5:2 D#5:1 D5:1 G5:1 C5:1 C5:2 C5:2 D5:2 C5:1 A#4:1 D5:2 G5:2 F#5:1 A#4:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:1 G5:2 G5:1 G5:1 G5:2 A#5:1 F5:1 F5:1 F5:1 A#5:1 F5:1 D#5:1 F5:1 D#5:1 D#5:1 D#5:2 A#5:1 D#5:1 D#5:2 D5:1 D5:1 D5:1 D5:1 D5:2 D5:2 D5:1 D5:2 D5:1 D5:2 D5:1 D5:1 G4:4 G4+A#4+D5:16@80"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.7,
+     "pan": -0.15,
+     "notes": "R:12 F#4:2@62 G4:2@45 G4:28@62 G4:2@62 G4:2@45 G4:27@62 G4:1@45 G4:1@62 G4:1@45 G4:2@45 G4+A#4:1@62 A#4:1@45 A#4:1@45 D4:1@45 D4:1@62 D4:1@45 D4:21@45 E4+A#4:1@45 E4+A#4:2@62 E4:2@45 G4:3@62 A#4:1@45 A#4:6@62 A#4:17@45 G4:1@45 G4:1@62 G4:1@45 G4:1@45 A#4:1@45 A#4:1@62 A#4:1@45 A#4:1@45 D4:1@45 D4:1@62 D4:1@45 D4:21@45 E4:1@45 E4+A#4:1@62 E4:3@45 G4:2@62 G4:2@45 A#4:6@62 A#4:18@45 G4:2@62 G4:2@45 G4:28@62 G4:2@62 G4:2@45 G4:27@62 G4:1@45 D4+G4:2@62 G4:1@45 A#4:1@45 D4+G4:1@62 A#4:1@45 G4+A#4:2@45 C4+D4:1@62 C4:1@45 G4:2@45 C#4+G4:1@62 C#4+D4:1@45 D4+G4:1@45 D4:1@45 C4+F4:1@62 C4:1@45 C4:1@45 C4+D#4:1@45 D#4+F4:1@62 A#4:1@45 C4:1@45 C4+D#4:1@45 D#4+A#4:1@62 C4:1@45 C4:2@45 F#4+A#4:2@62 G4:2@45 D4+A4:1@62 D4+A4:1@45 D4:1@45 D4+F#4:1@45 D4+F#4:1@62 D4+A4:1@45 D4:1@45 D4:1@45 D4+E4:1@62 F#4+A4:1@45 D4+F#4:1@45 E4:1@45 C4+A4:1@62 A4:1@45 A4:1@45 G4:1@45 D4+G4:1@62 D4:1@45 G4:2@45 D4+G4:1@62 D4+A#4:1@45 G4+A#4:2@45 C4+D4:1@62 C4+G4:1@45 G4:2@45 C#4+G4:1@62 D4:1@45 D4:2@45 D4+G4:2@62 G4:1@45 A#4:1@45 D4+G4:1@62 D4+G4:1@45 G4+A#4:1@45 C4:1@45 C4+D4:1@62 C4:1@45 G4+A#4:2@45 C#4+G4:1@62 C#4+G4:1@45 D4+G4:2@45 C4+F4:1@62 C4:1@45 C4:1@45 D#4:1@45 D#4+F4:1@62 C4+D#4:1@45 C4+D#4:1@45 D#4:1@45 D#4+F4:1@62 D#4:1@45 C4+D#4:1@45 C4:1@45 F#4+A#4:1@62 G4:1@45 G4:1@45 D4:1@45 D4:1@62 D4:1@45 D4:1@45 D4:1@45 C4+D4:1@62 C4:1@45 C4:1@45 C4+A#4:1@45 A#4:1@62 A#4:1@45 A#4:1@45 A#4:1@45 A4+A#4:1@62 A4+A#4:1@45 F#4+A4:1@45 F#4+A4:1@45 F#4+G4:1@62 G4:1@45 G4:2@45 G4:2@62 G4:2@45 D4+G4:1@62 D4:1@45 D4+F#4:1@45 F#4:1@45 F#4+A4:1@62 A4:1@45 A4:1@45 D4+G4:1@45 D4+G4:1@62 A#4:1@45 G4:1@45 G4+A#4:1@45 D4+G4:1@62 A#4:1@45 G4:2@45 C4+D4:1@62 C4+G4:3@45 C#4+G4:1@62 C#4+G4:1@45 D4+G4:1@45 D4:1@45 C4:1@62 C4:1@45 C4:1@45 D#4:1@45 D#4:1@62 C4:1@45 C4:1@45 C4+D#4:1@45 D#4:1@62 C4:1@45 C4+D#4:1@45 F#4:1@45 F#4+A4:1@62 F#4:1@45 G4:2@45 D4+G4:1@62 D4+G4:1@45 D4+G4:1@45 D4:1@45 D4+F#4:1@62 D4:1@45 D4+G4:1@45 D4:1@45 D4+F#4:2@62 D4+F#4:1@45 D4+A4:1@45 C4+D4:1@62 C4+G4:1@45 D4+A4:1@45 D#4:1@45 C4+G4:1@62 G4:1@45 G4:1@45 D#4:1@45 F4+A4:2@62 D4+G4:1@45 C4:1@45 C4+D4:1@62 C4+D4:1@45 G4:1@45 D4+A#4:1@45 C#4+G4:2@62 D4+A#4:1@45 D4:1@45 G4+A#4:1@62 A#4:1@45 G4:2@45 D4+G4:1@62 G4:1@45 G4:2@45 C4+D4:1@62 C4+G4:1@45 G4:1@45 G4:1@45 C#4+G4:1@62 G4:1@45 D4+G4:1@45 C4+D4:1@45 C4:1@62 C4:1@45 C4:1@45 C4+D#4:1@45 D#4:1@62 D#4:1@45 C4+D#4:1@45 C4+D#4:1@45 D#4:1@62 C4+D#4:1@45 C4+D#4:1@45 C4+F#4:1@45 F#4+A4:1@62 G4:1@45 G4:2@45 D4:1@62 D4:1@45 D4:1@45 D4:1@45 C4:1@62 C4:1@45 C4:1@45 C4:1@45 A#4:1@62 A#4:1@45 A#4:1@45 A4+A#4:1@45 A4+A#4:1@62 A4+A#4:1@45 F#4+A4:1@45 F#4+A4:1@45 G4:1@62 G4:1@45 G4:2@45 G4:16@60"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "pan": 0.2,
+     "notes": "R:80 D6:1@35 D6:1@35 D6:2@35 D6:1@35 A#5:1@35 D6:1@35 D6:1@35 A#6:2@35 G6:1@35 D6:1@35 C#6:1@35 C#6:1@35 C#6:2@35 C#6:2@35 C#6:1@35 C#6:1@35 D6:2@35 G5:2@35 D6:2@35 D6:2@35 A#5:1@35 A#5:1@35 A#5:2@35 A#5:1@35 A#5:1@35 A#5:2@35 A#5:1@35 G5:1@35 D6:1@35 A#5:1@35 A#5:2@35 G6:1@35 A#5:1@35 G5:2@35 G5:2@35 G5:2@35 A#5:2@35 C#6:1@35 G5:1@35 D6:2@35 G6:1@35 G5:1@35 A#6:2@35 D6:1@35 D6:1@35 D6:1@35 D6:1@35 D6:1@35 D6:1@35 D6:2@35 D6:1@35 A#5:1@35 D6:1@35 D6:1@35 A#6:2@35 G6:1@35 D6:1@35 C#6:1@35 C#6:1@35 C#6:2@35 C#6:2@35 C#6:1@35 C#6:1@35 D6:2@35 G5:2@35 D6:2@35 D6:2@35 A#5:1@35 A#5:1@35 A#5:2@35 A#5:2@35 A#5:2@35 A#5:1@35 G5:1@35 D6:2@35 A#5:2@35 G6:2@35 C#6:2@35 D6:2@35 G5:2@35 A#5:2@35 C#6:2@35 D6:2@35 G6:2@35 A#6:2@35 C#6:2@35 D6:66@35 G6:2@45 G6:1@45 G6:1@45 G6:2@45 G6:1@45 G6:1@45 G6:2@45 F6:1@45 G6:1@45 A#6:1@45 F6:1@45 F6:1@45 F6:1@45 A#6:1@45 F6:1@45 D#6:1@45 F6:1@45 D#6:2@45 D#6:1@45 D#6:1@45 A#6:1@45 D#6:1@45 D#6:1@45 A#5:1@45 D6:1@45 D6:1@45 A#5:1@45 D6:1@45 D6:2@45 D6:1@45 D6:1@45 D6:1@45 A6:1@45 D6:1@45 D6:1@45 D6:2@45 D#6:1@45 D6:1@45 G6:1@45 C6:1@45 C6:2@45 C6:2@45 D6:2@45 C6:1@45 A#5:1@45 D6:2@45 G6:2@45 F#6:1@45 A#5:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:2@45 G6:1@45 G6:1@45 G6:2@45 A#6:1@45 F6:1@45 F6:1@45 F6:1@45 A#6:1@45 F6:1@45 D#6:1@45 F6:1@45 D#6:1@45 D#6:1@45 D#6:2@45 A#6:1@45 D#6:1@45 D#6:2@45 D6:1@45 D6:1@45 D6:1@45 D6:1@45 D6:2@45 D6:2@45 D6:1@45 D6:2@45 D6:1@45 D6:2@45 D6:1@45 D6:1@45 G5:8@45 D5:2@45 F#5:2@45 A5:2@45 D6:2@45 G6:2@45 G6:1@45 G6:1@45 G6:2@45 G6:1@45 G6:1@45 G6:2@45 G6:1@45 G6:1@45 G6:2@45 F6:1@45 G6:1@45 A#6:1@45 F6:1@45 F6:1@45 F6:1@45 A#6:1@45 F6:1@45 D#6:1@45 F6:1@45 D#6:2@45 D#6:1@45 D#6:1@45 A#6:1@45 D#6:1@45 D#6:1@45 A#5:1@45 D6:1@45 D6:1@45 A#5:1@45 D6:1@45 D6:2@45 D6:1@45 D6:1@45 D6:1@45 A6:1@45 D6:1@45 D6:1@45 D6:2@45 D#6:1@45 D6:1@45 G6:1@45 C6:1@45 C6:2@45 C6:2@45 D6:2@45 C6:1@45 A#5:1@45 D6:2@45 G6:2@45 F#6:1@45 A#5:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:1@45 G6:2@45 G6:1@45 G6:1@45 G6:2@45 A#6:1@45 F6:1@45 F6:1@45 F6:1@45 A#6:1@45 F6:1@45 D#6:1@45 F6:1@45 D#6:1@45 D#6:1@45 D#6:2@45 A#6:1@45 D#6:1@45 D#6:2@45 D6:1@45 D6:1@45 D6:1@45 D6:1@45 D6:2@45 D6:2@45 D6:1@45 D6:2@45 D6:1@45 D6:2@45 D6:1@45 D6:1@45 G5:4@45 G5:16@55"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.45,
+     "notes": "R:80 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:72@30 k+c1:8@55 s:8@35 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 s:1@40 s:1@40 s:1@45 s:1@50 th:2@50 tm:2@55 ft:8@60 k+c1:8@55 s:8@35 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k:8@45 s:8@30 k+c2:16@55"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "GTA San Andreas (Theme)",
+   "author": "Michael Hunter",
+   "bpm": 161.2903,
+   "ticksPerBeat": 2,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 0.7,
+     "pan": -0.15,
+     "notes": "R:1 F4:2 G4:9 G4:1 G4:11 A#4:4 G#4:2 G4:1 D4+G4:2 F4:2 G4:9 G4:1 G4:11 A#4:4 G#4:2 G4:1 D4+G4:2 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:2@85 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:2@85 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:2@85 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:2@85 F4:2 G4:9 G4:1 G4:11 A#4:4 G#4:2 G4:1 D4+G4:2 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:2@85 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:2@85 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:2@85 F4:2@85 G4:9@85 G4:1@85 G4:11@85 A#4:4@85 G#4:2@85 G4:1@85 D4+G4:1@85 G4:16@60"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.6,
+     "notes": "k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 s:1@50 s:1@50 s:1@55 s:1@60 th:2@60 th:2@60 tm:2@65 tm:2@65 ft:2@70 ft:2@75 k+c1:2@80 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 s:1@50 s:1@50 s:1@55 s:1@60 th:2@60 th:2@60 tm:2@65 tm:2@65 ft:2@70 ft:2@75 k+c1:2@80 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k:2@75 chh:2@40 s:2@65 chh:2@40 chh:1@35 k:1@60 k:2@70 s:2@65 chh:2@40 k+c1:16@75"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:64 G4:2 G5:2 D#5:2 D5:1 D#5:1 D5:1 C5:1 D5:2 D5:4 A#4:2 C5:1 A#4:1 C5:2 D5:2 G4:2 C5:2 A#4:1 G4:3 G4:2 G5:2 D#5:2 D5:1 D#5:1 D5:1 C5:1 D5:2 D5:4 A#4:2 C5:1 A#4:1 C5:2 D5:2 G4:2 C5:2 A#4:1 G4:3 G4:2 G5:2 D#5:2 D5:1 D#5:1 D5:1 C5:1 D5:2 D5:4 A#4:2 C5:1 A#4:1 C5:2 D5:2 G4:2 C5:2 A#4:1 G4:3 G4:2 G5:2 D#5:2 D5:1 D#5:1 D5:1 C5:1 D5:2 D5:4 A#4:2 C5:1 A#4:1 C5:2 D5:2 G4:2 C5:2 A#4:1 G4:35 G4:2@50 G5:2@50 D#5:2@50 D5:1@50 D#5:1@50 D5:1@50 C5:1@50 D5:2@50 D5:4@50 A#4:2@50 C5:1@50 A#4:1@50 C5:2@50 D5:2@50 G4:2@50 C5:2@50 A#4:1@50 G4:3@50 G4:2@50 G5:2@50 D#5:2@50 D5:1@50 D#5:1@50 D5:1@50 C5:1@50 D5:2@50 D5:4@50 A#4:2@50 C5:1@50 A#4:1@50 C5:2@50 D5:2@50 G4:2@50 C5:2@50 A#4:1@50 G4:3@50 G4:2@50 G5:2@50 D#5:2@50 D5:1@50 D#5:1@50 D5:1@50 C5:1@50 D5:2@50 D5:4@50 A#4:2@50 C5:1@50 A#4:1@50 C5:2@50 D5:2@50 G4:2@50 C5:2@50 A#4:1@50 G4:3@50 G4:2@50 G5:2@50 D#5:2@50 D5:1@50 D#5:1@50 D5:1@50 C5:1@50 D5:2@50 D5:4@50 A#4:2@50 C5:1@50 A#4:1@50 C5:2@50 D5:2@50 G4:2@50 C5:2@50 A#4:1@50 G4:3@50 G4+A#4+D5:16@80"
+    },
+    {
+     "instrument": "bell",
+     "volume": 0.9,
+     "pan": 0.15,
+     "notes": "R:224 G5:2 G6:2 D#6:2 D6:1 D#6:1 D6:1 C6:1 D6:2 D6:4 A#5:2 C6:1 A#5:1 C6:2 D6:2 G5:2 C6:2 A#5:1 G5:3 G5:2 G6:2 D#6:2 D6:1 D#6:1 D6:1 C6:1 D6:2 D6:4 A#5:2 C6:1 A#5:1 C6:2 D6:2 G5:2 C6:2 A#5:1 G5:3 G5:2 G6:2 D#6:2 D6:1 D#6:1 D6:1 C6:1 D6:2 D6:4 A#5:2 C6:1 A#5:1 C6:2 D6:2 G5:2 C6:2 A#5:1 G5:3 G5:2 G6:2 D#6:2 D6:1 D#6:1 D6:1 C6:1 D6:2 D6:4 A#5:2 C6:1 A#5:1 C6:2 D6:2 G5:2 C6:2 A#5:1 G5:3 G5:16@55"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Wedding March",
+   "author": "Felix Mendelssohn",
+   "bpm": 117.1875,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:12 C5:1 C5:2 C5:1 C5:12 C5:1 C5:2 C5:1 C5:12 C5:1 C5:2 C5:1 C5+E5:4 C5+E5:1 C5+E5:2 C5+E5:1 C5+E5:4 C5+E5:1 C5+E5:2 C5+E5:1 C5+E5+G5:4 C5+E5+G5:1 C5+E5+G5:2 C5+E5+G5:1 C5+E5+G5:4 C5+E5+G5:1 C5+E5+G5:2 C5+E5+G5:1 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 B4:1 D5:7 D5:1 E5:4 C4:2 E4:2 G4:2 C5:2 E5:2 G5:2 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 E5:5 D5:3 E5:1 D5:8 C5:8 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 B4:1 D5:7 D5:1 E5:4 C4:2 E4:2 G4:2 C5:2 E5:2 G5:2 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 E5:5 D5:3 E5:1 D5:8 C5:8 C5:8 C5:5 C5:3 G5:4 D5:4 B4:4 G4:4 G4:6 C5:2 C5:6 E5:2 G5:4 D5:4 B4+D5:4 G4:4 G4:4 G4:2 E5:2 E5:6 G5:2 G5:8 F5:4 E5:4 D5:4 C#5:3 E5:1 D5:4 A4:2 C5:2 G4:4 G5:4 A5:4 B5:4 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 B4:1 D5:7 D5:1 E5:4 C4:2 E4:2 G4:2 C5:2 E5:2 G5:2 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 E5:5 D5:3 E5:1 D5:8 C5:8 C5+E5+G5:4 C5+E5+G5:1 C5+E5+G5:2 C5+E5+G5:1 C5+E5+G5:4 C5+E5+G5:1 C5+E5+G5:2 C5+E5+G5:1 C5+E5+G5+C6:16"
+    },
+    {
+     "instrument": "bell",
+     "volume": 1.0,
+     "pan": 0.2,
+     "notes": "C6+E6:4@35 C6+E6:1@35 C6+E6:2@35 C6+E6:1@35 C6+E6:4@35 C6+E6:1@35 C6+E6:2@35 C6+E6:1@35 C6+E6+G6:4@35 C6+E6+G6:1@35 C6+E6+G6:2@35 C6+E6+G6:1@35 C6+E6+G6:4@35 C6+E6+G6:1@35 C6+E6+G6:2@35 C6+E6+G6:177@35 C7:8@40 B6:6@40 F#6:2@40 A6:4@40 G6:4@40 F6:4@40 D6:4@40 C6:7@40 B5:1@40 D6:7@40 D6:1@40 E6:4@40 C5:2@40 E5:2@40 G5:2@40 C6:2@40 E6:2@40 G6:2@40 C7:8@40 B6:6@40 F#6:2@40 A6:4@40 G6:4@40 F6:4@40 D6:4@40 C6:7@40 E6:5@40 D6:3@40 E6:1@40 D6:8@40 C6:136@40 C7:8@55 B6:6@55 F#6:2@55 A6:4@55 G6:4@55 F6:4@55 D6:4@55 C6:7@55 B5:1@55 D6:7@55 D6:1@55 E6:4@55 C5:2@55 E5:2@55 G5:2@55 C6:2@55 E6:2@55 G6:2@55 C7:8@55 B6:6@55 F#6:2@55 A6:4@55 G6:4@55 F6:4@55 D6:4@55 C6:7@55 E6:5@55 D6:3@55 E6:1@55 D6:8@55 C6:8@55 C6+E6:16@60 C6+C7:16@60"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:48 C4:8@55 C4:8@50 C4:8@60 C4:8@55 C4:4@52 A4:4@40 B4:5@52 B4:1@40 B4:2@40 E4:4@52 E4:4@40 F4:4@52 F4:4@40 F4:8@52 G4:4@52 G4:3@40 C4:1@40 C4:4@52 C4:12@40 A4:8@52 B4:5@52 B4:1@40 B4:1@40 E4:1@40 E4:4@52 E4:4@40 F4:4@52 F4:4@40 F4:7@52 C4:1@40 G4:4@52 G4:4@40 G4:6@52 G4:2@40 C4:4@52 C4:4@40 A4:8@52 B4:6@52 B4:1@40 E4:1@40 E4:4@52 E4:4@40 F4:4@52 F4:4@40 F4:1@52 G4:7@40 G4:3@52 G4:1@40 G4:3@40 C4:1@40 C4:4@52 C4:12@40 A4:8@52 B4:6@52 B4:1@40 E4:1@40 E4:4@52 E4:4@40 F4:4@52 F4:4@40 G4:7@52 C4:1@40 C4:4@52 G4:3@40 G4:1@40 G4:6@52 G4:2@40 C4:7@52 C4:1@40 C4:8@52 C4:6@52 C4:1@40 C4:1@40 C4:4@52 G4:7@40 B4:1@40 G4:4@40 C4:4@52 C4:2@40 C4:2@40 E4:3@52 C4:1@40 C4:2@40 C4:2@40 C4:4@52 G4:7@40 B4:1@40 G4:4@40 C4:4@52 G4:2@40 G4:1@40 E4:1@40 E4:2@52 C4:1@40 C4:1@40 C4:2@40 C4:1@40 F4:1@40 C4:1@52 F4:8@40 F4:3@40 F4:4@40 D4:4@52 F4:4@40 F#4:4@52 F#4:4@40 G4:4@52 G4:11@40 A4:1@40 A4:8@59 B4:1@59 B4:5@45 B4:1@45 E4:1@45 E4:4@59 E4:4@45 F4:4@59 F4:3@45 G4:1@45 G4:8@59 G4:4@59 G4:2@45 G4:1@45 C4:1@45 C4:4@59 C4:2@45 C4:10@45 A4:8@59 B4:6@59 B4:1@45 E4:1@45 E4:4@59 E4:4@45 F4:4@59 F4:4@45 G4:7@59 C4:1@45 C4:4@59 G4:3@45 G4:1@45 G4:6@59 G4:2@45 C4:7@59 C4:1@45 C4:8@65 G4:8@60 C4:16@70"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.5,
+     "notes": "R:12 s:1@20 s:2@24 s:1@28 ft:12@50 s:1@22 s:2@26 s:1@30 ft:12@55 s:1@24 s:2@28 s:1@32 ft:4@55 s:1@26 s:2@28 s:1@32 ft:4@55 s:1@28 s:2@30 s:1@34 ft:4@60 s:1@30 s:2@34 s:1@38 ft:4@60 s:1@36 s:2@42 s:1@50 k+c1:8@60 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:1@30 s:1@32 s:1@36 s:1@40 tm:2@45 ft:2@50 k+c1:8@60 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:1@30 s:1@32 s:1@36 s:1@40 tm:2@45 ft:2@50 k:16@45 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:1@30 s:1@32 s:1@36 s:1@40 tm:2@45 ft:2@50 k+c1:8@60 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k+c1:8@60 s:8@28 k:8@50 s:8@28 k:8@50 s:8@28 k:8@50 s:1@30 s:1@32 s:1@36 s:1@40 tm:2@45 ft:2@50 ft:4@60 s:1@34 s:2@38 s:1@42 ft:4@62 s:1@44 s:2@50 s:1@56 k+c2:16@65"
+    },
+    {
+     "instrument": "harp",
+     "volume": 0.75,
+     "pan": 0.1,
+     "notes": "R:80 C5+E5:8@28 B4+D#5+F#5:5@28 B4+D#5:3@28 B4+D#5+F#5:4@28 B4+E5:4@28 A4+D5:4@28 F4+A4:4@28 E4+G4:7@28 B4:1@28 F4:4@28 F4:4@28 E4:16@28 C5+E5:8@28 B4+D#5+F#5:5@28 B4+D#5:3@28 B4+D#5+F#5:4@28 B4+E5:4@28 A4+D5:4@28 F4+A4:4@28 E4+G4:7@28 C5:5@28 F4:4@28 F4+B4:8@28 E4:8@28 C5+E5:8@28 B4+D#5+F#5:6@28 B4+D#5:2@28 D#5+F#5:4@28 B4+E5:4@28 A4+D5:4@28 A4:4@28 E4+G4:7@28 B4:1@28 F4:8@28 E4:16@28 C5+E5+F#5:8@28 B4+D#5+F#5:6@28 B4+D#5:2@28 B4+D#5+F#5:4@28 B4+E5:4@28 A4+D5:4@28 F4+A4:4@28 E4+G4:12@28 F4:4@28 F4+G4+B4:8@28 E4:8@28 E4+G4:8@28 E4:8@28 E4+G4+E5:4@28 D4+F4:4@28 D4:4@28 F4:4@28 E4:6@28 E4:2@28 E4:6@28 G4:2@28 G4+E5:4@28 D4+F4:4@28 D4+B4:4@28 F4:4@28 E4:6@28 G4+C5:2@28 G4+C5:6@28 C5+E5:2@28 A4+C5+E5:8@28 A4+D5:4@28 A4+C5:4@28 D4+F4+A4:4@28 A4:3@28 A4:1@28 A4+C5:8@28 E4:4@28 G4:4@28 A4:4@28 B4:4@28 C5+E5:8@33 B4+D#5+F#5:6@33 B4+D#5:2@33 B4+D#5+F#5:4@33 B4+E5:4@33 A4+D5:4@33 F4+A4:4@33 E4+G4:7@33 G4+B4:1@33 D4+F4:4@33 F4:4@33 E4:16@33 C5+E5+F#5:8@33 B4+D#5+F#5:6@33 B4+D#5:2@33 B4+D#5+F#5:4@33 B4+E5:4@33 A4+D5:4@33 F4+A4:4@33 E4+G4:12@33 F4:4@33 F4+G4+B4:8@33 E4:40@33"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 0.55,
+     "pan": -0.3,
+     "notes": "R:240 C:4@50 C:4@32 G:4@48 G:4@32 C:4@52 C:4@32 C:40@40 C:4@50 C:4@32 G:4@48 G:4@32 G:4@50 G:4@32 C:4@58 C:4@35 C:4@50 C:4@32 C:4@42 C:4@32 C:4@50 G:4@42 G:4@30 G:4@38 C:4@50 C:4@32 C:4@42 C:4@32 C:4@50 G:4@42 G:4@30 G:4@38 C:4@50 C:4@32 C:4@42 C:28@32 D:4@45 D:4@32 G:4@48 G:4@32 G:4@42 G:4@52 Am:4@45 Am:28@30 C:4@50 C:4@32 G:4@48 G:4@32 C:4@52 C:4@32 C:8@40 Am:4@45 Am:28@30 C:4@50 C:4@32 G:4@48 G:4@32 G:4@50 G:4@32 C:4@58 C:4@35 C:8@55 C:8@55 C:16@70"
+    }
+   ]
+  },
+  {
+   "format": "isaclient-song",
+   "version": 1,
+   "title": "Wedding March (Band Version)",
+   "author": "Felix Mendelssohn",
+   "bpm": 117.1875,
+   "ticksPerBeat": 4,
+   "beatsPerBar": 4,
+   "tracks": [
+    {
+     "instrument": "bell",
+     "volume": 0.9,
+     "pan": 0.15,
+     "notes": "R:12 G5:1@50 G5:2@50 G5:1@50 C6:12@70 G5:1@55 G5:2@55 G5:1@55 C6:12@80 G5:1@60 G5:2@60 G5:1@60 E6:4 C6+E6:1@70 C6+E6:2@70 C6+E6:1@70 E6:4 C6+E6:1@75 C6+E6:2@75 C6+E6:1@75 G6+C7:4 G6+C7:1@80 G6+C7:2@80 G6+C7:1@80 G6+C7:4 G6+C7:1@85 G6+C7:2@85 G6+C7:1@85 E5:2@25 A5:2@19 C6:2@25 A5:2@19 F#5:2@25 B5:2@19 D6:2@25 B5:2@19 G5:2@25 B5:2@19 E6:2@25 B5:2@19 G5:2@25 B5:2@19 D6:2@25 B5:2@19 E5:2@25 G5:2@19 C6:2@25 G5:2@19 G5:2@25 B5:2@19 D6:2@25 B5:2@19 E5:2@25 G5:2@19 C6:2@25 G5:2@19 E5:2@25 G5:2@19 C6:2@25 G5:2@19 E5:2@25 A5:2@19 C6:2@25 A5:2@19 F#5:2@25 B5:2@19 D6:2@25 B5:2@19 G5:2@25 B5:2@19 E6:2@25 B5:2@19 G5:2@25 B5:2@19 D6:2@25 B5:2@19 E5:2@25 G5:2@19 C6:2@25 G5:2@19 G5:2@25 B5:2@19 D6:2@25 B5:2@19 G5:2@25 B5:2@19 D6:2@25 B5:2@19 E5:2@25 G5:2@19 C6:2@25 G5:2@19 C7:8@90 B6:6@90 F#6:2@90 A6:4@90 G6:4@90 F6:4@90 D6:4@90 C6:7@90 B5:1@90 D6:7@90 D6:1@90 E6:4@90 C5:2@90 E5:2@90 G5:2@90 C6:2@90 E6:2@90 G6:2@90 C7:8@90 B6:6@90 F#6:2@90 A6:4@90 G6:4@90 F6:4@90 D6:4@90 C6:7@90 E6:5@90 D6:3@90 E6:1@90 D6:8@90 C6:8@90 E5:8@60 E5:5@60 E5:3@60 B5:4@60 F5:4@60 D5:4@60 B5:4@60 B5:6@60 E5:2@60 E5:6@60 G5:2@60 B5:4@60 F5:4@60 F5:4@60 B5:4@60 B5:4@60 B5:2@60 G5:2@60 G5:6@60 B5:2@60 B5:8@60 A5:4@60 G5:4@60 F5:4@60 E5:3@60 G5:1@60 F5:4@60 C5:2@60 E5:2@60 B5:4@60 B5:4@60 C6:4@60 D6:4@60 C7:8@85 B6:6@85 F#6:2@85 A6:4@85 G6:4@85 F6:4@85 D6:4@85 C6:7@85 B5:1@85 D6:7@85 D6:1@85 E6:4@85 C5:2@85 E5:2@85 G5:2@85 C6:2@85 E6:2@85 G6:2@85 C7:8@85 B6:6@85 F#6:2@85 A6:4@85 G6:4@85 F6:4@85 D6:4@85 C6:7@85 E6:5@85 D6:3@85 E6:1@85 D6:8@85 C6:8@85 C6+E6:4@85 G5:1@85 G5:2@85 G5:1@85 C6+E6:4@85 G5:1@85 G5:2@85 G5:1@85 C6+G6+C7:16@85"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "notes": "R:16 C4:16@50 C4+G4:16@55 C4+E4+G4:4 C4+E4:4 C4+E4+G4:4 C4+E4:4 C4+E4+G4:4 E4+G4:4 E4+G4+C5:4 G4:2 B4:2 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 B4:1 D5:7 D5:1 E5:4 C4:2 E4:2 G4:2 C5:2 E5:2 G5:2 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 E5:5 D5:3 E5:1 D5:8 C5:8 C6:8@45 B5:6@45 F#5:2@45 A5:4@45 G5:4@45 F5:4@45 D5:4@45 C5:7@45 B4:1@45 D5:7@45 D5:1@45 E5:4@45 C4:2@45 E4:2@45 G4:2@45 C5:2@45 E5:2@45 G5:2@45 C6:8@45 B5:6@45 F#5:2@45 A5:4@45 G5:4@45 F5:4@45 D5:4@45 C5:7@45 E5:5@45 D5:3@45 E5:1@45 D5:8@45 C5:8@45 C5:8 C5:5 C5:3 G5:4 D5:4 B4:4 G4:4 G4:6 C5:2 C5:6 E5:2 G5:4 D5:4 B4+D5:4 G4:4 G4:4 G4:2 E5:2 E5:6 G5:2 G5:8 F5:4 E5:4 D5:4 C#5:3 E5:1 D5:4 A4:2 C5:2 G4:4 G5:4 A5:4 B5:4 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 B4:1 D5:7 D5:1 E5:4 C4:2 E4:2 G4:2 C5:2 E5:2 G5:2 C6:8 B5:6 F#5:2 A5:4 G5:4 F5:4 D5:4 C5:7 E5:5 D5:3 E5:1 D5:8 C5:8 C5+E5+G5:4 C5+E5+G5:1 C5+E5+G5:2 C5+E5+G5:1 C5+E5+G5:4 C5+E5+G5:1 C5+E5+G5:2 C5+E5+G5:1 C4+G4+C5+E5+G5+C6:16"
+    },
+    {
+     "instrument": "drums",
+     "volume": 0.6,
+     "notes": "R:12 tl:1@30 tl:2@34 tl:1@38 ft:12@55 tl:1@36 tl:2@40 tl:1@44 ft:12@60 tl:1@42 tl:2@46 tl:1@50 k+ft:4@65 s:1@40 s:2@44 s:1@48 k+ft:4@65 s:1@48 s:2@52 s:1@56 k+c1:4@75 s:1@50 s:2@55 s:1@60 k+ft:4@75 s:1@60 s:1@66 tm:1@72 ft:1@80 k+c2:16@40 k:16@35 k:16@35 k:16@35 k:16@35 k:16@35 k:16@35 k:8@40 s:2@35 s:2@40 s:2@45 s:2@50 k+c1:4@65 chh:4@35 s:4@50 chh:4@35 k:4@60 chh:4@35 s:4@50 chh:4@35 k:4@60 chh:4@35 s:4@50 chh:4@35 k:4@60 chh:4@35 s:4@50 chh:4@35 k:4@60 chh:4@35 s:4@50 chh:4@35 k:4@60 chh:4@35 s:4@50 chh:4@35 k:4@60 chh:4@35 s:4@50 chh:4@35 s:2@55 s:2@60 th:2@60 th:2@65 tm:2@65 tm:2@70 ft:2@75 ft:2@80 k:4@60 s+chh:4@45 k:4@55 s+chh:4@50 k:4@60 s+chh:4@45 k:4@55 s+chh:4@50 k:4@60 s+chh:4@45 k:4@55 s+chh:4@50 k:4@60 s+chh:4@45 k:4@55 s+chh:4@50 k:4@60 s+chh:4@45 k:4@55 s+chh:4@50 k:4@60 s+chh:4@45 k:4@55 s+chh:4@50 k:4@60 s+chh:4@45 k:4@55 s+chh:4@50 s:2@55 s:2@60 th:2@60 th:2@65 tm:2@65 tm:2@70 ft:2@75 ft:2@80 k+c1:2@85 chh:2@45 s+chh:2@70 chh:2@45 k+chh:2@75 k+chh:2@65 s+chh:2@70 chh:2@45 k+chh:2@75 chh:2@45 s+chh:2@70 chh:2@45 k+chh:2@75 k+chh:2@65 s+chh:2@70 chh:2@45 k+chh:2@75 chh:2@45 s+chh:2@70 chh:2@45 k+chh:2@75 k+chh:2@65 s+chh:2@70 chh:2@45 k+chh:2@75 chh:2@45 s+chh:2@70 chh:2@45 k+chh:2@75 k+chh:2@65 s+chh:2@70 chh:2@45 k+c1:2@85 chh:2@45 s+chh:2@70 chh:2@45 k+chh:2@75 k+chh:2@65 s+chh:2@70 chh:2@45 k+chh:2@75 chh:2@45 s+chh:2@70 chh:2@45 k+chh:2@75 k+chh:2@65 s+chh:2@70 chh:2@45 k+chh:2@75 chh:2@45 s+chh:2@70 chh:2@45 k+chh:2@75 k+chh:2@65 s+chh:2@70 chh:2@45 s:2@55 s:2@60 th:2@60 th:2@65 tm:2@65 tm:2@70 ft:2@75 ft:2@80 k+c1:4@80 s:1@55 s:2@60 s:1@65 k+ft:4@80 s:1@65 s:1@70 tm:1@75 ft:1@80 k+c1+c2:16@90"
+    },
+    {
+     "instrument": "guitar",
+     "volume": 0.6,
+     "pan": -0.3,
+     "notes": "R:48 C:8@45 C:8@50 C:4@60 C:4@45 C:4@60 G:4@55 Am:6@50 Am:2@30 Bm:6@50 Bm:2@30 Em:6@50 Em:2@30 G:6@50 G:2@30 C:6@50 C:2@30 G:6@50 G:2@30 C:6@50 C:2@30 C:6@50 C:2@30 Am:6@50 Am:2@30 Bm:6@50 Bm:2@30 Em:6@50 Em:2@30 G:6@50 G:2@30 C:6@50 C:2@30 G:6@50 G:2@30 G:6@50 G:2@30 C:6@50 C:2@30 Am:2@60 Am:2@40 Am:2@55 Am:2@40 Bm:2@60 Bm:2@40 Bm:2@55 Bm:2@40 Em:2@60 Em:2@40 Em:2@55 Em:2@40 G:2@60 G:2@40 G:2@55 G:2@40 C:2@60 C:2@40 C:2@55 C:2@40 G:2@60 G:2@40 G:2@55 G:2@40 C:2@60 C:2@40 C:2@55 C:2@40 C:2@60 C:2@40 C:2@55 C:2@40 Am:2@60 Am:2@40 Am:2@55 Am:2@40 Bm:2@60 Bm:2@40 Bm:2@55 Bm:2@40 Em:2@60 Em:2@40 Em:2@55 Em:2@40 G:2@60 G:2@40 G:2@55 G:2@40 C:2@60 C:2@40 C:2@55 C:2@40 G:2@60 G:2@40 G:2@55 G:2@40 G:2@60 G:2@40 G:2@55 G:2@40 C:2@60 C:2@40 C:2@55 C:4@40 C:4@55 C:4@50 C:4@55 C:4@50 C:4@55 C:4@50 G:4@55 G:4@50 C:4@55 C:4@50 C:4@55 C:4@50 C:4@55 C:4@50 G:4@55 G:4@50 C:4@55 C:4@50 C:4@55 C:4@50 Am:4@55 Am:4@50 G:4@55 G:4@50 D:4@55 D:4@50 D:4@55 D:4@50 G:4@55 G:4@50 G:4@55 G:2@50 Am:2@65 Am:2@45 Am:2@60 Am:2@45 Bm:2@65 Bm:2@45 Bm:2@60 Bm:2@45 Em:2@65 Em:2@45 Em:2@60 Em:2@45 G:2@65 G:2@45 G:2@60 G:2@45 C:2@65 C:2@45 C:2@60 C:2@45 G:2@65 G:2@45 G:2@60 G:2@45 C:2@65 C:2@45 C:2@60 C:2@45 C:2@65 C:2@45 C:2@60 C:2@45 Am:2@65 Am:2@45 Am:2@60 Am:2@45 Bm:2@65 Bm:2@45 Bm:2@60 Bm:2@45 Em:2@65 Em:2@45 Em:2@60 Em:2@45 G:2@65 G:2@45 G:2@60 G:2@45 C:2@65 C:2@45 C:2@60 C:2@45 G:2@65 G:2@45 G:2@60 G:2@45 G:2@65 G:2@45 G:2@60 G:2@45 C:2@65 C:2@45 C:2@60 C:2@45 C:8@65 C:4@65 G:4@60 C:16@75"
+    },
+    {
+     "instrument": "axe",
+     "volume": 0.6,
+     "pan": 0.25,
+     "notes": "R:64 C3:8@70 C3:136@75 A2:4@60 A2:4@50 B2:4@60 B2:4@50 E3:4@60 E3:4@50 G2:4@60 G2:4@50 C3:4@60 C3:4@50 G2:4@60 G2:4@50 C3:4@60 C3:4@50 C3:4@60 C3:4@50 A2:4@60 A2:4@50 B2:4@60 B2:4@50 E3:4@60 E3:4@50 G2:4@60 G2:4@50 C3:4@60 C3:4@50 G2:4@60 G2:4@50 G2:4@60 G2:4@50 C3:4@60 C3:4@50 C3:4@65 C3:4@45 C3:4@65 C3:4@45 C3:4@65 C3:4@45 G2:4@65 G2:4@45 C3:4@65 C3:4@45 C3:4@65 C3:4@45 C3:4@65 C3:4@45 G2:4@65 G2:4@45 C3:4@65 C3:4@45 C3:4@65 C3:4@45 A2:4@65 A2:4@45 G2:4@65 G2:4@45 D3:4@65 D3:4@45 D3:4@65 D3:4@45 G2:4@65 G2:4@45 G2:4@65 G2:4@45 A2:1@75 A2:1@50 A2:1@60 A2:1@50 A2:1@70 A2:1@50 A2:1@60 A2:1@50 B2:1@75 B2:1@50 B2:1@60 B2:1@50 B2:1@70 B2:1@50 B2:1@60 B2:1@50 E3:1@75 E3:1@50 E3:1@60 E3:1@50 E3:1@70 E3:1@50 E3:1@60 E3:1@50 G2:1@75 G2:1@50 G2:1@60 G2:1@50 G2:1@70 G2:1@50 G2:1@60 G2:1@50 C3:1@75 C3:1@50 C3:1@60 C3:1@50 C3:1@70 C3:1@50 C3:1@60 C3:1@50 G2:1@75 G2:1@50 G2:1@60 G2:1@50 G2:1@70 G2:1@50 G2:1@60 G2:1@50 C3:1@75 C3:1@50 C3:1@60 C3:1@50 C3:1@70 C3:1@50 C3:1@60 C3:1@50 C3:1@75 C3:1@50 C3:1@60 C3:1@50 C3:1@70 C3:1@50 C3:1@60 C3:1@50 A2:1@75 A2:1@50 A2:1@60 A2:1@50 A2:1@70 A2:1@50 A2:1@60 A2:1@50 B2:1@75 B2:1@50 B2:1@60 B2:1@50 B2:1@70 B2:1@50 B2:1@60 B2:1@50 E3:1@75 E3:1@50 E3:1@60 E3:1@50 E3:1@70 E3:1@50 E3:1@60 E3:1@50 G2:1@75 G2:1@50 G2:1@60 G2:1@50 G2:1@70 G2:1@50 G2:1@60 G2:1@50 C3:1@75 C3:1@50 C3:1@60 C3:1@50 C3:1@70 C3:1@50 C3:1@60 C3:1@50 G2:1@75 G2:1@50 G2:1@60 G2:1@50 G2:1@70 G2:1@50 G2:1@60 G2:1@50 G2:1@75 G2:1@50 G2:1@60 G2:1@50 G2:1@70 G2:1@50 G2:1@60 G2:1@50 C3:1@75 C3:1@50 C3:1@60 C3:1@50 C3:1@70 C3:1@50 C3:1@60 C3:1@50 C3:8@75 C3:4@75 G2:4@70 C3:16@85"
+    },
+    {
+     "instrument": "harp",
+     "volume": 1.0,
+     "pan": -0.1,
+     "notes": "R:208 C4:1@38 E4:1@38 A4:1@38 C5:1@38 A4:1@38 C5:1@38 A4:1@38 E4:1@38 D4:1@38 F#4:1@38 B4:1@38 D5:1@38 B4:1@38 D5:1@38 B4:1@38 F#4:1@38 E4:1@38 G4:1@38 B4:1@38 E5:1@38 B4:1@38 E5:1@38 B4:1@38 G4:1@38 D4:1@38 G4:1@38 B4:1@38 D5:1@38 B4:1@38 D5:1@38 B4:1@38 G4:1@38 C4:1@38 E4:1@38 G4:1@38 C5:1@38 G4:1@38 C5:1@38 G4:1@38 E4:1@38 D4:1@38 G4:1@38 B4:1@38 D5:1@38 B4:1@38 D5:1@38 B4:1@38 G4:1@38 C4:1@38 E4:1@38 G4:1@38 C5:1@38 G4:1@38 C5:1@38 G4:1@38 E4:1@38 C4:1@38 E4:1@38 G4:1@38 C5:1@38 G4:1@38 C5:1@38 G4:1@38 E4:1@38 C4:1@38 E4:1@38 A4:1@38 C5:1@38 A4:1@38 C5:1@38 A4:1@38 E4:1@38 D4:1@38 F#4:1@38 B4:1@38 D5:1@38 B4:1@38 D5:1@38 B4:1@38 F#4:1@38 E4:1@38 G4:1@38 B4:1@38 E5:1@38 B4:1@38 E5:1@38 B4:1@38 G4:1@38 D4:1@38 G4:1@38 B4:1@38 D5:1@38 B4:1@38 D5:1@38 B4:1@38 G4:1@38 C4:1@38 E4:1@38 G4:1@38 C5:1@38 G4:1@38 C5:1@38 G4:1@38 E4:1@38 D4:1@38 G4:1@38 B4:1@38 D5:1@38 B4:1@38 D5:1@38 B4:1@38 G4:1@38 D4:1@38 G4:1@38 B4:1@38 D5:1@38 B4:1@38 D5:1@38 B4:1@38 G4:1@38 C4:1@38 E4:1@38 G4:1@38 C5:1@38 G4:1@38 C5:1@38 G4:1@38 E4:3@38 C4+E4+G4:4@36 C4+E4+G4:4@32 C4+E4+G4:4@36 C4+E4+G4:4@32 C4+E4+G4:4@36 C4+E4+G4:4@32 D4+G4+B4:4@36 D4+G4+B4:4@32 C4+E4+G4:4@36 C4+E4+G4:4@32 C4+E4+G4:4@36 C4+E4+G4:4@32 C4+E4+G4:4@36 C4+E4+G4:4@32 D4+G4+B4:4@36 D4+G4+B4:4@32 C4+E4+G4:4@36 C4+E4+G4:4@32 C4+E4+G4:4@36 C4+E4+G4:4@32 C4+E4+A4:4@36 C4+E4+A4:4@32 D4+G4+B4:4@36 D4+G4+B4:4@32 D4+F#4+A4:4@36 D4+F#4+A4:4@32 D4+F#4+A4:4@36 D4+F#4+A4:4@32 D4+G4+B4:4@36 D4+G4+B4:4@32 D4+G4+B4:4@36 D4+G4+B4:2@32 C4+E4+A4:4@38 C4+E4+A4:2@32 C4+E4+A4:2@35 D4+F#4+B4:4@38 D4+F#4+B4:2@32 D4+F#4+B4:2@35 E4+G4+B4:4@38 E4+G4+B4:2@32 E4+G4+B4:2@35 D4+G4+B4:4@38 D4+G4+B4:2@32 D4+G4+B4:2@35 C4+E4+G4:4@38 C4+E4+G4:2@32 C4+E4+G4:2@35 D4+G4+B4:4@38 D4+G4+B4:2@32 D4+G4+B4:2@35 C4+E4+G4:4@38 C4+E4+G4:2@32 C4+E4+G4:2@35 C4+E4+G4:4@38 C4+E4+G4:2@32 C4+E4+G4:2@35 C4+E4+A4:4@38 C4+E4+A4:2@32 C4+E4+A4:2@35 D4+F#4+B4:4@38 D4+F#4+B4:2@32 D4+F#4+B4:2@35 E4+G4+B4:4@38 E4+G4+B4:2@32 E4+G4+B4:2@35 D4+G4+B4:4@38 D4+G4+B4:2@32 D4+G4+B4:2@35 C4+E4+G4:4@38 C4+E4+G4:2@32 C4+E4+G4:2@35 D4+G4+B4:4@38 D4+G4+B4:2@32 D4+G4+B4:2@35 D4+G4+B4:4@38 D4+G4+B4:2@32 D4+G4+B4:2@35 C4+E4+G4:4@38 C4+E4+G4:2@32 C4+E4+G4:34@35"
+    }
+   ]
+  }
+ ]
+}

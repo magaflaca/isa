@@ -18,7 +18,7 @@ public static class InfoMenu
 		"Show Netplay Text", "Player Vitals", "Show Owner of Dropped Items", "Notify When Server Modifies You",
 		"Notify When Players Connect", "Show IDs", "Extra Item Information", "Extra NPC Information",
 		"Paste/Selection Mode Information", "See Tile Data", "Wiki Lookup", "Player List",
-		"Inform Other Clients", "Disable All"
+		"Inform Other Clients", "No Command Autocomplete", "No Server Command Autocomplete", "No Smart Autocomplete", "Disable All"
 	};
 
 	internal static UIElement Create(string cheat, Color color)
@@ -60,6 +60,21 @@ public static class InfoMenu
 			return MenuControls.MakeToggle(cheat, color, () => InfoOverlays.ExtraItemInfo, delegate(UIMouseEvent evt)
 			{
 				MenuControls.OnToggleClicked(evt, cheat, ref InfoOverlays.ExtraItemInfo);
+			});
+		case "No Command Autocomplete":
+			return MenuControls.MakeToggle(cheat, color, () => CommandAutocomplete.NoClient, delegate(UIMouseEvent evt)
+			{
+				MenuControls.OnToggleClicked(evt, cheat, ref CommandAutocomplete.NoClient);
+			});
+		case "No Server Command Autocomplete":
+			return MenuControls.MakeToggle(cheat, color, () => CommandAutocomplete.NoServer, delegate(UIMouseEvent evt)
+			{
+				MenuControls.OnToggleClicked(evt, cheat, ref CommandAutocomplete.NoServer);
+			});
+		case "No Smart Autocomplete":
+			return MenuControls.MakeToggle(cheat, color, () => CommandAutocomplete.NoLearning, delegate(UIMouseEvent evt)
+			{
+				MenuControls.OnToggleClicked(evt, cheat, ref CommandAutocomplete.NoLearning);
 			});
 		case "Wiki Lookup":
 			return MenuControls.MakeToggle(cheat, color, () => Wiki.Enabled, delegate(UIMouseEvent evt)
@@ -172,6 +187,9 @@ public static class InfoMenu
 			"Player List" => "Show a list of connected players with an I badge for IsaClient users and Z for zMod (.playerlist).",
 			"Inform Other Clients" => "Let other IsaClient users see you in their Player List (.shareinfo). Off = you stay hidden.\nzMod users show up with a Z badge (.clients lists who uses what).",
 			"See Tile Data" => "Displays tile data at your cursor.",
+			"No Command Autocomplete" => "Turns off the gray suggestions while typing client commands (.).",
+			"No Server Command Autocomplete" => "Turns off the gray suggestions for server commands (/) and TShock syntax.",
+			"No Smart Autocomplete" => "Stops learning the commands and lines you use most (CommandHistory.txt).",
 			_ => null,
 		};
 	}

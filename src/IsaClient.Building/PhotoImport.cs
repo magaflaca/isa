@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using IsaClient.Core;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ID;
 using Terraria.Utilities.FileBrowser;
 
 namespace IsaClient.Building;
@@ -100,6 +101,7 @@ internal static class PhotoImport
 		Contrast = 0;
 		Saturation = 100;
 		AlphaCut = 30;
+		GemsparkOnly = false;
 	}
 
 	[Setting("DrawPhotoPlain", Min = 0, Max = 100)]
@@ -113,6 +115,18 @@ internal static class PhotoImport
 
 	[Setting("DrawPhotoGlow")]
 	public static bool Glow = false;
+
+	[Setting("DrawPhotoGemsparkOnly")]
+	public static bool GemsparkOnly = false;
+
+	public static bool IsGemspark(bool wall, int type)
+	{
+		if (wall)
+		{
+			return type == WallID.AmethystGemspark || type == WallID.TopazGemspark || type == WallID.SapphireGemspark || type == WallID.EmeraldGemspark || type == WallID.RubyGemspark || type == WallID.DiamondGemspark || type == WallID.AmberGemspark;
+		}
+		return type >= TileID.AmethystGemspark && type <= TileID.AmberGemspark;
+	}
 
 	[Setting("DrawPhotoBrightness", Min = -100, Max = 100)]
 	public static int Brightness = 0;
@@ -637,7 +651,7 @@ internal sealed class PhotoPalette
 	public static PhotoPalette Current()
 	{
 		int mode = Math.Max(0, Math.Min(2, PixelArt.DrawPhotoType));
-		string key = mode + "|" + PhotoImport.Target + "|" + PhotoImport.Match + "|" + PhotoImport.Plain + "|" + PhotoImport.UsePaint + "|" + PhotoImport.OddPaints + "|" + PhotoImport.Glow;
+		string key = mode + "|" + PhotoImport.Target + "|" + PhotoImport.Match + "|" + PhotoImport.Plain + "|" + PhotoImport.UsePaint + "|" + PhotoImport.OddPaints + "|" + PhotoImport.Glow + "|" + PhotoImport.GemsparkOnly;
 		PhotoPalette palette = _current;
 		if (palette != null && key == _currentKey)
 		{
@@ -647,6 +661,10 @@ internal sealed class PhotoPalette
 		foreach (BlockColor e in (PhotoImport.Target == 0) ? BlockColors.Map : BlockColors.All)
 		{
 			if ((mode == 0 && e.Wall) || (mode == 1 && !e.Wall))
+			{
+				continue;
+			}
+			if (PhotoImport.GemsparkOnly && !PhotoImport.IsGemspark(e.Wall, e.Type))
 			{
 				continue;
 			}

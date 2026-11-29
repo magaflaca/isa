@@ -204,6 +204,10 @@ public static class Scores
 	/// <summary>Slot machine, Roulette and races: chips won or lost, on top of <see cref="CasinoBase"/>.</summary>
 	public const byte Bets = 8;
 
+	public const byte Breakout = 9;
+
+	public const byte Pong = 10;
+
 	/// <summary>The casino boards count from here (a board keeps only scores above 0): score = this + chips won.</summary>
 	public const int CasinoBase = 100000;
 
@@ -215,7 +219,7 @@ public static class Scores
 	private const int EloK = 32;
 
 	/// <summary>The boards in the order the panel shows them.</summary>
-	public static readonly byte[] Boards = { Global, Tetris, TetrisVersus, Snake, Chess, TicTacToe, Poker, Blackjack, Bets };
+	public static readonly byte[] Boards = { Global, Tetris, TetrisVersus, Snake, Breakout, Pong, Chess, TicTacToe, Poker, Blackjack, Bets };
 
 	private const byte Entries = 1;
 
@@ -274,6 +278,10 @@ public static class Scores
 			return IsaClient.Languages.L10n.T("Tetris Versus");
 		case Snake:
 			return "Snake";
+		case Breakout:
+			return "Breakout";
+		case Pong:
+			return IsaClient.Languages.L10n.T("Ping Pong");
 		case Poker:
 			return IsaClient.Languages.L10n.T("Poker");
 		case Blackjack:
@@ -288,7 +296,7 @@ public static class Scores
 	/// <summary>Tetris and Snake keep your best; the others keep the latest (a rating goes down too).</summary>
 	private static bool KeepsBest(byte game)
 	{
-		return game == Tetris || game == Snake;
+		return game == Tetris || game == Snake || game == Breakout;
 	}
 
 	/// <summary>Every tick: hooks the pipe once, saves a little after changes.</summary>
@@ -523,7 +531,7 @@ public static class Scores
 	public static void RecordMatch(byte game, ulong opponent, double result)
 	{
 		Load();
-		if (game != Chess && game != TicTacToe && game != TetrisVersus)
+		if (game != Chess && game != TicTacToe && game != TetrisVersus && game != Pong)
 		{
 			return;
 		}
@@ -593,6 +601,15 @@ public static class Scores
 	public const double VersusWeight = 5.0;
 
 	public const double SnakeWeight = 0.2;
+
+	public const double BreakoutWeight = 0.02;
+
+	public static int BreakoutPart(ulong id)
+	{
+		int breakout = Book(Breakout).TryGetValue(id, out ScoreEntry e) ? (int)(e.Score * BreakoutWeight) : 0;
+		int pong = Book(Pong).TryGetValue(id, out ScoreEntry p) ? (int)(p.Score * VersusWeight) : 0;
+		return breakout + pong;
+	}
 
 	/// <summary>Chips won (or lost) at the casino count this much on the global board.</summary>
 	public const double CasinoWeight = 0.1;
@@ -674,7 +691,7 @@ public static class Scores
 			return _global;
 		}
 		Dictionary<ulong, ScoreEntry> all = new Dictionary<ulong, ScoreEntry>();
-		foreach (byte game in new[] { Tetris, TetrisVersus, Chess, TicTacToe, Snake, Poker, Blackjack })
+		foreach (byte game in new[] { Tetris, TetrisVersus, Chess, TicTacToe, Snake, Breakout, Pong, Poker, Blackjack })
 		{
 			foreach (ScoreEntry e in Book(game).Values)
 			{
@@ -688,7 +705,7 @@ public static class Scores
 		foreach (ScoreEntry g in all.Values)
 		{
 			(int tetris, int versus, int chess, int ttt, int snake) = GlobalParts(g.Id);
-			g.Score = tetris + versus + chess + ttt + snake + CasinoPart(g.Id);
+			g.Score = tetris + versus + chess + ttt + snake + BreakoutPart(g.Id) + CasinoPart(g.Id);
 		}
 		_global = all.Values.Where(g => g.Score > 0).OrderByDescending(g => g.Score).ThenBy(g => g.When).ThenBy(g => g.Id).ToList();
 		_globalVersion = Version;

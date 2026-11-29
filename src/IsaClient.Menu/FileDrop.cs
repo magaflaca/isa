@@ -116,13 +116,18 @@ public static class FileDrop
 			IsaClient.Building.TileMapFiles.Open(path);
 			return;
 		}
+		if (IsaClient.Songs.SongFiles.Accepts(path))
+		{
+			IsaClient.Songs.SongFiles.Open(path);
+			return;
+		}
 		bool isSchematic = ext == ".teditsch";
 		bool isImage = _imageExtensions.Contains(ext);
 		if (!isSchematic && !isImage)
 		{
 			if (!Main.gameMenu)
 			{
-				ClientChat.Error("Drop a .plr character, a .wld world, a .TEditSch schematic, a .gba / .nds / PSP game or an image (png, jpg, webp, bmp, gif...).");
+				ClientChat.Error("Drop a .plr character, a .wld world, a .TEditSch schematic, a song (.isasong, MIDI or audio), a .gba / .nds / PSP game or an image (png, jpg, webp, bmp, gif...).");
 			}
 			return;
 		}

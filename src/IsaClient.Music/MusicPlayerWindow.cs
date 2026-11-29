@@ -307,6 +307,8 @@ public static class MusicPlayerWindow
 
 	internal static bool RightClicked => _rightClick;
 
+	internal static bool RightDown => _stashed ? _stRight : Main.mouseRight;
+
 	/// <summary>A floating surface starts dragging something: the mouse stays with it until the button is let go.</summary>
 	internal static void StartSurfaceDrag()
 	{

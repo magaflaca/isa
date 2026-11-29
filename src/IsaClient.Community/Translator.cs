@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Net;
 using System.Text;
-using Newtonsoft.Json.Linq;
+using IsaClient.Core;
 
 namespace IsaClient.Community;
 
@@ -16,16 +14,59 @@ public sealed class TranslatorException : Exception
 	}
 }
 
-/// <summary>
-/// The free MyMemory translation service (api.mymemory.translated.net). Blocking calls: run them off the game thread.
-/// The quota belongs to <see cref="TranslatorAccounts.Email"/>, which changes by itself when it runs out.
-/// </summary>
+public enum TranslationService
+{
+	Google,
+	MyMemory
+}
+
+internal interface ITranslationEngine
+{
+	string Name { get; }
+
+	int MaxBytes { get; }
+
+	string Request(string text, ChatLanguage from, ChatLanguage to);
+}
+
+/// <summary>Blocking calls: run them off the game thread.</summary>
 public static class Translator
 {
-	private const string Endpoint = "https://api.mymemory.translated.net/get";
+	[Setting("TranslatorService")]
+	public static TranslationService Service = TranslationService.Google;
 
-	/// <summary>MyMemory takes up to 500 bytes of text per request.</summary>
-	private const int MaxBytes = 480;
+	private static readonly ITranslationEngine GoogleEngine = new GoogleTranslator();
+
+	private static readonly ITranslationEngine MyMemoryEngine = new MyMemoryTranslator();
+
+	public static TranslationService Fallback => (Service == TranslationService.Google) ? TranslationService.MyMemory : TranslationService.Google;
+
+	public static string NameOf(TranslationService service)
+	{
+		return Engine(service).Name;
+	}
+
+	public static TranslationService? Find(string text)
+	{
+		switch ((text ?? "").Trim().ToLowerInvariant())
+		{
+		case "google":
+		case "googletranslate":
+		case "gt":
+			return TranslationService.Google;
+		case "mymemory":
+		case "memory":
+		case "mm":
+			return TranslationService.MyMemory;
+		default:
+			return null;
+		}
+	}
+
+	private static ITranslationEngine Engine(TranslationService service)
+	{
+		return (service == TranslationService.MyMemory) ? MyMemoryEngine : GoogleEngine;
+	}
 
 	/// <summary>Translates <paramref name="text"/>; the result keeps its line breaks. Same language in and out = the text as is.</summary>
 	public static string Translate(string text, ChatLanguage from, ChatLanguage to)
@@ -34,101 +75,65 @@ public static class Translator
 		{
 			return text;
 		}
-		if (Encoding.UTF8.GetByteCount(text) <= MaxBytes)
-		{
-			return Request(text, from, to);
-		}
-		StringBuilder result = new StringBuilder();
-		foreach (string chunk in Chunks(text))
-		{
-			if (result.Length > 0)
-			{
-				result.Append(' ');
-			}
-			result.Append(Request(chunk, from, to));
-		}
-		return result.ToString();
-	}
-
-	private static string Request(string text, ChatLanguage from, ChatLanguage to)
-	{
-		for (int attempt = 0; attempt < 6; attempt++)
-		{
-			JObject reply = Call(text, from.ServiceCode + "|" + to.ServiceCode, TranslatorAccounts.Email);
-			string status = reply["responseStatus"]?.ToString() ?? "";
-			string translated = (string)reply["responseData"]?["translatedText"] ?? "";
-			string details = reply["responseDetails"]?.ToString() ?? "";
-			bool quota = status == "429" || (bool?)reply["quotaFinished"] == true || translated.StartsWith("MYMEMORY WARNING", StringComparison.OrdinalIgnoreCase);
-			if (quota || details.IndexOf("EMAIL", StringComparison.OrdinalIgnoreCase) >= 0)
-			{
-				if (!TranslatorAccounts.Rotate())
-				{
-					throw new TranslatorException("the free daily translations ran out, try again tomorrow");
-				}
-				continue;
-			}
-			if (details.IndexOf("DISTINCT LANGUAGES", StringComparison.OrdinalIgnoreCase) >= 0)
-			{
-				return text; // already in the target language
-			}
-			if (status != "200")
-			{
-				throw new TranslatorException(string.IsNullOrEmpty(details) ? ("service error " + status) : details.ToLowerInvariant());
-			}
-			return WebUtility.HtmlDecode(translated);
-		}
-		throw new TranslatorException("the translation service keeps refusing, try again later");
-	}
-
-	private static JObject Call(string text, string pair, string email)
-	{
-		ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-		string url = Endpoint + "?q=" + Uri.EscapeDataString(text) + "&langpair=" + Uri.EscapeDataString(pair) + "&de=" + Uri.EscapeDataString(email);
-		HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-		request.Timeout = 12000;
-		request.UserAgent = "IsaClient";
+		TranslatorException first;
 		try
 		{
-			using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-			return Read(response);
+			return Translate(Engine(Service), text, from, to);
 		}
-		catch (WebException ex) when (ex.Response is HttpWebResponse error)
+		catch (TranslatorException ex)
 		{
-			// Errors (like the quota one) still come with the usual JSON.
-			using (error)
-			{
-				try
-				{
-					return Read(error);
-				}
-				catch
-				{
-					throw new TranslatorException("service error " + (int)error.StatusCode);
-				}
-			}
+			first = ex;
 		}
-		catch (WebException ex)
+		try
 		{
-			throw new TranslatorException("can't reach the translation service (" + ex.Status + ")");
+			return Translate(Engine(Fallback), text, from, to);
+		}
+		catch (TranslatorException)
+		{
+			throw first;
 		}
 	}
 
-	private static JObject Read(HttpWebResponse response)
+	private static string Translate(ITranslationEngine engine, string text, ChatLanguage from, ChatLanguage to)
 	{
-		using StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
-		return JObject.Parse(reader.ReadToEnd());
+		try
+		{
+			if (Encoding.UTF8.GetByteCount(text) <= engine.MaxBytes)
+			{
+				return engine.Request(text, from, to);
+			}
+			StringBuilder result = new StringBuilder();
+			foreach (string chunk in Chunks(text, engine.MaxBytes))
+			{
+				if (result.Length > 0)
+				{
+					result.Append(' ');
+				}
+				result.Append(engine.Request(chunk, from, to));
+			}
+			return result.ToString();
+		}
+		catch (TranslatorException)
+		{
+			throw;
+		}
+		catch (Exception ex)
+		{
+			ClientLog.LogException(ex);
+			throw new TranslatorException(engine.Name + " sent a reply that could not be read");
+		}
 	}
 
 	/// <summary>Long text in pieces under the limit, cut between words.</summary>
-	private static IEnumerable<string> Chunks(string text)
+	private static IEnumerable<string> Chunks(string text, int maxBytes)
 	{
 		StringBuilder chunk = new StringBuilder();
 		foreach (string word in text.Split(' '))
 		{
 			string piece = word;
-			while (Encoding.UTF8.GetByteCount(piece) > MaxBytes)
+			while (Encoding.UTF8.GetByteCount(piece) > maxBytes)
 			{
-				int cut = Math.Min(piece.Length, MaxBytes / 4);
+				int cut = Math.Min(piece.Length, maxBytes / 4);
 				if (chunk.Length > 0)
 				{
 					yield return chunk.ToString();
@@ -137,7 +142,7 @@ public static class Translator
 				yield return piece.Substring(0, cut);
 				piece = piece.Substring(cut);
 			}
-			if (chunk.Length > 0 && Encoding.UTF8.GetByteCount(chunk + " " + piece) > MaxBytes)
+			if (chunk.Length > 0 && Encoding.UTF8.GetByteCount(chunk + " " + piece) > maxBytes)
 			{
 				yield return chunk.ToString();
 				chunk.Clear();

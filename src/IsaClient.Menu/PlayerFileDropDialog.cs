@@ -42,7 +42,7 @@ public static class PlayerFileDropDialog
 
 	private static string _worldSavedAs;
 
-	public static bool IsOpen => _player != null || _world != null || IsaClient.Sharing.ShareDialog.IsOpen || IsaClient.Sharing.FileShareDialog.IsOpen;
+	public static bool IsOpen => _player != null || _world != null || IsaClient.Sharing.ShareDialog.IsOpen || IsaClient.Sharing.FileShareDialog.IsOpen || IsaClient.Songs.SongFileDialog.IsOpen;
 
 	public static void OpenWorld(string path)
 	{
@@ -168,6 +168,11 @@ public static class PlayerFileDropDialog
 		if (IsaClient.Sharing.FileShareDialog.IsOpen)
 		{
 			IsaClient.Sharing.FileShareDialog.Draw(sb, screenW, screenH);
+			return;
+		}
+		if (IsaClient.Songs.SongFileDialog.IsOpen)
+		{
+			IsaClient.Songs.SongFileDialog.Draw(sb, screenW, screenH);
 			return;
 		}
 		if (_world != null)

@@ -45,6 +45,17 @@ public static class ServerDetection
 
 	public static int AwaitingTshockPvpResponseTime = 0;
 
+	[Setting("TShockProbe")]
+	public static bool Probe = true;
+
+	private static readonly string[] KnownTShockServers = { "159.195.58.51" };
+
+	public static bool KnownTShock()
+	{
+		string address = Netplay.ServerIP?.ToString();
+		return Array.IndexOf(KnownTShockServers, address) >= 0 || Array.IndexOf(KnownTShockServers, Netplay.ServerIPText) >= 0;
+	}
+
 	public static async void SendInventoryManually(bool instant = false)
 	{
 		await Task.Run(delegate
@@ -153,6 +164,57 @@ public static class ServerDetection
 	}
 
 	/// <summary>.tshock</summary>
+	private static bool _reportProbe;
+
+	public static void SendProbe()
+	{
+		RawPackets.SendModifiedData(147);
+		NetMessage.SendData(147, -1, -1, null, Main.myPlayer, Main.LocalPlayer.CurrentLoadoutIndex);
+		AwaitTshockResponseTime = 300;
+	}
+
+	public static void ReportProbe()
+	{
+		if (!_reportProbe || AwaitTshockResponseTime > 0)
+		{
+			return;
+		}
+		_reportProbe = false;
+		if (Main.netMode != 1 || Main.gameMenu)
+		{
+			return;
+		}
+		ClientChat.Info(OnTshockServer ? IsaClient.Languages.L10n.T("Server check: TShock answered. You are on a TShock server.") : IsaClient.Languages.L10n.T("Server check: no TShock answer. Vanilla or another server software."));
+		if (Main.ServerSideCharacter)
+		{
+			ClientChat.Info(IsaClient.Languages.L10n.T("The server keeps your character (server-side characters)."));
+		}
+	}
+
+	internal static void DetectServerCommand(CommandContext command)
+	{
+		if (Main.netMode != 1 || Main.gameMenu)
+		{
+			ClientChat.Info(IsaClient.Languages.L10n.T("Join a server first."));
+			return;
+		}
+		if (AwaitTshockResponseTime > 0)
+		{
+			ClientChat.Info(IsaClient.Languages.L10n.T("Already checking the server..."));
+			return;
+		}
+		bool force = command.ArgumentCount > 0 && command.Parts[1].Equals("force", StringComparison.OrdinalIgnoreCase);
+		if (KnownTShock() && !force)
+		{
+			ClientChat.Info(IsaClient.Languages.L10n.T("This server is known to run TShock, and its anti-cheat stops taking your movement after the check. Use .detectserver force to check anyway."));
+			return;
+		}
+		OnTshockServer = Main.ServerSideCharacter;
+		_reportProbe = true;
+		SendProbe();
+		ClientChat.Info(IsaClient.Languages.L10n.T("Checking the server..."));
+	}
+
 	internal static void TshockCommand(CommandContext command)
 	{
 		ClientChat.Info((OnTshockServer ? IsaClient.Languages.L10n.T("You are on a TShock server.") : IsaClient.Languages.L10n.T("You are not on a TShock server.")) + (DidTShockDisableYou ? IsaClient.Languages.L10n.F(" (disabled for {0} more ticks)", TShockDisableTime) : ""));

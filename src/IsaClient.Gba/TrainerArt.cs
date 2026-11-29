@@ -325,7 +325,23 @@ public static class PixelArt
 		"...k...."
 	};
 
-	private static void Draw(SpriteBatch sb, string[] art, Rectangle area)
+	private static void Draw(SpriteBatch sb, string[] art, Rectangle area) => Draw(sb, art, area, Palette);
+
+	private static Color Palette(char c)
+	{
+		return c switch
+		{
+			'k' => new Color(24, 24, 32),
+			'r' => new Color(230, 64, 64),
+			'w' => new Color(245, 245, 245),
+			'g' => new Color(180, 184, 196),
+			'y' => new Color(255, 222, 80),
+			_ => Color.Transparent
+		};
+	}
+
+	/// <summary>Draws the art fitted and centered in the area, one color per character (transparent ones are skipped).</summary>
+	public static void Draw(SpriteBatch sb, string[] art, Rectangle area, Func<char, Color> palette)
 	{
 		int n = art.Length;
 		int m = art[0].Length;
@@ -336,15 +352,7 @@ public static class PixelArt
 		{
 			for (int x = 0; x < m; x++)
 			{
-				Color c = art[y][x] switch
-				{
-					'k' => new Color(24, 24, 32),
-					'r' => new Color(230, 64, 64),
-					'w' => new Color(245, 245, 245),
-					'g' => new Color(180, 184, 196),
-					'y' => new Color(255, 222, 80),
-					_ => Color.Transparent
-				};
+				Color c = palette(art[y][x]);
 				if (c.A == 0)
 				{
 					continue;

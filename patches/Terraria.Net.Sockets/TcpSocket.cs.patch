@@ -28,3 +28,15 @@
  		_remoteAddress = address;
  	}
  
+@@ -133,6 +143,11 @@
+ 
+ 	void ISocket.AsyncSend(byte[] data, int offset, int size, SocketSendCallback callback, object state)
+ 	{
++		if (!IsaClient.Networking.PeekJoin.FilterOutgoing(this, ref data, ref offset, ref size))
++		{
++			callback(state);
++			return;
++		}
+ 		if (!Platform.IsWindows)
+ 		{
+ 			byte[] array = LegacyNetBufferPool.RequestBuffer(data, offset, size);

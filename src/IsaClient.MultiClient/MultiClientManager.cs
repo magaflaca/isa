@@ -468,11 +468,11 @@ public static class MultiClientManager
 		}
 		try
 		{
-			for (int i = 0; i < Main.recentIP.Length; i++)
+			foreach (Netplay.RecentServerInformation recent in Main.RecentServer)
 			{
-				if (!string.IsNullOrEmpty(Main.recentIP[i]))
+				if (!string.IsNullOrEmpty(recent.IP))
 				{
-					Add(string.IsNullOrEmpty(Main.recentWorld[i]) ? "Recent" : ("Recent: " + Main.recentWorld[i]), Main.recentIP[i], Main.recentPort[i]);
+					Add(string.IsNullOrEmpty(recent.World) ? "Recent" : ("Recent: " + recent.World), recent.IP, recent.Port);
 				}
 			}
 		}

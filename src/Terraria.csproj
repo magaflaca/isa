@@ -140,6 +140,8 @@
     <EmbeddedResource Include="IsaClient.Assets\Gta\GtaKeys.png" LogicalName="IsaClient.Assets.GtaKeys.png" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\Gta\GtaLogo.png" LogicalName="IsaClient.Assets.GtaLogo.png" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\Gta\GtaKeyArt.jpg" LogicalName="IsaClient.Assets.GtaKeyArt.jpg" WithCulture="false" />
+    <EmbeddedResource Include="IsaClient.Assets\Songs\Songs.json" LogicalName="IsaClient.Assets.Songs.json" WithCulture="false" />
+    <EmbeddedResource Include="IsaClient.Assets\Songs\BasicPitch.onnx" LogicalName="IsaClient.Assets.BasicPitch.onnx" WithCulture="false" />
     <!-- GBA player (IsaClient.Gba): the baked Pokemon heads of every hairstyle (tools/gba/make_heads.py) and the mGBA
          libretro core, x86, gzipped (MPL 2.0, source at https://github.com/mgba-emu/mgba; see tools/gba/README.md). -->
     <EmbeddedResource Include="IsaClient.Assets\PokemonHeads.bin" LogicalName="IsaClient.Assets.PokemonHeads.bin" WithCulture="false" />

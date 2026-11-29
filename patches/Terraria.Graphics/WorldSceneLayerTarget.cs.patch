@@ -1,0 +1,11 @@
+--- a/Terraria.Graphics/WorldSceneLayerTarget.cs
++++ b/Terraria.Graphics/WorldSceneLayerTarget.cs
+@@ -35,6 +35,8 @@
+ 
+ 	public bool IsContentLost => _target.IsContentLost;
+ 
++	public bool Usable => IsaClient.Rendering.RenderTargetState.Usable(_target);
++
+ 	public WorldSceneLayerTarget(GraphicsDevice graphicsDevice, int width, int height)
+ 	{
+ 		_target = new RenderTarget2D(graphicsDevice, width, height, mipMap: false, graphicsDevice.PresentationParameters.BackBufferFormat, DepthFormat.None);

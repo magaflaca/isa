@@ -67,7 +67,7 @@ public static class CasinoWallet
 		{
 			ulong me = ClientIdentity.Id;
 			(int tetris, int versus, int chess, int ttt, int snake) = Scores.GlobalParts(me);
-			return StartChips + (long)(tetris + versus + chess + ttt + snake) * ChipsPerPoint;
+			return StartChips + (long)(tetris + versus + chess + ttt + snake + Scores.BreakoutPart(me)) * ChipsPerPoint;
 		}
 	}
 

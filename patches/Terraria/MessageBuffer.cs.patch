@@ -504,21 +504,29 @@
  			}
  			else if (Main.myPlayer == num183 && !Main.ServerSideCharacter)
  			{
-@@ -2522,6 +2743,13 @@
+@@ -2513,6 +2734,7 @@
+ 			{
+ 				Netplay.Connection.State = 10;
+ 				Main.player[Main.myPlayer].Spawn(PlayerSpawnContext.SpawningIntoWorld);
++				IsaClient.Networking.PeekJoin.AfterLocalSpawn();
+ 			}
+ 			break;
+ 		case 50:
+@@ -2521,6 +2743,13 @@
+ 			if (Main.netMode == 2)
  			{
  				num180 = whoAmI;
- 			}
++			}
 +			else if (ServerDetection.BlockServerChange(num180, "buffs", delegate
 +			{
 +				NetMessage.SendData(50, -1, -1, null, Main.myPlayer);
 +			}))
 +			{
 +				break;
-+			}
+ 			}
  			else if (num180 == Main.myPlayer && !Main.ServerSideCharacter)
  			{
- 				break;
-@@ -2675,6 +2903,22 @@
+@@ -2675,6 +2904,22 @@
  				}
  				else
  				{
@@ -541,7 +549,7 @@
  					Main.player[num55].AddBuff(num56, num57, fromNetPvP: true);
  				}
  			}
-@@ -2718,6 +2962,10 @@
+@@ -2718,6 +2963,10 @@
  			if (Main.netMode == 2)
  			{
  				NetMessage.TrySendData(58, -1, whoAmI, null, whoAmI, num17);
@@ -552,7 +560,7 @@
  				break;
  			}
  			Player player2 = Main.player[num16];
-@@ -3239,6 +3487,13 @@
+@@ -3239,6 +3488,13 @@
  		case 76:
  		{
  			int num175 = reader.ReadByte();
@@ -566,7 +574,7 @@
  			if (num175 != Main.myPlayer || Main.ServerSideCharacter)
  			{
  				if (Main.netMode == 2)
-@@ -3430,6 +3685,7 @@
+@@ -3430,6 +3686,7 @@
  			if (bitsByte[7])
  			{
  				bitsByte = reader.ReadByte();
@@ -574,7 +582,7 @@
  				if (bitsByte[2])
  				{
  					inner.scale = reader.ReadSingle();
-@@ -3447,6 +3703,7 @@
+@@ -3447,6 +3704,7 @@
  					inner.notAmmo = reader.ReadBoolean();
  				}
  			}
@@ -582,7 +590,7 @@
  			break;
  		}
  		case 89:
-@@ -3474,7 +3731,12 @@
+@@ -3474,7 +3732,12 @@
  			}
  			int num246 = reader.ReadInt32();
  			WorldUIAnchor worldUIAnchor;
@@ -596,7 +604,7 @@
  			{
  			case 255:
  				if (EmoteBubble.byID.ContainsKey(num246))
-@@ -3744,6 +4006,10 @@
+@@ -3744,6 +4007,10 @@
  				NetMessage.TrySendData(102, -1, -1, null, num117, (int)num118, other.X, other.Y);
  				break;
  			}
@@ -607,7 +615,7 @@
  			Player player12 = Main.player[num117];
  			for (int num119 = 0; num119 < 255; num119++)
  			{
-@@ -3886,7 +4152,11 @@
+@@ -3886,7 +4153,11 @@
  			int type8 = reader.ReadInt16();
  			int num75 = reader.ReadInt16();
  			int num76 = reader.ReadByte();
@@ -620,7 +628,7 @@
  			{
  				Player player8 = Main.player[num76];
  				for (int num77 = 0; num77 < num75; num77++)
-@@ -3966,12 +4236,16 @@
+@@ -3966,12 +4237,16 @@
  				BitsByte bitsByte3 = reader.ReadByte();
  				bool flag4 = bitsByte3[0];
  				bool pvp2 = bitsByte3[1];
@@ -638,7 +646,7 @@
  				}
  			}
  			break;
-@@ -4368,8 +4642,9 @@
+@@ -4368,8 +4643,9 @@
  			{
  				NetMessage.SendData(141, -1, whoAmI, null, (int)messageSource, (int)b10, velocity3.X, velocity3.Y, num96, num97);
  			}
@@ -649,7 +657,7 @@
  				LucyAxeMessage.CreateFromNet(messageSource, b10, new Vector2(num96, num97), velocity3);
  			}
  			break;
-@@ -4426,6 +4701,20 @@
+@@ -4426,6 +4702,20 @@
  			if (Main.netMode == 2)
  			{
  				num78 = whoAmI;
@@ -670,7 +678,7 @@
  			}
  			int num79 = reader.ReadByte();
  			Main.player[num78].TrySwitchingLoadout(num79);
-@@ -4525,9 +4814,14 @@
+@@ -4525,9 +4815,14 @@
  		{
  			short num45 = reader.ReadInt16();
  			short newSize = reader.ReadInt16();

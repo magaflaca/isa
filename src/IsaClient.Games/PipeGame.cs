@@ -35,6 +35,10 @@ public sealed class PipeGame
 	/// <summary>Both play at once (no turns, no turn clock): the board is an <see cref="IRealtimeBoard"/>.</summary>
 	public bool RealTime;
 
+	public bool Windowless;
+
+	public string Command;
+
 	/// <summary>Board sizes (small, medium, large) in UI pixels.</summary>
 	public int[] BoardSizes = { 180, 240, 300 };
 

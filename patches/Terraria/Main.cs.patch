@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68160 @@
+@@ -1,67846 +1,68192 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -79678,6 +79678,7 @@
 +			}
 +			// IsaClient: the GBA console turns Terraria's music down (1 when it's off)
 +			num *= IsaClient.Music.MediaFocus.GameSoundScale;
++			num *= IsaClient.Songs.SongPlayer.GameMusicScale;
 +			_musicSilencerCounter += (flag2 ? 1 : (-1));
 +			int num2 = 240;
 +			_musicSilencerCounter = Utils.Clamp(_musicSilencerCounter, 0, num2);
@@ -86510,6 +86511,10 @@
 +				linesOffset = -1;
 +			}
 +			chatMonitor.Offset(linesOffset);
++			if (keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Tab) && !oldKeyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Tab))
++			{
++				IsaClient.Community.CommandAutocomplete.Tab(shiftHeld);
++			}
 +		}
 +		if (inputTextEscape && !imeCompositionActive)
 +		{
@@ -86525,6 +86530,7 @@
 +			}
 +		}
 +		chatText = GetInputText(chatText);
++		chatText = IsaClient.Community.ChatEmojis.Replace(chatText);
 +		if (text != chatText)
 +		{
 +			int num = ChatLineWidthLimit - 10;
@@ -86544,6 +86550,7 @@
 +			return;
 +		}
 +		IsaClient.Community.TypedHistory.Add(chatText);
++		IsaClient.Community.CommandAutocomplete.Learn(chatText);
 +		// Characters, styles and schematics in the line go like pictures: under the message, through the pipe.
 +		chatText = IsaClient.Sharing.ShareChat.TakeShared(chatText);
 +		// Plugin Maker mode (.pai): the line (and the pictures attached) go to the Plugin Maker.
@@ -101010,6 +101017,11 @@
 +					return;
 +				}
 +				float num298 = proj.velocity.Length() + 16f;
++				if (!(num298 < 2000f) || !(proj.scale > 0.1f && proj.scale < 10f))
++				{
++					IsaClient.Rendering.AntiLag.WarnLagAttempt(proj.owner);
++					return;
++				}
 +				bool flag36 = num298 < 100f;
 +				Vector2 vector69 = Vector2.Normalize(proj.velocity);
 +				Microsoft.Xna.Framework.Rectangle rectangle15 = new Microsoft.Xna.Framework.Rectangle(0, 2, value81.Width, 40);
@@ -109851,6 +109863,10 @@
 +			}
 +			array = list.ToArray();
 +			ChatManager.DrawColorCodedStringWithShadow(spriteBatch, FontAssets.MouseText.Value, array, new Vector2(88f, screenHeight - 30), 0f, Vector2.Zero, Vector2.One, out hoveredSnippet);
++			if (string.IsNullOrEmpty(compositionString))
++			{
++				IsaClient.Community.CommandAutocomplete.DrawGhost(spriteBatch, new Vector2(88f + x, screenHeight - 30));
++			}
 +			if (hoveredSnippet > -1 && !PlayerInput.IgnoreMouseInterface)
 +			{
 +				array[hoveredSnippet].OnHover();
@@ -125918,6 +125934,10 @@
 +		{
 +			return teamColor[0];
 +		}
++		if ((uint)plr.team >= teamColor.Length)
++		{
++			return teamColor[0];
++		}
 +		if (plr.whoAmI == myPlayer)
 +		{
 +			return teamColor[plr.team];
@@ -127484,6 +127504,11 @@
 +
 +	protected void InitTargets()
 +	{
++		if (!IsaClient.Rendering.RenderTargetState.DeviceReady(base.GraphicsDevice))
++		{
++			ReleaseTargets();
++			return;
++		}
 +		if (!PreventUpdatingTargets)
 +		{
 +			UpdateDisplaySettings();
@@ -131154,6 +131179,10 @@
 +		{
 +			InitTargets();
 +		}
++		if (!drawToScreen && !WorldTargetsUsable())
++		{
++			drawToScreen = true;
++		}
 +		fpsCount++;
 +		if (!base.IsActive)
 +		{
@@ -131659,6 +131688,9 @@
 +		DrawCachedNPCs(DrawCacheNPCsOverPlayers, behindTiles: false);
 +		IsaClient.Movement.NpcBrain.DrawSkin(spriteBatch);
 +		IsaClient.Movement.NpcLook.Draw(spriteBatch);
++		IsaClient.Songs.SongVisuals.DrawWorld(spriteBatch);
++		IsaClient.Games.BreakoutArt.DrawWorld(spriteBatch);
++		IsaClient.Games.PingPong.DrawWorld(spriteBatch);
 +		if (!gamePaused)
 +		{
 +			essScale += (float)essDir * 0.01f;

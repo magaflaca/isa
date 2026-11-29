@@ -20,6 +20,31 @@ internal static class GameCommands
 		GameCommand(command, Chess.Game, ".chess");
 	}
 
+	internal static void PingPongCommand(CommandContext command)
+	{
+		string arg = command.Rest.Trim().ToLowerInvariant();
+		if (arg == "clear" || arg == "remove")
+		{
+			PingPong.Clear();
+			return;
+		}
+		if (arg == "again" || arg == "rematch" || arg == "replay")
+		{
+			if (GameLobby.Match == null || GameLobby.Match.Game != PingPong.Game || GameLobby.Match.State != MatchState.Over)
+			{
+				ClientChat.Error("No finished Ping Pong game to play again.");
+				return;
+			}
+			GameLobby.AskRematch();
+			if (GameLobby.Match != null && GameLobby.Match.State == MatchState.Over)
+			{
+				ClientChat.Info(IsaClient.Languages.L10n.F("Rematch asked: waiting for {0}.", GameLobby.Match.OpponentName));
+			}
+			return;
+		}
+		GameCommand(command, PingPong.Game, ".pingpong");
+	}
+
 	/// <summary>.tetris</summary>
 	internal static void TetrisCommand(CommandContext command)
 	{

@@ -22,6 +22,8 @@ IsaClient stands on a lot of other people's work. Thank you all.
 - **[Roslyn](https://github.com/dotnet/roslyn)** and **[ILSpy](https://github.com/icsharpcode/ILSpy)**, to compile and convert plugins.
 - **[yt-dlp](https://github.com/yt-dlp/yt-dlp)**, behind the music and video players.
 - **[Open.NAT](https://github.com/lontivero/Open.NAT)** (MIT), the port forwarding Terraria 1.4.6 uses when hosting.
+- **[Basic Pitch](https://github.com/spotify/basic-pitch)** by Spotify (Apache 2.0), the model that hears the notes when a song is converted.
+- **[ONNX Runtime](https://github.com/microsoft/onnxruntime)** (MIT), runs that model; downloaded on demand.
 
 ## Services
 

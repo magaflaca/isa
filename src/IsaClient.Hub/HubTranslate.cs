@@ -69,7 +69,8 @@ internal static class HubTranslate
 		y += Grid(sb, "tr:to", ChatLanguages.All, ChatTranslate.To, x, y, width, PickTo) + 14;
 
 		y += DrawTry(sb, x, y, width) + 10;
-		y += Footer(sb, "Free translations by MyMemory. Every install has its own daily quota (" + TranslatorAccounts.Email + "); when it runs out another one is used. If a translation fails, the message is sent as you typed it. Command: .translate <from> <to>", x, y, width);
+		y += DrawService(sb, x, y, width) + 10;
+		y += Footer(sb, "If a translation fails, the message is sent as you typed it. Command: .translate <from> <to>", x, y, width);
 		return y - start;
 	}
 
@@ -112,6 +113,7 @@ internal static class HubTranslate
 			new Option("tr:o:ctrl", I.Sign, "Ctrl + Right Click", "Translates one message (even with the chat translation off), or shows its original again.", () => IncomingTranslation.CtrlRightClick, v => IncomingTranslation.CtrlRightClick = v)
 		}) + 10;
 
+		y += DrawService(sb, x, y, width) + 10;
 		y += Footer(sb, "Right click copies a message as it came; Ctrl + right click translates it. Command: .translate in <language> (and players, server, client or mine to pick what is translated).", x, y, width);
 		return y - start;
 	}
@@ -121,6 +123,30 @@ internal static class HubTranslate
 	#region Pieces
 
 	private const int StatusHeight = 64;
+
+	private static readonly TranslationService[] Services = new[] { TranslationService.Google, TranslationService.MyMemory };
+
+	private static int DrawService(SpriteBatch sb, int x, int y, int width)
+	{
+		int start = y;
+		y += Label(sb, "Translation service", "the other one is used if it fails", x, y);
+		int each = (width - (Services.Length - 1) * 8) / Services.Length;
+		for (int i = 0; i < Services.Length; i++)
+		{
+			TranslationService service = Services[i];
+			bool on = Translator.Service == service;
+			string tip = (service == TranslationService.Google) ? "Google Translate: fast and natural, no quota to watch." : ("MyMemory: free daily quota per install (" + TranslatorAccounts.Email + "); another one is used when it runs out.");
+			if (HubKit.Button(sb, "tr:service:" + i, new Rectangle(x + i * (each + 8), y, each, 32), Translator.NameOf(service), on ? Color.Lerp(Theme.Slot, Theme.Accent, 0.45f) : Theme.Slot, tip, true, HubIcon.Item(I.WorldGlobe)) && !on)
+			{
+				Translator.Service = service;
+				ClientSettings.Save();
+				HubInput.Sound(12);
+			}
+		}
+		y += 38;
+		HubKit.Text(sb, IsaClient.Languages.L10n.F("Translations go through {0}; {1} is used if it fails.", Translator.NameOf(Translator.Service), Translator.NameOf(Translator.Fallback)), x, y, Theme.Muted, 0.66f);
+		return y + 18 - start;
+	}
 
 	private static int Header(SpriteBatch sb, string title, string text, int x, int y, int width)
 	{

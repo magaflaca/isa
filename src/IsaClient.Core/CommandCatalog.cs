@@ -102,6 +102,10 @@ public static class CommandCatalog
 			.Help(CommandSection.General, "", "Opens the Game Boy Advance / DS window: your own games (.gba, .nds or .zip; the DS emulator is downloaded the first time); in Pokémon FireRed, LeafGreen and Emerald you play as your Terraria character. Just for fun (no scores). Also in the panel: Games.");
 		CommandRegistry.Register(IsaClient.Games.SnakeArt.Command, "snakeart", "snakeworld")
 			.Help(CommandSection.General, "[width height | stop | clear]", "Snake with real blocks in the world, around the cursor: everyone here sees it. Arrow keys play; the walls are solid or wrap as in the Snake setting. Blocks go out at World Edit's Block & Wall Speed (Building > Network). stop ends it, clear removes its blocks.");
+		CommandRegistry.Register(IsaClient.Games.GameCommands.PingPongCommand, "pingpong", "pong")
+			.Help(CommandSection.General, "<player | all | bot | accept | decline | again | leave | clear>", "Retro Ping Pong against another IsaClient player, with real blocks in the world between you: everyone around sees it. The one invited answers with .pingpong accept; then the table goes up and you both stand beside it. Up and Down move your paddle. again plays a rematch, clear removes the table. Wins count on the Ping Pong board.");
+		CommandRegistry.Register(IsaClient.Games.BreakoutArt.Command, "breakout", "brickbreaker", "breakoutart")
+			.Help(CommandSection.General, "[stop | clear]", "Breakout with real blocks at the cursor, so everyone here sees it: Left and Right move the paddle, Up launches. Broken bricks drop fruit and other prizes to catch. Random levels; your best goes on the Breakout board.");
 		CommandRegistry.Register(IsaClient.Games.TetrisArt.Command, "tetrisart", "tetrisworld")
 			.Help(CommandSection.General, "[stop | clear]", "Tetris with real blocks in the world, around the cursor: everyone here sees it. Arrows move, rotate and drop; End (or Right Ctrl) drops at once, Right Shift holds. Blocks go out at World Edit's Block & Wall Speed. stop ends it, clear removes its blocks.");
 		CommandRegistry.Register(IsaClient.Games.GameCommands.ScoresCommand, "scores", "ranking", "top")
@@ -314,6 +318,12 @@ public static class CommandCatalog
 			.Help(CommandSection.Player, "[p|n|pr|o|e] [id] [projectile]", "Kills you. The death can be by a player (p), NPC (n), projectile (pr), other (o) or have no message (e).");
 		CommandRegistry.Register(Rejoin.RejoinCommand, "rj")
 			.Help(CommandSection.Info, "", "Rejoins the server you are on.");
+		CommandRegistry.Register(PeekMap.Command, "peekmap")
+			.Help(CommandSection.World, "[x y | all | stop]", "While peeking (eye button in the server list): asks for more of the map, the area under the camera, around a tile or all of it. Only vanilla servers answer; TShock sends the map once, with the join.");
+		CommandRegistry.Register(PeekTalk.Command, "peektalk")
+			.Help(CommandSection.World, "[name]", "While peeking: your chat goes out through a bot that joins for real with your look (default name: yours with _). Everyone sees it join. Again to stop.");
+		CommandRegistry.Register(PeekMap.FollowCommand, "peekfollow")
+			.Help(CommandSection.World, "", "While peeking: asks for the map under the camera as you walk or teleport, like a normal join loads it (on by default, only vanilla servers answer).");
 		CommandRegistry.Register(Combat.SummonMobCommand, "spawnmob", "summon", "summonmob", "npc")
 			.Help(CommandSection.Combat, "<npc id|name> [amount]", "Spawns NPCs (does not work on TShock).");
 		CommandRegistry.Register(GeneralCommands.CoinsCommand, "coins")
@@ -412,6 +422,8 @@ public static class CommandCatalog
 			.Help(CommandSection.Building, "<tile id>", "Removes every tile of that type.");
 		CommandRegistry.Register(TeleportTools.TeleportCommand, "tp")
 			.Help(CommandSection.Movement, "<x> <y> | <player>", "Teleports you to tile coordinates or to a player (part of the name is enough; quotes for names with spaces).");
+		CommandRegistry.Register(TeleportTools.TeleportAllCommand, "tpall")
+			.Help(CommandSection.Movement, "[seconds per player] | stop", "Teleports you to every player, one after another (.tpall 0.5 = half a second each; 1 by default).");
 		CommandRegistry.Register(Bombs.BombAmountCommand, "bamount")
 			.Help(CommandSection.Building, "<n>", "How many bombs the bomb filler drops.");
 		CommandRegistry.Register(Bombs.BombTypeCommand, "btype")
@@ -500,12 +512,14 @@ public static class CommandCatalog
 			.Help(CommandSection.General, "", "Loads your settings again from IsaConfig.json.");
 		CommandRegistry.Register(ServerDetection.TshockCommand, "tshock")
 			.Help(CommandSection.Info, "", "Tells you whether you are on a TShock server.");
+		CommandRegistry.Register(ServerDetection.DetectServerCommand, "detectserver")
+			.Help(CommandSection.Info, "[force]", "Checks now whether the server runs TShock (the same check as on join).");
 		CommandRegistry.Register(ClientChat.TextColorCommand, "textcolor", "clientcolor")
 			.Help(CommandSection.General, "<name> | <RRGGBB> | <r> <g> <b> | reset", "Color of the client's chat messages (default: a very light yellow). Names: red, sky, pink...");
 		CommandRegistry.Register(ChatColor.ChatColorCommand, "chatcolor", "chatcolour", "colorchat")
 			.Help(CommandSection.Chat, "[on|off] | <name> | <RRGGBB> | <r> <g> <b> | reset | list", "Sends your chat in a color ([c/FF66FF:text]) everyone sees. Items and other tags keep working. .chatcolor alone turns it on/off.");
 		CommandRegistry.Register(ChatTranslate.TranslateCommand, "translate", "tr", "translator")
-			.Help(CommandSection.Chat, "<from> <to> | <to> | on | off | swap | list | test <text> | in <language|on|off|players|server|client|mine>", "Translates what you type before sending it (e.g. .translate es en; from can be auto). .translate in es shows the messages that arrive in Spanish; Ctrl + right click a message translates just that one. Commands, [tags] and links are never translated.");
+			.Help(CommandSection.Chat, "<from> <to> | <to> | on | off | swap | list | test <text> | in <language|on|off|players|server|client|mine> | service <google|mymemory>", "Translates what you type before sending it (e.g. .translate es en; from can be auto). .translate in es shows the messages that arrive in Spanish; Ctrl + right click a message translates just that one. .translate service picks Google Translate or MyMemory (the other one is the fallback). Commands, [tags] and links are never translated.");
 		CommandRegistry.Register(IsaClient.Assistant.AskAssistant.AskCommand, "ask", "aiask")
 			.Help(CommandSection.Chat, "<question> | sources | forget", "Ask anything: it searches the web, reads the best pages and answers only from them, with numbered sources (only you see it). Settings: AI Assistant > Ask.");
 		CommandRegistry.Register(ChatCommands.PrefixCommand, "prefix", "commandprefix", "cmdprefix")
@@ -520,6 +534,12 @@ public static class CommandCatalog
 			.Help(CommandSection.Plugins, "<command>", "Runs a plugin console command, or C# (.pc Main.LocalPlayer.statLife = 500), from the chat.");
 		CommandRegistry.Register(IsaClient.Video.VideoPlayer.VideoCommand, "video", "vid", "watch")
 			.Help(CommandSection.Music, "<name|link|file> | pause | resume | stop | seek <time> | speed <x> | quality <720> | volume <0-100> | loop | download [link] | mini | max | search <words> | folder | quiet", "Watches a video (YouTube search, any video link, or a file) in the video window; alone it opens the window. download saves it as an .mp4 in Videos; quiet turns the game's sounds on or off while videos and songs play.");
+		CommandRegistry.Register(IsaClient.Songs.SongCommands.SongCommand, "song", "tune")
+			.Help(CommandSection.Music, "[name] | list | stop | pause | next | perform | studio", "Plays one of your songs with the Terraria instruments; alone it opens Experimental > Songs. perform: everyone near you hears it.");
+		CommandRegistry.Register(IsaClient.Songs.SongCommands.SongsCommand, "songbook")
+			.Help(CommandSection.Music, "", "Opens the Songs page (Experimental > Songs): your songs, converting songs and links, and the player.");
+		CommandRegistry.Register(IsaClient.Songs.SongCommands.StudioCommand, "studio", "songstudio")
+			.Help(CommandSection.Music, "[song name]", "Opens the Song Studio, a piano roll to write and edit songs.");
 		CommandRegistry.Register(IsaClient.Feedback.FeedbackCommands.ReportCommand, "report", "feedback")
 			.Help(CommandSection.General, "[bug|idea|feedback <text>] | crashes [on|off] | history", "Opens Report a Bug in the panel, or sends a quick report to the developers from the chat. crashes turns automatic crash reports on or off.");
 		CommandRegistry.Register(IsaClient.Feedback.FeedbackCommands.BugCommand, "bug", "bugreport")
@@ -554,6 +574,8 @@ public static class CommandCatalog
 		CommandRegistry.Describe(CommandSection.Bots, "[--nick a,b,c]", "Turns on the AI assistant while you are away; --nick adds names it answers to.", "afk");
 		CommandRegistry.Describe(CommandSection.World, "", "Downloads the world you are on to Terraria/Worlds (reveals the map first).", "wlddown", "worlddownload", "wlddownload", "wld");
 		CommandRegistry.Describe(CommandSection.World, "", "Downloads the world right away, without revealing the map first.", "wlddownnow", "worlddownloadnow");
+		CommandRegistry.Describe(CommandSection.World, "", "While peeking: downloads the world as far as it has arrived (what wasn't sent stays empty).", "peekwlddown");
+		CommandRegistry.Describe(CommandSection.World, "", "Takes your own player around the world so the server sends every part of it, reveals the map and downloads the world. Use it again to cancel.", "crazywlddown");
 		CommandRegistry.Describe(CommandSection.World, "", "Reveals the whole map by asking the server for every section. Use it again to cancel.", "revmap", "revealmap");
 		CommandRegistry.Describe(CommandSection.World, "", "Map reveal with section requests only (no fallback to the legacy method).", "revmapmodern", "revealmapmodern");
 		CommandRegistry.Describe(CommandSection.World, "", "Map reveal with the legacy method.", "legacyrevmap", "legacyrevealmap");

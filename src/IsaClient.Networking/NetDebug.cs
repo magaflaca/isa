@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using IsaClient.Building;
 using IsaClient.Community;
 using IsaClient.Core;
@@ -30,6 +31,7 @@ public static class NetDebug
 		}
 		float y = 40f;
 		float centerX = (float)Main.screenWidth / 2f;
+		DrawPeekText(spriteBatch, centerX);
 		if (ShowNetplayText && Main.netMode == 1 && Netplay.Connection.IsActive)
 		{
 			string text = "TimeOutTimer: " + Netplay.Connection.TimeOutTimer;
@@ -73,6 +75,43 @@ public static class NetDebug
 		{
 			Utils.DrawBorderStringBig(spriteBatch, IsaClient.Languages.L10n.T(Main.statusText), new Vector2(centerX, 180f), Color.White, 1f, 0.5f, 0.5f);
 		}
+	}
+
+	/// <summary>Peeking (PeekJoin): what it is and its commands, in the free space at the top between the hotbar and the life bar.</summary>
+	private static void DrawPeekText(SpriteBatch spriteBatch, float centerX)
+	{
+		if (!PeekJoin.Active)
+		{
+			return;
+		}
+		string status = "Peeking, not spawned on the server | Packets kept: " + PeekJoin.DroppedPackets + " | Map: " + PeekMap.LoadedSections + "/" + PeekMap.TotalSections + " sections";
+		if (PeekMap.AreasLeft > 0)
+		{
+			status += ", " + PeekMap.AreasLeft + " areas left";
+		}
+		status = IsaClient.Languages.L10n.T(status);
+		float left = HotbarRight() + 12f;
+		float right = Main.screenWidth - LifeBarSpace;
+		float widest = System.Math.Max(FontAssets.MouseText.Value.MeasureString(status).X, FontAssets.MouseText.Value.MeasureString(PeekMap.Commands).X);
+		float scale = System.Math.Min(0.8f, (right - left) / widest);
+		Vector2 at = new Vector2((left + right) / 2f, 28f);
+		Color color = new Color(120, 190, 255);
+		Utils.DrawBorderString(spriteBatch, status, at, color, scale, 0.5f, 0.5f);
+		Utils.DrawBorderString(spriteBatch, PeekMap.Commands, at + new Vector2(0f, 20f * scale + 2f), color, scale, 0.5f, 0.5f);
+	}
+
+	/// <summary>Room the life and mana bars, minimap buttons and their icons take at the top right.</summary>
+	private const float LifeBarSpace = 400f;
+
+	/// <summary>Where the hotbar ends, as Main.GUIHotbarDrawInner lays its slots out.</summary>
+	private static float HotbarRight()
+	{
+		float x = 20f;
+		for (int i = 0; i < Main.hotbarScale.Length; i++)
+		{
+			x += (int)(TextureAssets.InventoryBack.Width() * Main.hotbarScale[i]) + 4;
+		}
+		return x;
 	}
 
 	internal static readonly Dictionary<int, string> PlayerPacketNames = new Dictionary<int, string>

@@ -205,8 +205,12 @@ public static class MapReveal
 		case "wld":
 			StartWorldDownload(revealFirst: true);
 			return true;
+		case "crazywlddown":
+			CrazyDownload.Toggle();
+			return true;
 		case "wlddownnow":
 		case "worlddownloadnow":
+		case "peekwlddown":
 			StartWorldDownload(revealFirst: false);
 			return true;
 		case "revmap":
@@ -266,6 +270,7 @@ public static class MapReveal
 	public static void Update()
 	{
 		CleanupLegacyRevealProjectiles();
+		CrazyDownload.Update();
 		if (Main.gameMenu)
 		{
 			ForgetSectionMethod();
@@ -657,8 +662,9 @@ public static class MapReveal
 			return false;
 		}
 		int unloaded = CountUnloadedSections();
-		if (unloaded == 0)
+		if (unloaded == 0 || IsaClient.Networking.PeekJoin.Active)
 		{
+			// Peeking: the server only takes the join's own map request, so only what has arrived is revealed.
 			Message("Refreshing Map.", ClientChat.AccentColor);
 			RefreshMapAsync(allTiles: false);
 			return false;
@@ -1057,7 +1063,7 @@ public static class MapReveal
 		}
 		// Legacy as always; with RevealTrimAllMethods / RevealKeepFarSmall (on by default) every method: a huge world
 		// doesn't fit in memory unless what's far from you is let go or kept small as it arrives.
-		if (!_revealing || (_mode != RevealMode.RawLegacy && !RevealTrimAllMethods && !RevealKeepFarSmall) || Main.Map == null || Main.tile == null)
+		if ((!_revealing && !CrazyDownload.Active) || (_mode != RevealMode.RawLegacy && !RevealTrimAllMethods && !RevealKeepFarSmall) || Main.Map == null || Main.tile == null)
 		{
 			return;
 		}
@@ -1554,6 +1560,11 @@ public static class MapReveal
 		}
 	}
 
+	public static void RefreshMap()
+	{
+		RefreshMapAsync(allTiles: false);
+	}
+
 	private static void RefreshMapAsync(bool allTiles)
 	{
 		if (_refreshingMap || Main.Map == null)
@@ -1625,7 +1636,7 @@ public static class MapReveal
 			return;
 		}
 		int unloaded = CountUnloadedSections();
-		if (revealFirst && unloaded > 0)
+		if (revealFirst && unloaded > 0 && !IsaClient.Networking.PeekJoin.Active)
 		{
 			if (_revealing)
 			{

@@ -23,6 +23,7 @@ The game stays in its `Terraria.*` namespaces. Everything IsaClient adds lives i
 | `IsaClient.Items` | Custom items: My Items, item files, item sharing |
 | `IsaClient.Identity` | The client's permanent id |
 | `IsaClient.Music`, `IsaClient.Video` | Music and video players |
+| `IsaClient.Songs` | Songs played with the game's instruments: player, Song Studio, conversion (MIDI, audio), sharing |
 | `IsaClient.Assistant` | AI assistant, `.ask`, Plugin Maker |
 | `IsaClient.MultiClient` | Bots and possession |
 | `IsaClient.Games`, `IsaClient.Casino`, `IsaClient.Gba`, `IsaClient.Psp` | Mini games and emulators |

@@ -1096,13 +1096,230 @@ internal static class HubItemEditor
 		HubKit.RawText(sb, IsaClient.Languages.L10n.F("{0} projectiles per use", ShotPreview.Count), stage.X + 6, stage.Bottom - 18, Theme.Muted, 0.56f);
 	}
 
+	private sealed class SpriteLook
+	{
+		public Rectangle Crop;
+
+		public bool Good;
+
+		public bool Thin;
+	}
+
+	private static readonly Dictionary<int, SpriteLook> _spriteLooks = new Dictionary<int, SpriteLook>();
+
+	private static Dictionary<int, int> _projectileItems;
+
+	private static readonly Dictionary<int, int> _projectileNpcs = new Dictionary<int, int>();
+
+	private static readonly Dictionary<int, int> KnownProjectileNpcs = new Dictionary<int, int>
+	{
+		[ProjectileID.EyeLaser] = NPCID.WallofFleshEye,
+		[ProjectileID.CursedFlameHostile] = NPCID.Spazmatism,
+		[ProjectileID.EyeFire] = NPCID.Spazmatism,
+		[ProjectileID.DeathLaser] = NPCID.Retinazer,
+		[ProjectileID.BombSkeletronPrime] = NPCID.SkeletronPrime,
+		[ProjectileID.Skull] = NPCID.SkeletronHead,
+		[ProjectileID.EyeBeam] = NPCID.GolemHead,
+		[ProjectileID.Fireball] = NPCID.GolemHead,
+		[ProjectileID.SeedPlantera] = NPCID.Plantera,
+		[ProjectileID.PoisonSeedPlantera] = NPCID.Plantera,
+		[ProjectileID.ThornBall] = NPCID.Plantera,
+		[ProjectileID.Stinger] = NPCID.Hornet,
+		[ProjectileID.FlamingScythe] = NPCID.Pumpking,
+		[ProjectileID.FrostWave] = NPCID.IceQueen,
+		[ProjectileID.FrostShard] = NPCID.IceQueen,
+		[ProjectileID.SaucerMissile] = NPCID.MartianSaucerCore,
+		[ProjectileID.SaucerLaser] = NPCID.MartianSaucerCore,
+		[ProjectileID.SaucerScrap] = NPCID.MartianSaucerCore,
+		[ProjectileID.PhantasmalEye] = NPCID.MoonLordHead,
+		[ProjectileID.PhantasmalSphere] = NPCID.MoonLordHead,
+		[ProjectileID.PhantasmalDeathray] = NPCID.MoonLordHead,
+		[ProjectileID.PhantasmalBolt] = NPCID.MoonLordHead,
+		[ProjectileID.ShadowBeamHostile] = NPCID.Necromancer,
+		[ProjectileID.InfernoHostileBolt] = NPCID.DiabolistRed,
+		[ProjectileID.InfernoHostileBlast] = NPCID.DiabolistRed,
+		[ProjectileID.LostSoulHostile] = NPCID.RaggedCaster,
+		[ProjectileID.NebulaLaser] = NPCID.NebulaSoldier,
+		[ProjectileID.VortexLaser] = NPCID.VortexRifleman,
+		[ProjectileID.DD2OgreStomp] = NPCID.DD2OgreT2,
+		[ProjectileID.DD2OgreSmash] = NPCID.DD2OgreT2,
+		[ProjectileID.DD2DarkMageHeal] = NPCID.DD2DarkMageT1,
+		[ProjectileID.QueenSlimeSmash] = NPCID.QueenSlimeBoss,
+		[ProjectileID.FairyQueenHymn] = NPCID.HallowBoss,
+		[ProjectileID.BlowupSmokeMoonlord] = NPCID.MoonLordHead
+	};
+
+	private static readonly Dictionary<int, int> _projectileNamedItems = new Dictionary<int, int>();
+
+	private static int ProjectileNamedItem(int type)
+	{
+		if (_projectileNamedItems.TryGetValue(type, out int item))
+		{
+			return item;
+		}
+		item = 0;
+		string display = Lang.GetProjectileName(type).Value;
+		if (ProjectileID.Search.TryGetName(type, out string name))
+		{
+			int bestLength = 4;
+			for (int i = 1; i < ItemID.Count; i++)
+			{
+				if (ItemID.Sets.Deprecated[i])
+				{
+					continue;
+				}
+				if (!string.IsNullOrEmpty(display) && Lang.GetItemNameValue(i) == display)
+				{
+					item = i;
+					break;
+				}
+				if (ItemID.Search.TryGetName(i, out string itemName) && itemName.Length > bestLength && name.Length > itemName.Length && name.StartsWith(itemName, StringComparison.Ordinal))
+				{
+					bestLength = itemName.Length;
+					item = i;
+				}
+			}
+		}
+		_projectileNamedItems[type] = item;
+		return item;
+	}
+
+	private static SpriteLook LookOf(int key, ReLogic.Content.Asset<Texture2D> asset, int frames)
+	{
+		if (_spriteLooks.TryGetValue(key, out SpriteLook look))
+		{
+			return look;
+		}
+		if (!asset.IsLoaded)
+		{
+			return null;
+		}
+		look = new SpriteLook();
+		try
+		{
+			Texture2D tex = asset.Value;
+			int w = tex.Width;
+			int h = Math.Max(1, tex.Height / Math.Max(1, frames));
+			Color[] data = new Color[w * h];
+			tex.GetData(0, new Rectangle(0, 0, w, h), data, 0, data.Length);
+			int minX = w, minY = h, maxX = -1, maxY = -1, visible = 0, magenta = 0;
+			bool uniform = true;
+			Color firstColor = data.Length > 0 ? data[0] : Color.Transparent;
+			for (int y = 0; y < h; y++)
+			{
+				for (int x = 0; x < w; x++)
+				{
+					Color c = data[y * w + x];
+					if (c != firstColor)
+					{
+						uniform = false;
+					}
+					if (c.A <= 20)
+					{
+						continue;
+					}
+					visible++;
+					if (c.R > 235 && c.G < 30 && c.B > 235)
+					{
+						magenta++;
+					}
+					minX = Math.Min(minX, x);
+					minY = Math.Min(minY, y);
+					maxX = Math.Max(maxX, x);
+					maxY = Math.Max(maxY, y);
+				}
+			}
+			if (visible >= 6 && magenta * 2 < visible && !(uniform && firstColor.A > 0))
+			{
+				look.Crop = new Rectangle(minX, minY, maxX - minX + 1, maxY - minY + 1);
+				look.Good = true;
+				look.Thin = Math.Max(look.Crop.Width, look.Crop.Height) > 5 * Math.Min(look.Crop.Width, look.Crop.Height);
+			}
+		}
+		catch (Exception ex)
+		{
+			ClientLog.LogException(ex);
+		}
+		_spriteLooks[key] = look;
+		return look;
+	}
+
+	private static int ProjectileSourceItem(int type)
+	{
+		if (_projectileItems == null)
+		{
+			_projectileItems = new Dictionary<int, int>();
+			Dictionary<int, int> ranks = new Dictionary<int, int>();
+			foreach (KeyValuePair<int, Item> pair in ContentSamples.ItemsByType)
+			{
+				Item item = pair.Value;
+				if (item.shoot <= 0 || ItemID.Sets.Deprecated[pair.Key])
+				{
+					continue;
+				}
+				int rank = (item.useAmmo > 0 ? 2 : (item.ammo > 0 ? 0 : 1)) * 100000 + pair.Key;
+				if (!ranks.TryGetValue(item.shoot, out int best) || rank < best)
+				{
+					ranks[item.shoot] = rank;
+					_projectileItems[item.shoot] = pair.Key;
+				}
+			}
+		}
+		return _projectileItems.TryGetValue(type, out int id) ? id : 0;
+	}
+
+	private static int ProjectileSourceNpc(int type)
+	{
+		if (_projectileNpcs.TryGetValue(type, out int npc))
+		{
+			return npc;
+		}
+		npc = 0;
+		if (KnownProjectileNpcs.TryGetValue(type, out int known))
+		{
+			npc = known;
+		}
+		else if (ProjectileID.Search.TryGetName(type, out string name))
+		{
+			int bestLength = 3;
+			for (int n = 1; n < NPCID.Count; n++)
+			{
+				if (NPCID.Search.TryGetName(n, out string npcName) && npcName.Length > bestLength && name.Length > npcName.Length && name.StartsWith(npcName, StringComparison.Ordinal))
+				{
+					bestLength = npcName.Length;
+					npc = n;
+				}
+			}
+		}
+		_projectileNpcs[type] = npc;
+		return npc;
+	}
+
+	private static void DrawSprite(SpriteBatch sb, Texture2D tex, Rectangle crop, Rectangle box, bool diagonal)
+	{
+		float room = box.Width - 4;
+		Vector2 center = new Vector2(box.Center.X, box.Center.Y);
+		if (diagonal)
+		{
+			float length = Math.Max(crop.Width, crop.Height);
+			float thickness = Math.Min(crop.Width, crop.Height);
+			float fit = Math.Min(room * 1.3f / length, room * 0.5f / Math.Max(1f, thickness));
+			float s = (fit >= 1f) ? Math.Min(2f, (float)Math.Floor(fit)) : fit;
+			float rotation = (crop.Height >= crop.Width) ? MathHelper.PiOver4 : -MathHelper.PiOver4;
+			sb.Draw(tex, center, crop, Color.White, rotation, new Vector2(crop.Width, crop.Height) / 2f, s, SpriteEffects.None, 0f);
+			return;
+		}
+		float scaleFit = Math.Min(room / crop.Width, room / crop.Height);
+		float scale = (scaleFit >= 1f) ? Math.Min(3f, (float)Math.Floor(scaleFit)) : scaleFit;
+		sb.Draw(tex, center, crop, Color.White, 0f, new Vector2(crop.Width, crop.Height) / 2f, scale, SpriteEffects.None, 0f);
+	}
+
 	private static void DrawProjectile(SpriteBatch sb, int type, Rectangle box)
 	{
 		if (type <= 0 || type >= ProjectileID.Count)
 		{
 			return;
 		}
-		// Projectiles the game draws with an item's sprite.
 		int asItem = type switch
 		{
 			857 => I.FirstFractal,
@@ -1114,26 +1331,54 @@ internal static class HubItemEditor
 			HubIcon.Item(asItem).Draw(sb, new Rectangle(box.X + 2, box.Y + 2, box.Width - 4, box.Height - 4), Color.White, 1f);
 			return;
 		}
-		if (ContentSamples.ProjectilesByType.TryGetValue(type, out Projectile sample) && (sample.alpha >= 255 || sample.hide))
-		{
-			// Seen in game only as its dust (powders, bolts, beams).
-			HubIcon.Item(I.Cloud).Draw(sb, new Rectangle(box.X + 6, box.Y + 6, box.Width - 12, box.Height - 12), Color.White * 0.5f, 1f);
-			return;
-		}
 		ReLogic.Content.Asset<Texture2D> asset = TextureAssets.Projectile[type];
 		if (!asset.IsLoaded)
 		{
-			// Still loading (it would draw the magenta placeholder).
 			Main.instance.LoadProjectile(type);
 			return;
 		}
-		Texture2D tex = asset.Value;
-		int frames = Math.Max(1, Main.projFrames[type]);
-		int h = Math.Max(1, tex.Height / frames);
-		float fit = Math.Min((box.Width - 4) / (float)tex.Width, (box.Height - 4) / (float)h);
-		// Small sprites grow (whole steps, never blurry); big ones shrink to fit.
-		float scale = (fit >= 1f) ? Math.Min(3f, (float)Math.Floor(fit)) : fit;
-		sb.Draw(tex, new Vector2(box.Center.X, box.Center.Y), new Rectangle(0, 0, tex.Width, h), Color.White, 0f, new Vector2(tex.Width, h) / 2f, scale, SpriteEffects.None, 0f);
+		SpriteLook look = LookOf(type, asset, Main.projFrames[type]);
+		if (look == null)
+		{
+			return;
+		}
+		if (look.Good && !look.Thin)
+		{
+			DrawSprite(sb, asset.Value, look.Crop, box, diagonal: false);
+			return;
+		}
+		int item = ProjectileSourceItem(type);
+		if (item <= 0 && !KnownProjectileNpcs.ContainsKey(type))
+		{
+			item = ProjectileNamedItem(type);
+		}
+		if (item > 0)
+		{
+			HubIcon.Item(item).Draw(sb, new Rectangle(box.X + 3, box.Y + 3, box.Width - 6, box.Height - 6), Color.White, 1f);
+			return;
+		}
+		int npc = ProjectileSourceNpc(type);
+		if (npc > 0)
+		{
+			ReLogic.Content.Asset<Texture2D> npcAsset = TextureAssets.Npc[npc];
+			if (!npcAsset.IsLoaded)
+			{
+				Main.instance.LoadNPC(npc);
+				return;
+			}
+			SpriteLook npcLook = LookOf(-npc, npcAsset, Main.npcFrameCount[npc]);
+			if (npcLook != null && npcLook.Good)
+			{
+				DrawSprite(sb, npcAsset.Value, npcLook.Crop, box, diagonal: false);
+				return;
+			}
+		}
+		if (look.Good)
+		{
+			DrawSprite(sb, asset.Value, look.Crop, box, diagonal: true);
+			return;
+		}
+		HubKit.Text(sb, "?", box.Center.X - 4, box.Center.Y - 9, Theme.Muted, 0.8f);
 	}
 
 	#endregion

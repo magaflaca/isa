@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria.Chat;
 using Terraria.GameContent;
 using Terraria.GameInput;
+using Terraria.Graphics;
 using Terraria.Graphics.Capture;
 using Terraria.UI.Chat;
 using IsaClient.Building;
@@ -19,6 +20,23 @@ namespace Terraria;
 
 public partial class Main
 {
+	private bool WorldTargetsUsable()
+	{
+		if (!targetSet || !RenderTargetState.DeviceReady(base.GraphicsDevice))
+		{
+			return false;
+		}
+		WorldSceneLayerTarget[] layers = new WorldSceneLayerTarget[7] { waterTarget, backWaterTarget, tileTarget, tile2Target, wallTarget, backgroundTarget, backgroundTargetSwap };
+		foreach (WorldSceneLayerTarget layer in layers)
+		{
+			if (layer == null || !layer.Usable)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	/// <summary>Set while the Item Editor's preview draws projectiles (their batch keeps the stage's transform).</summary>
 	public static Matrix? IsaTransform;
 
@@ -323,6 +341,17 @@ public partial class Main
 			catch (Exception gamesEx)
 			{
 				IsaClient.Core.ClientLog.LogException(gamesEx);
+			}
+			try
+			{
+				IsaClient.Songs.SongPlayer.Update();
+				IsaClient.Songs.SongVisuals.Update();
+				IsaClient.Songs.SongStudio.Update();
+				IsaClient.Songs.SongMiniPlayer.Ensure();
+			}
+			catch (Exception songsEx)
+			{
+				IsaClient.Core.ClientLog.LogOnce(songsEx);
 			}
 			IsaClient.Hub.ClientHub.Update();
 			IsaClient.Menu.ProxyMenu.Update();

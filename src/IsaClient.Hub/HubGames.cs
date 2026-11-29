@@ -93,7 +93,7 @@ internal static class HubGames
 		// Any other game over the pipe (none yet) after them.
 		foreach (PipeGame game in GameLobby.Games)
 		{
-			if (game != Chess.Game && game != TetrisBattle.Game && game != TicTacToe.Game)
+			if (game != Chess.Game && game != TetrisBattle.Game && game != TicTacToe.Game && game != PingPong.Game)
 			{
 				y = DrawGameCard(sb, game, x, y, width) + 10;
 			}
@@ -112,6 +112,7 @@ internal static class HubGames
 			GamePlays.Chess => Chess.Game,
 			GamePlays.TetrisVersus => TetrisBattle.Game,
 			GamePlays.TicTacToe => TicTacToe.Game,
+			GamePlays.PingPong => PingPong.Game,
 			_ => null
 		};
 	}
@@ -728,6 +729,10 @@ internal static class HubGames
 			return HubIcon.Game(TetrisBattle.Game);
 		case Scores.Snake:
 			return HubIcon.Item(I.Apple);
+		case Scores.Breakout:
+			return HubIcon.Item(I.DiamondGemsparkBlock);
+		case Scores.Pong:
+			return HubIcon.Game(PingPong.Game);
 		case Scores.Poker:
 			return HubIcon.Item(IsaClient.Casino.CasinoWindow.IconItem);
 		case Scores.Blackjack:
@@ -754,6 +759,10 @@ internal static class HubGames
 			return IsaClient.Languages.L10n.T("Rank points from Tetris against players: 3 a win.");
 		case Scores.Snake:
 			return IsaClient.Languages.L10n.T("Your best Snake score. Faster games and solid walls give more a fruit.");
+		case Scores.Breakout:
+			return IsaClient.Languages.L10n.T("Your best Breakout score (.breakout). Later levels give more a brick.");
+		case Scores.Pong:
+			return IsaClient.Languages.L10n.T("Rank points from Ping Pong against players (.pingpong): 3 a win. The computer doesn't count.");
 		case Scores.Poker:
 			return IsaClient.Languages.L10n.T("Chips won (or lost) at Poker, with the computer and with players. Hands won, lost and split.");
 		case Scores.Blackjack:
@@ -761,7 +770,7 @@ internal static class HubGames
 		case Scores.Bets:
 			return IsaClient.Languages.L10n.T("Chips won (or lost) on the slot machine, the Roulette and the races.");
 		default:
-			return IsaClient.Languages.L10n.T("Everything together: Tetris best / 100, Snake best / 5, Versus points x5, Tic Tac Toe points x4, Chess (rating - 1000) x1.5 + 3 a game, and chips won at the casino / 10. Games with players weigh more, Chess the most.");
+			return IsaClient.Languages.L10n.T("Everything together: Tetris best / 100, Snake best / 5, Breakout best / 50, Versus and Ping Pong points x5, Tic Tac Toe points x4, Chess (rating - 1000) x1.5 + 3 a game, and chips won at the casino / 10. Games with players weigh more, Chess the most.");
 		}
 	}
 
@@ -772,7 +781,7 @@ internal static class HubGames
 			long chips = (long)e.Score - Scores.CasinoBase;
 			return ((chips > 0) ? "+" : "") + chips.ToString("N0");
 		}
-		return (board == Scores.TicTacToe || board == Scores.TetrisVersus) ? IsaClient.Languages.L10n.F("{0} pts", e.Score) : e.Score.ToString("N0");
+		return (board == Scores.TicTacToe || board == Scores.TetrisVersus || board == Scores.Pong) ? IsaClient.Languages.L10n.F("{0} pts", e.Score) : e.Score.ToString("N0");
 	}
 
 	/// <summary>The Scores page: a tab per board (Global first), your place on top, then everyone.</summary>
@@ -818,7 +827,7 @@ internal static class HubGames
 		}
 		else
 		{
-			HubKit.Text(sb, (_board == Scores.Chess || _board == Scores.TicTacToe) ? "Play against a player to get on this board." : "Play a game to get on the board.", head.X + 70, head.Y + 32, Color.White, 0.78f, width - 250);
+			HubKit.Text(sb, (_board == Scores.Chess || _board == Scores.TicTacToe || _board == Scores.Pong) ? "Play against a player to get on this board." : "Play a game to get on the board.", head.X + 70, head.Y + 32, Color.White, 0.78f, width - 250);
 		}
 		string[] hint = HubKit.Wrap(BoardHint(_board), width - 250, 0.58f, 2);
 		for (int i = 0; i < hint.Length; i++)
@@ -827,8 +836,9 @@ internal static class HubGames
 		}
 		bool tetris = _board == Scores.Tetris || _board == Scores.Global;
 		bool snake = _board == Scores.Snake;
+		bool breakout = _board == Scores.Breakout;
 		bool casino = _board == Scores.Poker || _board == Scores.Blackjack || _board == Scores.Bets;
-		if (HubKit.Button(sb, "scores:play", new Rectangle(head.Right - 160, head.Y + 25, 146, 32), tetris ? "Play Tetris" : (snake ? "Play Snake" : (casino ? "Open the casino" : "Play games")), Green, null, !Main.gameMenu, tetris ? HubIcon.Item(I.AmethystGemsparkBlock) : BoardIcon(_board)))
+		if (HubKit.Button(sb, "scores:play", new Rectangle(head.Right - 160, head.Y + 25, 146, 32), tetris ? "Play Tetris" : (snake ? "Play Snake" : (breakout ? "Play Breakout" : (casino ? "Open the casino" : "Play games"))), Green, breakout ? "Builds the Breakout field above you, in the world." : null, !Main.gameMenu, tetris ? HubIcon.Item(I.AmethystGemsparkBlock) : BoardIcon(_board)))
 		{
 			if (casino)
 			{
@@ -841,6 +851,10 @@ internal static class HubGames
 			else if (snake)
 			{
 				Snake.Open();
+			}
+			else if (breakout)
+			{
+				BreakoutArt.StartNearYou();
 			}
 			else
 			{
@@ -908,9 +922,9 @@ internal static class HubGames
 			if (_board == Scores.Global)
 			{
 				(int t, int v, int c, int x3, int s) = Scores.GlobalParts(e.Id);
-				sub = IsaClient.Languages.L10n.F("Tetris {0}  ·  Snake {1}  ·  Versus {2}  ·  Chess {3}  ·  Tic Tac Toe {4}  ·  Casino {5}", t, s, v, c, x3, Scores.CasinoPart(e.Id));
+				sub = IsaClient.Languages.L10n.F("Tetris {0}  ·  Snake {1}  ·  Breakout {2}  ·  Versus {3}  ·  Chess {4}  ·  Tic Tac Toe {5}  ·  Casino {6}", t, s, Scores.BreakoutPart(e.Id), v, c, x3, Scores.CasinoPart(e.Id));
 			}
-			else if (_board == Scores.Tetris || _board == Scores.Snake)
+			else if (_board == Scores.Tetris || _board == Scores.Snake || _board == Scores.Breakout)
 			{
 				sub = mine ? IsaClient.Languages.L10n.T("you") : Ago(e.When);
 			}
@@ -924,7 +938,7 @@ internal static class HubGames
 			{
 				HubKit.Fill(sb, new Rectangle(mx, r.Y + (podium ? 30 : 26), 6, 6), new Color(110, 230, 110));
 				subX += 10;
-				if (_board == Scores.Tetris || _board == Scores.Snake)
+				if (_board == Scores.Tetris || _board == Scores.Snake || _board == Scores.Breakout)
 				{
 					sub = IsaClient.Languages.L10n.F("here now as {0}", Main.player[here].name);
 				}

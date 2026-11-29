@@ -1,0 +1,14 @@
+--- a/Terraria.Net.Sockets/GNS_Socket.cs
++++ b/Terraria.Net.Sockets/GNS_Socket.cs
+@@ -167,6 +167,11 @@
+ 
+ 	unsafe void ISocket.AsyncSend(byte[] data, int offset, int size, SocketSendCallback callback, object state)
+ 	{
++		if (!IsaClient.Networking.PeekJoin.FilterOutgoing(this, ref data, ref offset, ref size))
++		{
++			callback(state);
++			return;
++		}
+ 		lock (socketState)
+ 		{
+ 			if (ConnectionHandle == 0 || !Connected)

@@ -1,8 +1,11 @@
 --- a/Terraria.Chat/ChatHelper.cs
 +++ b/Terraria.Chat/ChatHelper.cs
-@@ -73,6 +73,11 @@
+@@ -71,8 +71,13 @@
+ 
+ 	public static void SendChatMessageFromClient(ChatMessage message)
  	{
- 		if (!message.IsConsumed)
+-		if (!message.IsConsumed)
++		if (!message.IsConsumed && !IsaClient.Networking.PeekJoin.BlockChat(message.Text))
  		{
 +			// Characters the font lacks (‑, —, curly quotes...) go out plain, or everyone sees *.
 +			message.Text = IsaClient.Core.ChatText.Plain(message.Text);

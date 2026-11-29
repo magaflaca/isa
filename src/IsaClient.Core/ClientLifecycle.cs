@@ -414,7 +414,10 @@ public static class ClientLifecycle
 		IsaClient.Movement.PixieMode.Update();
 		IsaClient.Movement.NpcBrain.Update();
 		IsaClient.Movement.NpcLook.Update();
+		IsaClient.Movement.TeleportTools.UpdateTour();
 		IsaClient.WorldTools.TileSearch.Update();
+		IsaClient.Networking.PeekJoin.Update();
+		IsaClient.Networking.PeekMap.Update();
 		if (Bombs.BombFiller && Selection.SelectionMode && ServerDetection.TShockDisableTime <= 0)
 		{
 			Bombs.BombFillSelection();
@@ -462,6 +465,7 @@ public static class ClientLifecycle
 		{
 			ServerDetection.AwaitTshockResponseTime--;
 		}
+		ServerDetection.ReportProbe();
 		if (ServerDetection.AwaitingTshockPvpResponseTime > 0 && Netplay.Connection.TimeOutTimer < 40)
 		{
 			ServerDetection.AwaitingTshockPvpResponseTime--;
@@ -498,6 +502,7 @@ public static class ClientLifecycle
 	public static void OnEnterWorld()
 	{
 		IsaClient.Plugins.PluginHost.OnEnterWorld();
+		IsaClient.Networking.PeekJoin.OnEnterWorld();
 		IsaClient.Networking.VanishDetection.ResetJoins();
 		if (ShowWelcomeMessage)
 		{
@@ -520,11 +525,13 @@ public static class ClientLifecycle
 			}
 		}
 		HasLoadedIntoWorld = true;
-		if (!Main.ServerSideCharacter && !ServerDetection.OnTshockServer && Main.netMode == 1)
+		if (Main.netMode == 1 && ServerDetection.KnownTShock())
 		{
-			RawPackets.SendModifiedData(147);
-			NetMessage.SendData(147, -1, -1, null, Main.myPlayer, Main.LocalPlayer.CurrentLoadoutIndex);
-			ServerDetection.AwaitTshockResponseTime = 300;
+			ServerDetection.OnTshockServer = true;
+		}
+		if (!Main.ServerSideCharacter && !ServerDetection.OnTshockServer && Main.netMode == 1 && ServerDetection.Probe)
+		{
+			ServerDetection.SendProbe();
 		}
 		ServerDetection.AwaitingTshockPvpResponseTime = 0;
 		Selection.ConcurrentPastes = 0;

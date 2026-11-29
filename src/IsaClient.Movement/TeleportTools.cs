@@ -540,6 +540,84 @@ public static class TeleportTools
 		NetMessage.SendData(13, -1, -1, null, Main.myPlayer);
 	}
 
+	private static readonly System.Collections.Generic.List<int> _tourQueue = new System.Collections.Generic.List<int>();
+
+	private static int _tourInterval;
+
+	private static int _tourWait;
+
+	internal static void TeleportAllCommand(CommandContext command)
+	{
+		string arg = command.Parts.Length > 1 ? command.Parts[1].ToLowerInvariant() : "";
+		if (arg == "stop" || (arg.Length == 0 && _tourQueue.Count > 0))
+		{
+			bool running = _tourQueue.Count > 0;
+			_tourQueue.Clear();
+			ClientChat.Info(running ? "Stopped the tour." : "No tour is running.");
+			return;
+		}
+		double seconds = 1.0;
+		if (arg.Length > 0 && (!double.TryParse(arg.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out seconds) || seconds < 0.0 || seconds > 600.0))
+		{
+			ClientChat.Error("Usage: .tpall [seconds per player] | stop");
+			return;
+		}
+		_tourQueue.Clear();
+		for (int i = 0; i < 255; i++)
+		{
+			Player player = Main.player[i];
+			if (i != Main.myPlayer && player != null && player.active)
+			{
+				_tourQueue.Add(i);
+			}
+		}
+		if (_tourQueue.Count == 0)
+		{
+			ClientChat.Error("There is no one else in the world.");
+			return;
+		}
+		_tourInterval = Math.Max(1, (int)Math.Round(seconds * 60.0));
+		_tourWait = 0;
+		ClientChat.Info(IsaClient.Languages.L10n.F("Visiting {0} players, {1} s each. .tpall stop to stop.", _tourQueue.Count, seconds.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)));
+	}
+
+	public static void UpdateTour()
+	{
+		if (_tourQueue.Count == 0)
+		{
+			return;
+		}
+		if (Main.gameMenu || Main.LocalPlayer.dead)
+		{
+			if (Main.gameMenu)
+			{
+				_tourQueue.Clear();
+			}
+			return;
+		}
+		if (_tourWait > 0)
+		{
+			_tourWait--;
+			return;
+		}
+		while (_tourQueue.Count > 0)
+		{
+			Player target = Main.player[_tourQueue[0]];
+			_tourQueue.RemoveAt(0);
+			if (target != null && target.active)
+			{
+				MoveLocalPlayer(target.BottomLeft + new Vector2((target.width - Main.LocalPlayer.width) / 2f, 0f));
+				Main.NewText(target.name, 150, 150, 160);
+				_tourWait = _tourInterval;
+				if (_tourQueue.Count == 0)
+				{
+					ClientChat.Info("Visited everyone.");
+				}
+				return;
+			}
+		}
+	}
+
 	/// <summary>.tpm / .mousetp / .gotomouse</summary>
 	internal static void GoToMouseCommand(CommandContext command)
 	{

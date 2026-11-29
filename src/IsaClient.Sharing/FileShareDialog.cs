@@ -220,6 +220,12 @@ public static class FileShareDialog
 				Close();
 				PlayerFileDropDialog.Open(path);
 			});
+		case FileType.Song:
+			return ("Open song", "Listen to it, keep it in your songs or edit it.", delegate
+			{
+				Close();
+				IsaClient.Songs.SongFiles.Open(path);
+			});
 		case FileType.RainbowLetters:
 			return null;
 		default:
