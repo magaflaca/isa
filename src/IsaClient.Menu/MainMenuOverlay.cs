@@ -19,7 +19,7 @@ namespace IsaClient.Menu;
 
 /// <summary>
 /// Main menu overlay in the top-left corner: UUID tweaks ([F1] change, [F2] hide, [F3] random UUID), [F4] logo,
-/// [F5] network version (1.4.6.1 / 1.4.5.8 / 1.4.5.6), the proxy line, then the client version, the credits with clickable links and
+/// [F5] network version (1.4.6.2 / 1.4.5.8 / 1.4.5.6), the proxy line, then the client version, the credits with clickable links and
 /// a row of icons (TerraAngel and original client credits, thanks, bots, music note).
 /// </summary>
 public static class MainMenuOverlay
@@ -66,6 +66,19 @@ public static class MainMenuOverlay
 
 	public static void Draw(SpriteBatch spriteBatch)
 	{
+		DrawLines(spriteBatch);
+		if (Main.gameMenu && !WorldGen.drunkWorldGen && !MenuState.HideGameMenuUi)
+		{
+			PlatformPicker.Draw(spriteBatch, new Point(Main.mouseX, Main.mouseY));
+		}
+		else
+		{
+			PlatformPicker.Close();
+		}
+	}
+
+	private static void DrawLines(SpriteBatch spriteBatch)
+	{
 		if (!Main.gameMenu || WorldGen.drunkWorldGen)
 		{
 			return;
@@ -78,6 +91,10 @@ public static class MainMenuOverlay
 		DynamicSpriteFont font = FontAssets.DeathText.Value;
 		Vector2 position = new Vector2(4f, 16f);
 		Point mouse = new Point(Main.mouseX, Main.mouseY);
+		if (PlatformPicker.Blocks(mouse))
+		{
+			mouse = new Point(-1000, -1000);
+		}
 		DrawString(spriteBatch, font, "Current UUID: " + Main.clientUUID, position, _textColor, 0.33f);
 		position.Y += LineHeight;
 		string text = "[F1] Change UUID, or click: ";
@@ -105,7 +122,7 @@ public static class MainMenuOverlay
 		position.Y += LineHeight;
 		DrawNetVersionLine(spriteBatch, font, position, mouse);
 		position.Y += LineHeight;
-		DrawMobileLine(spriteBatch, font, position, mouse);
+		DrawPlatformLine(spriteBatch, font, position, mouse);
 		position.Y += LineHeight + 4f;
 		DrawProxyBlock(spriteBatch, font, ref position, mouse);
 		if (Main.menuMode != 0)
@@ -214,7 +231,7 @@ public static class MainMenuOverlay
 	}
 
 	/// <summary>
-	/// [F5] network version line with a paper airplane (B for 1.4.6.1, A for the older ones): goes through the three
+	/// [F5] network version line with a paper airplane (B for 1.4.6.2, A for the older ones): goes through the three
 	/// protocols, <see cref="NetworkVersion"/>.
 	/// </summary>
 	private static void DrawNetVersionLine(SpriteBatch spriteBatch, DynamicSpriteFont font, Vector2 position, Point mouse)
@@ -237,27 +254,33 @@ public static class MainMenuOverlay
 		}
 	}
 
-	/// <summary>
-	/// Platform line: a Shellphone while playing as a PC, a light yellow Cell Phone while simulating a phone
-	/// (<see cref="MobileMode"/>). Clicking the icon switches between the two.
-	/// </summary>
-	private static void DrawMobileLine(SpriteBatch spriteBatch, DynamicSpriteFont font, Vector2 position, Point mouse)
+	private static void DrawPlatformLine(SpriteBatch spriteBatch, DynamicSpriteFont font, Vector2 position, Point mouse)
 	{
-		string text = "Platform: " + (MobileMode.Enabled ? "Mobile (Android)" : "PC") + "  ";
-		DrawString(spriteBatch, font, text, position, MobileMode.Enabled ? new Color(255, 200, 120) : _textColor, Scale);
-		bool canToggle = MobileMode.CanToggle;
-		int icon = MobileMode.Enabled ? ItemID.CellPhone : ItemID.Shellphone;
-		bool iconHover = MenuIcon.DrawItem(spriteBatch, icon, LineIconCenter(font, text, position), mouse, canToggle ? Color.White : (Color.White * 0.5f));
-		if (!iconHover)
+		PlatformChoice choice = PlatformMode.CurrentChoice;
+		string text = "Platform: " + choice.Name + "  ";
+		DrawString(spriteBatch, font, text, position, PlatformMode.IsPc ? _textColor : new Color(255, 200, 120), Scale);
+		bool canChange = PlatformMode.CanChange;
+		Vector2 center = LineIconCenter(font, text, position);
+		Rectangle box = new Rectangle((int)center.X - 10, (int)center.Y - 10, 20, 20);
+		bool hover = MenuIcon.Contains(box, new Vector2(mouse.X, mouse.Y));
+		PlatformPicker.DrawIcon(spriteBatch, choice, center, 1, canChange ? Color.White : (Color.White * 0.5f));
+		if (hover)
+		{
+			PlatformPicker.DrawIcon(spriteBatch, choice, center, 1, Color.White * 0.25f);
+		}
+		if (!hover)
 		{
 			return;
 		}
 		Main.LocalPlayer.mouseInterface = true;
-		Main.instance.MouseText(IsaClient.Languages.L10n.T(canToggle ? MobileMode.Tooltip : "The platform can only be changed while disconnected."), 0, 0);
-		if (canToggle && Main.mouseLeft && Main.mouseLeftRelease)
+		if (!PlatformPicker.IsOpen)
+		{
+			Main.instance.MouseText(IsaClient.Languages.L10n.T(canChange ? "Pick the platform the servers see you on." : "The platform can only be changed while disconnected."), 0, 0);
+		}
+		if (canChange && Main.mouseLeft && Main.mouseLeftRelease)
 		{
 			Main.mouseLeftRelease = false;
-			MobileMode.Toggle();
+			PlatformPicker.Toggle(new Vector2(box.Right + 6, box.Y - 4));
 		}
 	}
 

@@ -294,7 +294,7 @@
  			SoundEngine.GetActiveSound(SlotId.FromFloat(localAI[2]));
  		}
  		if (type == 102)
-@@ -52834,6 +52876,14 @@
+@@ -52839,6 +52881,14 @@
  		}
  		int num2 = 100;
  		int num3 = 1800;
@@ -309,7 +309,7 @@
  		if (ai[1] == 0f)
  		{
  			spriteDirection = ((!(Main.player[owner].Center.X > base.Center.X)) ? 1 : (-1));
-@@ -52901,7 +52951,7 @@
+@@ -52906,7 +52956,7 @@
  				{
  					for (int num7 = point4.Y; num7 >= point3.Y; num7--)
  					{
@@ -318,7 +318,7 @@
  						{
  							flag2 = true;
  							break;
-@@ -52980,7 +53030,7 @@
+@@ -52985,7 +53035,7 @@
  				}
  			}
  		}
@@ -327,7 +327,7 @@
  		{
  			return;
  		}
-@@ -56717,7 +56767,7 @@
+@@ -56722,7 +56772,7 @@
  			{
  				float[] array = localAI;
  				val = SoundEngine.PlayTrackedSound(SoundID.DD2_PhantomPhoenixShot, base.Center);
@@ -336,7 +336,7 @@
  				localAI[1] += 1f;
  				for (int num123 = 0; num123 < 15; num123++)
  				{
-@@ -56740,7 +56790,7 @@
+@@ -56745,7 +56795,7 @@
  			{
  				float[] array2 = localAI;
  				val = SlotId.Invalid;
@@ -345,7 +345,7 @@
  			}
  			if (alpha <= 0)
  			{
-@@ -69495,14 +69545,14 @@
+@@ -69500,14 +69550,14 @@
  			localAI[0] = 1f;
  			float[] array = localAI;
  			val = SoundEngine.PlayTrackedSound(SoundID.DD2_FlameburstTowerShot, base.Center);
@@ -362,7 +362,7 @@
  		}
  		else
  		{
-@@ -71030,14 +71080,14 @@
+@@ -71035,14 +71085,14 @@
  		{
  			float[] array = localAI;
  			val = SoundEngine.PlayTrackedSound(SoundID.DD2_GhastlyGlaiveImpactGhost, base.Center);
@@ -379,7 +379,7 @@
  		}
  		else
  		{
-@@ -71398,7 +71448,7 @@
+@@ -71403,7 +71453,7 @@
  			soundDelay = -1;
  			float[] array = localAI;
  			val = SoundEngine.PlayTrackedSound(SoundID.DD2_BookStaffTwisterLoop, base.Center);
@@ -388,7 +388,7 @@
  		}
  		ActiveSound activeSound = SoundEngine.GetActiveSound(SlotId.FromFloat(localAI[1]));
  		if (activeSound != null)
-@@ -71410,7 +71460,7 @@
+@@ -71415,7 +71465,7 @@
  		{
  			float[] array2 = localAI;
  			val = SlotId.Invalid;
@@ -397,7 +397,7 @@
  		}
  		if (localAI[0] >= 16f && ai[0] < num - 15f)
  		{
-@@ -71743,6 +71793,15 @@
+@@ -71748,6 +71798,15 @@
  
  	public void Kill()
  	{
@@ -413,7 +413,7 @@
  		if (!active)
  		{
  			return;
-@@ -74765,7 +74824,7 @@
+@@ -74759,7 +74818,7 @@
  				projectile2.timeLeft = 30 * Main.rand.Next(2, 6);
  				float[] array2 = projectile2.localAI;
  				SlotId val = SoundEngine.PlayTrackedSound(SoundID.DD2_SkyDragonsFuryCircle, base.Center);
@@ -422,7 +422,7 @@
  			}
  		}
  		if (owner != Main.myPlayer && type == 453 && Main.player[owner].mount.AbilityActive)
-@@ -77121,7 +77180,7 @@
+@@ -77115,7 +77174,7 @@
  				{
  					Main.tile[num726, num727] = new Tile();
  				}

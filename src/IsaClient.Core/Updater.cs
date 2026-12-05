@@ -276,7 +276,8 @@ public static class Updater
 			try
 			{
 				EnableTls();
-				string stagingDir = Path.Combine(GameDirectory, ".isaupdate");
+				bool writable = AdminFiles.CanWrite(GameDirectory);
+				string stagingDir = writable ? Path.Combine(GameDirectory, ".isaupdate") : Path.Combine(Path.GetTempPath(), "IsaClient", ".isaupdate");
 				Directory.CreateDirectory(stagingDir);
 				List<ManifestFile> pending = manifest.Files.Where((ManifestFile f) => !SafePath(f.Path, out var p) || !string.Equals(HashFile(p), f.Sha256, StringComparison.OrdinalIgnoreCase)).ToList();
 				long totalBytes = Math.Max(1L, pending.Sum((ManifestFile f) => f.Size));
@@ -310,9 +311,16 @@ public static class Updater
 					}
 				}
 				_progressText = "Installing...";
-				foreach (KeyValuePair<string, string> item in staged)
+				if (writable)
 				{
-					Install(item.Key, item.Value);
+					foreach (KeyValuePair<string, string> item in staged)
+					{
+						Install(item.Key, item.Value);
+					}
+				}
+				else
+				{
+					InstallAsAdmin(staged);
 				}
 				_progress = 1f;
 				_progressText = "Update installed. Restarting...";
@@ -357,6 +365,31 @@ public static class Updater
 			File.Move(targetPath, oldPath);
 		}
 		File.Move(stagedPath, targetPath);
+	}
+
+	private static void InstallAsAdmin(List<KeyValuePair<string, string>> staged)
+	{
+		List<string> commands = new List<string>();
+		foreach (KeyValuePair<string, string> item in staged)
+		{
+			commands.Add("if not exist \"" + Path.GetDirectoryName(item.Value) + "\" mkdir \"" + Path.GetDirectoryName(item.Value) + "\"");
+			commands.Add(AdminFiles.Replace(item.Value, item.Value + OldSuffix));
+			commands.Add(AdminFiles.Copy(item.Key, item.Value));
+		}
+		if (!AdminFiles.Run(commands))
+		{
+			throw new UnauthorizedAccessException("The game folder needs administrator permission to update, and it wasn't given.");
+		}
+		foreach (KeyValuePair<string, string> item in staged)
+		{
+			try
+			{
+				File.Delete(item.Key);
+			}
+			catch
+			{
+			}
+		}
 	}
 
 	private static void Restart()

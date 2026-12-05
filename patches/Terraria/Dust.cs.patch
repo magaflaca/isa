@@ -1,14 +1,14 @@
 --- a/Terraria/Dust.cs
 +++ b/Terraria/Dust.cs
-@@ -4,6 +4,7 @@
- using Terraria.GameContent.Events;
+@@ -5,6 +5,7 @@
  using Terraria.Graphics.Shaders;
+ using Terraria.ID;
  using Terraria.Utilities;
 +using IsaClient.Rendering;
  
  namespace Terraria;
  
-@@ -82,6 +83,10 @@
+@@ -83,6 +84,10 @@
  		{
  			Main.rand = new UnifiedRandom((int)DateTime.Now.Ticks);
  		}
@@ -19,10 +19,10 @@
  		if (Main.gamePaused)
  		{
  			return 6000;
-@@ -91,6 +96,10 @@
+@@ -96,6 +101,10 @@
  			return 6000;
  		}
- 		if (Main.netMode == 2)
+ 		if (Type < 0 || Type >= DustID.Count)
 +		{
 +			return 6000;
 +		}

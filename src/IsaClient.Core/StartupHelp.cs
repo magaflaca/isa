@@ -56,8 +56,15 @@ public static class StartupHelp
 				{
 					File.Copy(exe, target, overwrite: true);
 				}
+				catch (Exception) when (!AdminFiles.CanWrite(folder) && AdminFiles.Run(new[] { AdminFiles.Copy(exe, target) }))
+				{
+				}
 				catch (Exception) when (File.Exists(target))
 				{
+				}
+				if (!File.Exists(target))
+				{
+					return false;
 				}
 			}
 			MakeDesktopShortcut(target, folder);
@@ -92,7 +99,7 @@ public static class StartupHelp
 	{
 		try
 		{
-			return !string.IsNullOrEmpty(folder) && File.Exists(Path.Combine(folder, "steam_api.dll")) && Directory.Exists(Path.Combine(folder, "Content"));
+			return GameFolder.IsSteamFolder(folder) || GameFolder.IsGogFolder(folder);
 		}
 		catch
 		{
@@ -168,6 +175,53 @@ public static class StartupHelp
 			if (IsTerrariaFolder(folder))
 			{
 				return folder;
+			}
+		}
+		return FindGogFolder();
+	}
+
+	private static string FindGogFolder()
+	{
+		List<string> folders = new List<string>();
+		foreach (RegistryView view in new RegistryView[2] { RegistryView.Registry32, RegistryView.Registry64 })
+		{
+			try
+			{
+				using RegistryKey root = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
+				AddRegistry(folders, root, @"SOFTWARE\GOG.com\Games\" + GameFolder.GogGameId, "path");
+				AddRegistry(folders, root, @"SOFTWARE\WOW6432Node\GOG.com\Games\" + GameFolder.GogGameId, "path");
+				AddRegistry(folders, root, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\" + GameFolder.GogGameId + "_is1", "InstallLocation");
+			}
+			catch
+			{
+			}
+		}
+		foreach (DriveInfo drive in DriveInfo.GetDrives())
+		{
+			try
+			{
+				if (drive.DriveType != DriveType.Fixed || !drive.IsReady)
+				{
+					continue;
+				}
+				string d = drive.RootDirectory.FullName;
+				folders.Add(Path.Combine(d, "Program Files (x86)", "GOG Galaxy", "Games", "Terraria"));
+				folders.Add(Path.Combine(d, "Program Files", "GOG Galaxy", "Games", "Terraria"));
+				folders.Add(Path.Combine(d, "GOG Galaxy", "Games", "Terraria"));
+				folders.Add(Path.Combine(d, "GOG Games", "Terraria"));
+				folders.Add(Path.Combine(d, "Games", "GOG", "Terraria"));
+				folders.Add(Path.Combine(d, "Juegos", "GOG", "Terraria"));
+			}
+			catch
+			{
+			}
+		}
+		foreach (string folder in folders)
+		{
+			string trimmed = folder.TrimEnd('\\');
+			if (GameFolder.IsGogFolder(trimmed))
+			{
+				return trimmed;
 			}
 		}
 		return null;

@@ -1,6 +1,6 @@
 # Architecture
 
-IsaClient is Terraria 1.4.6.1 rebuilt from its decompiled source with the client's code added on top.
+IsaClient is Terraria 1.4.6.2 rebuilt from its decompiled source with the client's code added on top.
 The game stays in its `Terraria.*` namespaces. Everything IsaClient adds lives in `src/IsaClient.*`, folder = namespace.
 
 `MODULES.md` lists every class with one line about what it does.
@@ -58,9 +58,9 @@ Two things stay in the game file:
 
 ## Game versions
 
-The game is the decompile of Terraria 1.4.6.1 (Steam, `ilspycmd 10.1.1.8388 -p`), kept clean on the branch `vanilla`.
+The game is the decompile of Terraria 1.4.6.2 (Steam, `ilspycmd 10.1.1.8388 -p`), kept clean on the branch `vanilla`.
 
-**Joining older servers.** [F5] in the main menu picks the protocol (`NetworkVersion`): 1.4.6.1, 1.4.5.8 or 1.4.5.6.
+**Joining older servers.** [F5] in the main menu picks the protocol (`NetworkVersion`): 1.4.6.2, 1.4.5.8 or 1.4.5.6.
 Each older one translates only what changed after it, in layers:
 
 | Module | Used on | Translates |
@@ -69,7 +69,12 @@ Each older one translates only what changed after it, in layers:
 | `Compat1456` | 1.4.5.6 | What 1.4.5.7 changed: projectile keys, NPC slots, item packets, NetModule ids, newer content |
 
 Bots join with the version picked when they were created. `Crossplay` decides if the game may also try UDP (GNS):
-only on 1.4.6.1, without proxy, and with `GNS_Wrapper.dll` in the game folder.
+only on 1.4.6.2, without proxy, and with `GNS_Wrapper.dll` in the game folder.
+
+**GOG.** The same exe runs from GOG's Terraria folder (`GameFolder.IsGogFolder`: `goggame-1207665503.info` and no
+`steam_api.dll`). There `SocialAPI` starts without Steam, as GOG's own exe does; everything else is the same code.
+Opened from another folder, `StartupHelp` looks for Steam first and then GOG. GOG installs under Program Files, so
+copying the exe there and updating it ask for administrator permission once (`AdminFiles`).
 
 **Older game folders.** The exe also runs from a folder older than the client. `GameFolder` skips native libraries that
 aren't there, `GameFolderContent` gives a stand-in for textures that aren't there (lowest priority, a complete folder

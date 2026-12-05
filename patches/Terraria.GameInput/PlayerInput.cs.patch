@@ -1,6 +1,6 @@
 --- a/Terraria.GameInput/PlayerInput.cs
 +++ b/Terraria.GameInput/PlayerInput.cs
-@@ -17,7 +17,7 @@
+@@ -18,7 +18,7 @@
  
  namespace Terraria.GameInput;
  
@@ -9,7 +9,7 @@
  {
  	public class MiscSettingsTEMP
  	{
-@@ -233,7 +233,10 @@
+@@ -234,7 +234,10 @@
  		"MapFull", "MapStyle", "Hotbar1", "Hotbar2", "Hotbar3", "Hotbar4", "Hotbar5", "Hotbar6", "Hotbar7", "Hotbar8",
  		"Hotbar9", "Hotbar10", "HotbarMinus", "HotbarPlus", "DpadRadial1", "DpadRadial2", "DpadRadial3", "DpadRadial4", "RadialHotbar", "RadialQuickbar",
  		"DpadSnap1", "DpadSnap2", "DpadSnap3", "DpadSnap4", "MenuUp", "MenuDown", "MenuLeft", "MenuRight", "LockOn", "ViewZoomIn",
@@ -21,7 +21,7 @@
  	};
  
  	private static bool _canReleaseRebindingLock = true;
-@@ -773,6 +776,7 @@
+@@ -774,6 +777,7 @@
  		{
  			Main.InputProfiles.Put(profile.Value.Name, profile.Value.Save());
  		}
@@ -29,7 +29,7 @@
  		return Main.InputProfiles.Save();
  	}
  
-@@ -2101,6 +2105,7 @@
+@@ -2113,6 +2117,7 @@
  				c.KeyStatus["ViewZoomOut"].Add("OemMinus");
  				c.KeyStatus["ViewZoomIn"].Add("OemPlus");
  				c.KeyStatus["ToggleCreativeMenu"].Add("C");
@@ -37,7 +37,7 @@
  				c.KeyStatus["Loadout1"].Add("F1");
  				c.KeyStatus["Loadout2"].Add("F2");
  				c.KeyStatus["Loadout3"].Add("F3");
-@@ -2214,6 +2219,7 @@
+@@ -2226,6 +2231,7 @@
  				c.KeyStatus["ViewZoomOut"].Add("OemMinus");
  				c.KeyStatus["ViewZoomIn"].Add("OemPlus");
  				c.KeyStatus["ToggleCreativeMenu"].Add("C");
@@ -45,7 +45,7 @@
  				c.KeyStatus["Loadout1"].Add("F1");
  				c.KeyStatus["Loadout2"].Add("F2");
  				c.KeyStatus["Loadout3"].Add("F3");
-@@ -2326,6 +2332,7 @@
+@@ -2338,6 +2344,7 @@
  				c.KeyStatus["ViewZoomOut"].Add("OemMinus");
  				c.KeyStatus["ViewZoomIn"].Add("OemPlus");
  				c.KeyStatus["ToggleCreativeMenu"].Add("C");
@@ -53,7 +53,7 @@
  				c.KeyStatus["Loadout1"].Add("F1");
  				c.KeyStatus["Loadout2"].Add("F2");
  				c.KeyStatus["Loadout3"].Add("F3");
-@@ -2438,6 +2445,7 @@
+@@ -2450,6 +2457,7 @@
  				c.KeyStatus["ViewZoomOut"].Add("OemMinus");
  				c.KeyStatus["ViewZoomIn"].Add("OemPlus");
  				c.KeyStatus["ToggleCreativeMenu"].Add("C");

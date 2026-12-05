@@ -273,6 +273,9 @@ internal static class ClientContent
 		b.Row("No Command Autocomplete", "No Client Command Suggestions", "Turns off the suggestions for client commands (.) while you type.", I.Book, "autocomplete tab commands suggestions");
 		b.Row("No Server Command Autocomplete", "No Server Command Suggestions", "Turns off the suggestions for server commands (/) and TShock syntax.", I.Book, "autocomplete tshock server commands");
 		b.Row("No Smart Autocomplete", "Don't Learn From Me", "Suggestions stop learning what you use most, like your /login on each server.", I.Book, "autocomplete smart learn history");
+
+		b.Page("Discord", HubIcon.Item(I.FairyBell)).Custom = HubDiscord.Draw;
+		b.Find("Discord", "Show what you play in IsaClient on your Discord profile: server, players, character, your own lines.", "discord presence rich status profile activity estado perfil");
 	}
 
 	private static void Style(CatalogBuilder b)

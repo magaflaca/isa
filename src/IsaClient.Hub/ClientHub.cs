@@ -151,6 +151,7 @@ public static class ClientHub
 	/// <summary>Game tick: the mouse wheel over the panel scrolls it (not the hotbar), Ctrl+F focuses the search.</summary>
 	public static void Update()
 	{
+		HubDiscord.Hook();
 		bool shown = TakesPanel;
 		if (!shown)
 		{

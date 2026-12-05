@@ -131,6 +131,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `ChatLanguages` | ChatLanguages.cs | The languages of .translate, the most spoken ones first. |
 | `ChatLinks` | ChatLinks.cs | Clickable links in the chat: http(s):// and www. |
 | `ChatTools` | ChatTools.cs | Chat tools: chat spammer, anti chat spam, enhanced chat box and keeping chat between worlds. |
+| `DiscordPresence` | DiscordPresence.cs | Discord Rich Presence over the local Discord pipe (no library): what you are doing, optional server name and IP:port, player count, how many cheats are on, your own two lines and a Download IsaClient button, in IsaClient's language. |
 | `ChatTranslate` | ChatTranslate.cs | Translated chat (.translate es en): what you type is translated before it is sent. |
 | `CommandAutocomplete` | CommandAutocomplete.cs |  |
 | `GoogleTranslator` | GoogleTranslator.cs | Google Translate's free web endpoint (translate.googleapis.com, client gtx): no key, line breaks kept. |
@@ -168,7 +169,8 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `CommandRegistry` | CommandRegistry.cs | Every chat command of the client. |
 | `CommandSection` | CommandSection.cs | A group of chat commands in .help (".help 3" or ".help combat"). |
 | `DisplayScaling` | DisplayScaling.cs | "Sharp Display": the game tells Windows it handles screen scaling itself (DPI aware), so with Windows at 125% or 150% it draws at the screen's real resolution: sharper, and the interface looks smaller. |
-| `GameFolder` | GameFolder.cs | The game folder the exe runs from. |
+| `AdminFiles` | AdminFiles.cs | Copies and replaces files in a folder that needs administrator permission (GOG under Program Files), asking once. |
+| `GameFolder` | GameFolder.cs | The game folder the exe runs from: Steam's or GOG's install (GOG runs without Steam). |
 | `GameFolderContent` | GameFolderContent.cs | Content source under the game's own (lowest priority), for game folders older than this client: a texture the folder doesn't have comes from here instead of crashing the game while it loads. |
 | `GeneralCommands` | GeneralCommands.cs | Chat commands that do not belong to one module (settings, resets, small tweaks). |
 | `IdNameSearch` | IdNameSearch.cs | Name lookup over an ID class' public constants. |
@@ -325,6 +327,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `HubMyItems` | HubMyItems.cs | Items > My Items: your IsaClient items (what used to be item presets): each with its name, tag color, text and maker. |
 | `HubNpcBrain` | HubNpcBrain.cs | Experimental > NPC Brain, under its options: pick any NPC from a grid of their pictures (type to narrow it: name or id), see it move in a card with what it's like, and become it (NpcBrain, also .npcai). |
 | `HubPictureArt` | HubPictureArt.cs | Building > Picture to Blocks: every option of .drawpic in one place (what it is made of, size, color matching, dithering, filters), with the picture and the result side by side. |
+| `HubDiscord` | HubDiscord.cs | Visuals > Discord: the presence switch, a preview, what it shows and your own lines. |
 | `HubPipe` | HubPipe.cs | The pipe (data between IsaClient players, hidden in map pings): whether it's on, and a switch. |
 | `HubPlayerView` | HubPlayerView.cs | Multiplayer > Players > a player: the inventory viewer in the panel's style. |
 | `HubPlayers` | HubPlayers.cs | Multiplayer > Players: a card per player (the whole character walking, your crown, the I / Z statue of IsaClient and zMod users, team color, health and mana, distance) with Inventory (inventory, equipment, loadouts and storage), Teleport and Spectate. |
@@ -406,7 +409,8 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `InventoryViewer` | InventoryViewer.cs | The inventory viewer, opened by clicking a row of the Player List: the player's inventory, coins, ammo, held mouse item, trash, armor/accessories/vanity/dyes (with their hide toggles), equipment slots, buffs and loadouts (click a loadout to preview it), plus a side column with their portrait, info and actions. |
 | `InventoryViewerButton` | InventoryViewerButton.cs | Inventory viewer action button: a framed label with an alternate label while its condition holds. |
 | `InventoryViewerButtons` | InventoryViewerButtons.cs | Right column of the inventory viewer: name, portrait over the biome they are in, info block and the actions (Teleport, Spectate, Copy Appearance, Copy Inventory, Save .plr). |
-| `MainMenuOverlay` | MainMenuOverlay.cs | Main menu overlay in the top-left corner: UUID tweaks ([F1] change, [F2] hide, [F3] random UUID), [F4] logo, [F5] network version (1.4.6.1 / 1.4.5.8 / 1.4.5.6), the proxy line, then the client version, the credits with clickable links and a row of icons (TerraAngel and original client credits, thanks, bots, music note). |
+| `PlatformPicker` | PlatformPicker.cs | The small "Play as" menu of the platform line, with pixel icons drawn in code (monitor, phone, gamepad in each platform's colors). |
+| `MainMenuOverlay` | MainMenuOverlay.cs | Main menu overlay in the top-left corner: UUID tweaks ([F1] change, [F2] hide, [F3] random UUID), [F4] logo, [F5] network version (1.4.6.2 / 1.4.5.8 / 1.4.5.6), the proxy line, then the client version, the credits with clickable links and a row of icons (TerraAngel and original client credits, thanks, bots, music note). |
 | `MenuControls` | MenuControls.cs | Building blocks of panel rows: toggles, buttons, sliders, cycles, click sounds and tooltips. |
 | `MenuIcon` | MenuIcon.cs | The small clickable icons of the main menu overlay (credits row, version and proxy buttons) and the music note: every icon is scaled to fit the same Size box, so items and textures of any size look alike. |
 | `MenuListItem` | MenuListItem.cs | Panel row with a label and a value on the right. |
@@ -514,7 +518,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `Compat1458` | Compat1458.cs | Servers older than 1.4.6 (network version 1.4.5.8, and 1.4.5.6 on top of Compat1456). |
 | `CountryNames` | CountryNames.cs | Country codes and English names, in the order of the flag atlas (IsaClient.Assets.Flags.txt). |
 | `Crossplay` | Crossplay.cs | 1.4.6 crossplay transport: next to TCP the game also tries the server over UDP (Valve's GameNetworkingSockets, through the game folder's GNS_Wrapper.dll) and keeps whichever connects first. |
-| `MobileMode` | MobileMode.cs | Mobile simulation (main menu, under the network version): the client also sends packet 164 exactly as Terraria for Android does (captured from a phone): right after the loadout packet (147) of the join, before the inventory, holding the player's slot and three zero bytes. |
+| `PlatformMode` | PlatformMode.cs | The platform the servers see you on (main menu, under the network version): PC, Steam, mobile, Android, iPhone, Xbox, PlayStation, Switch, console or Stadia, sent in packet 164 as that platform does. On older servers the mobile ones send the packet Terraria for Android sends (slot and three zero bytes). |
 | `NetDebug` | NetDebug.cs | Netplay information on screen and debug names of packets. |
 | `NetworkVersion` | NetworkVersion.cs | Network version switch ([F5] / paper airplane in the main menu): the Terraria protocol used to join servers. |
 | `PacketPacing` | PacketPacing.cs | How fast world edit sends tile/erase/liquid/paint packets, and when it waits for the server. |
@@ -589,6 +593,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `Hitboxes` | Hitboxes.cs | Draws player, NPC, projectile and item hitboxes. |
 | `InfoOverlays` | InfoOverlays.cs | Extra information: IDs, item/NPC/tile data and the owner of dropped items. |
 | `LucyChorus` | LucyChorus.cs | Lucy the Axe talking over someone: one line, or many a second until stopped, like a chorus. |
+| `DrawRecovery` | DrawRecovery.cs | A frame that fails on a released texture is dropped instead of crashing; the batches are closed and the world targets made again. |
 | `RenderTargetState` | RenderTargetState.cs | Whether a render target can be drawn to. |
 | `SpoofedZones` | SpoofedZones.cs | Biome Spoofers: zones forced on for the local player. |
 | `Thor` | Thor.cs | .thor: colored lightning strikes the ground until .thor again. |

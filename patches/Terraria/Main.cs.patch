@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68192 @@
+@@ -1,67846 +1,68202 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -222,11 +222,11 @@
 -		public bool LanternNightActive;
 -	}
 -
--	private const string versionStringBecauseTheyreTheSame = "v1.4.6.1";
+-	private const string versionStringBecauseTheyreTheSame = "v1.4.6.2";
 -
 -	public const int curRelease = 329;
 -
--	public const string assemblyVersionNumber = "1.4.6.1";
+-	public const string assemblyVersionNumber = "1.4.6.2";
 -
 -	public const string copyrightText = "Copyright © 2026 Re-Logic";
 -
@@ -322,9 +322,9 @@
 -
 -	public static List<TitleLinkButton> TitleLinks = new List<TitleLinkButton>();
 -
--	public static string versionNumber = "v1.4.6.1";
+-	public static string versionNumber = "v1.4.6.2";
 -
--	public static string versionNumber2 = "v1.4.6.1";
+-	public static string versionNumber2 = "v1.4.6.2";
 -
 -	public static bool AnnouncementBoxDisabled;
 -
@@ -68078,11 +68078,11 @@
 +		public bool LanternNightActive;
 +	}
 +
-+	private const string versionStringBecauseTheyreTheSame = "v1.4.6.1";
++	private const string versionStringBecauseTheyreTheSame = "v1.4.6.2";
 +
 +	public const int curRelease = 329;
 +
-+	public const string assemblyVersionNumber = "1.4.6.1";
++	public const string assemblyVersionNumber = "1.4.6.2";
 +
 +	public const string copyrightText = "Copyright © 2026 Re-Logic";
 +
@@ -68178,9 +68178,9 @@
 +
 +	public static List<TitleLinkButton> TitleLinks = new List<TitleLinkButton>();
 +
-+	public static string versionNumber = "v1.4.6.1";
++	public static string versionNumber = "v1.4.6.2";
 +
-+	public static string versionNumber2 = "v1.4.6.1";
++	public static string versionNumber2 = "v1.4.6.2";
 +
 +	public static bool AnnouncementBoxDisabled;
 +
@@ -131057,7 +131057,17 @@
 +			DetailedFPS.Begin(DetailedFPS.OperationCategory.Draw);
 +			EnsureRenderTargetContent();
 +			IsaClient.Plugins.PluginHost.BeforeGameDraw();
-+			DoDraw(gameTime);
++			try
++			{
++				DoDraw(gameTime);
++				IsaClient.Rendering.DrawRecovery.FrameDrawn();
++			}
++			catch (Exception ex) when (IsaClient.Rendering.DrawRecovery.Recover(ex))
++			{
++				DetailedFPS.End();
++				_isDrawingOrUpdating = false;
++				return;
++			}
 +			if (Main.OnPostDraw != null)
 +			{
 +				Main.OnPostDraw(gameTime);

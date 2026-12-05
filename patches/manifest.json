@@ -1,6 +1,6 @@
 {
-  "game": "Terraria 1.4.6.1 (Steam, Windows)",
-  "exe_sha256": "be4bace6726a31750ab9cd56a6bdb60c7de80306d53ec4107e69c6eccfc9ce05",
+  "game": "Terraria 1.4.6.2 (Steam, Windows)",
+  "exe_sha256": "b328576badf48c4247d2c841dbce2c69f768d5e85491d21f72fc36c2d2d3bb01",
   "decompiler": "ilspycmd",
   "decompiler_version": "10.1.1.8388",
   "added": [

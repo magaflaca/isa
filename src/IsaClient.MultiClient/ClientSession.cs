@@ -25,7 +25,7 @@ public enum ClientSessionState
 
 /// <summary>
 /// A single lightweight headless Terraria client session (MultiClient). It joins with the network version chosen in the main
-/// menu (<see cref="NetworkVersion"/>: 1.4.6.1, 1.4.5.8 or 1.4.5.6) on its own background connection, appears in the server as a normal player, and can chat and move. It can look like one of
+/// menu (<see cref="NetworkVersion"/>: 1.4.6.2, 1.4.5.8 or 1.4.5.6) on its own background connection, appears in the server as a normal player, and can chat and move. It can look like one of
 /// your .plr characters (appearance, equipment, inventory) or a generated one. Its connection can be handed to the game and
 /// back without reconnecting (see <see cref="Possession"/>). Protocol ported from TerrariaHeadless.Core.
 /// </summary>

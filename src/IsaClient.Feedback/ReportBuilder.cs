@@ -19,7 +19,7 @@ internal static class ReportBuilder
 	{
 		return new List<(string, string)>
 		{
-			("Version", Safe(() => ClientInfo.DisplayName + " · Terraria " + Main.versionNumber)),
+			("Version", Safe(() => ClientInfo.DisplayName + " · Terraria " + Main.versionNumber + (IsaClient.Core.GameFolder.IsGog ? " (GOG)" : ""))),
 			("IsaClient ID", Safe(() => IsaClient.Identity.ClientIdentity.Text)),
 			("Where", Safe(Where)),
 			("System", Safe(SystemLine)),

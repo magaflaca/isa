@@ -1,0 +1,14 @@
+--- a/Terraria.Graphics.Capture/CaptureCamera.cs
++++ b/Terraria.Graphics.Capture/CaptureCamera.cs
+@@ -180,6 +180,11 @@
+ 		Monitor.Enter(_captureLock);
+ 		if (_activeSettings == null)
+ 		{
++			return;
++		}
++		if (!IsaClient.Rendering.RenderTargetState.DeviceReady(_graphics) || (Lighting.NotRetro && !IsaClient.Rendering.RenderTargetState.Usable(Main.skyTarget)) || !IsaClient.Rendering.RenderTargetState.Usable(_frameBuffer))
++		{
++			Monitor.Exit(_captureLock);
+ 			return;
+ 		}
+ 		if (_renderQueue.Count > 0)

@@ -354,6 +354,14 @@ public partial class Main
 				IsaClient.Core.ClientLog.LogOnce(songsEx);
 			}
 			IsaClient.Hub.ClientHub.Update();
+			try
+			{
+				IsaClient.Community.DiscordPresence.Update();
+			}
+			catch (Exception discordEx)
+			{
+				IsaClient.Core.ClientLog.LogOnce(discordEx);
+			}
 			IsaClient.Menu.ProxyMenu.Update();
 			IsaClient.Menu.BotsMenu.Update();
 		}
