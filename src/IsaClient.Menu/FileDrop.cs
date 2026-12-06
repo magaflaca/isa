@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using System.Windows.Forms;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -27,44 +26,95 @@ public static class FileDrop
 		_dropTargetRegistered = true;
 		try
 		{
-			if (Control.FromHandle(Main.instance.Window.Handle) is Form form)
-			{
-				form.AllowDrop = true;
-				form.DragEnter += delegate(object sender, DragEventArgs e)
-				{
-					e.Effect = (e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None);
-				};
-				form.DragDrop += delegate(object sender, DragEventArgs e)
-				{
-					if (e.Data.GetData(DataFormats.FileDrop) is string[] files && files.Length != 0)
-					{
-						string file = files[0];
-						Main.QueueMainThreadAction(delegate
-						{
-							// a .zip can be any console's: what's inside says (the look is quick, it's only its list)
-							string[] psp = files.Where(IsPspFile).ToArray();
-							string[] roms = files.Where(f => IsGbaFile(f) && !psp.Contains(f)).ToArray();
-							if (psp.Length != 0)
-							{
-								IsaClient.Psp.PspWindow.AddDroppedGames(psp);
-								SoundEngine.PlaySound(10);
-							}
-							if (roms.Length != 0)
-							{
-								OnGamesDropped(roms);
-							}
-							else if (psp.Length == 0)
-							{
-								OnFileDropped(file);
-							}
-						});
-					}
-				};
-			}
+			_watch = Watch();
+			SDL3.SDL.SDL_SetEventEnabled((uint)SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_FILE, true);
+			SDL3.SDL.SDL_AddEventWatch(_watch, IntPtr.Zero);
 		}
 		catch (Exception ex)
 		{
 			ClientLog.LogException(ex);
+		}
+	}
+
+	private static SDL3.SDL.SDL_EventFilter _watch;
+
+	private unsafe static SDL3.SDL.SDL_EventFilter Watch()
+	{
+		return OnSdlEvent;
+	}
+
+	private static readonly System.Collections.Generic.List<string> _dropped = new System.Collections.Generic.List<string>();
+
+	private unsafe static bool OnSdlEvent(IntPtr userdata, SDL3.SDL.SDL_Event* evt)
+	{
+		try
+		{
+			SDL3.SDL.SDL_EventType type = (SDL3.SDL.SDL_EventType)evt->type;
+			if (type == SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_BEGIN)
+			{
+				lock (_dropped)
+				{
+					_dropped.Clear();
+				}
+			}
+			else if (type == SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_FILE && evt->drop.data != null)
+			{
+				string path = Utf8(evt->drop.data);
+				lock (_dropped)
+				{
+					_dropped.Add(path);
+				}
+			}
+			else if (type == SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_COMPLETE)
+			{
+				string[] files;
+				lock (_dropped)
+				{
+					files = _dropped.ToArray();
+					_dropped.Clear();
+				}
+				if (files.Length != 0)
+				{
+					Main.QueueMainThreadAction(delegate
+					{
+						Dropped(files);
+					});
+				}
+			}
+		}
+		catch
+		{
+		}
+		return true;
+	}
+
+	private unsafe static string Utf8(byte* text)
+	{
+		int length = 0;
+		while (text[length] != 0)
+		{
+			length++;
+		}
+		return System.Text.Encoding.UTF8.GetString(text, length);
+	}
+
+	private static void Dropped(string[] files)
+	{
+		string file = files[0];
+		string[] psp = files.Where(IsPspFile).ToArray();
+		string[] roms = files.Where(f => IsGbaFile(f) && !psp.Contains(f)).ToArray();
+		if (psp.Length != 0)
+		{
+			IsaClient.Psp.PspWindow.AddDroppedGames(psp);
+			SoundEngine.PlaySound(10);
+		}
+		if (roms.Length != 0)
+		{
+			OnGamesDropped(roms);
+		}
+		else if (psp.Length == 0)
+		{
+			OnFileDropped(file);
 		}
 	}
 

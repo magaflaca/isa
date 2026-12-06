@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -123,15 +121,7 @@ public static class PspLibrary
 		try
 		{
 			Directory.CreateDirectory(Covers);
-			using MemoryStream source = new MemoryStream(png);
-			using Image image = Image.FromStream(source);
-			using Bitmap flat = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
-			using (Graphics g = Graphics.FromImage(flat))
-			{
-				g.Clear(System.Drawing.Color.Black);
-				g.DrawImage(image, 0, 0, image.Width, image.Height);
-			}
-			flat.Save(path + ".tmp", ImageFormat.Png);
+			IsaClient.Core.Pixels.Decode(png).Flattened(Microsoft.Xna.Framework.Color.Black).SavePng(path + ".tmp");
 			File.Move(path + ".tmp", path);
 			return path;
 		}

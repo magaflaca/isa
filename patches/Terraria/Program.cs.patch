@@ -1,13 +1,19 @@
 --- a/Terraria/Program.cs
 +++ b/Terraria/Program.cs
-@@ -16,7 +16,7 @@
+@@ -16,11 +16,11 @@
  
  namespace Terraria;
  
 -public static class Program
 +public static partial class Program
  {
- 	public static bool IsXna = true;
+-	public static bool IsXna = true;
++	public static bool IsXna = false;
+ 
+-	public static bool IsFna = false;
++	public static bool IsFna = true;
+ 
+ 	public static bool IsMono = Type.GetType("Mono.Runtime") != null;
  
 @@ -72,22 +72,38 @@
  
@@ -57,7 +63,7 @@
  				}
  			}
  			ThingsLoaded++;
-@@ -96,19 +112,26 @@
+@@ -96,20 +112,34 @@
  
  	private static void ForceStaticInitializers(Assembly assembly)
  	{
@@ -65,7 +71,8 @@
 +		Type[] types = LoadableTypes(assembly);
  		foreach (Type type in types)
  		{
- 			if (!type.IsGenericType)
+-			if (!type.IsGenericType)
++			if (!type.IsGenericType && (!IsMono || (type.Namespace != null && type.Namespace.StartsWith("Terraria", StringComparison.Ordinal))))
  			{
 -				RuntimeHelpers.RunClassConstructor(type.TypeHandle);
 +				try
@@ -83,11 +90,20 @@
  	private static void ForceLoadAssembly(Assembly assembly, bool initializeStaticMembers)
  	{
 -		ThingsToLoad = assembly.GetTypes().Length;
+-		ForceJITOnAssembly(assembly);
 +		ThingsToLoad = LoadableTypes(assembly).Length;
- 		ForceJITOnAssembly(assembly);
++		if (IsMono)
++		{
++			ThingsLoaded = ThingsToLoad;
++		}
++		else
++		{
++			ForceJITOnAssembly(assembly);
++		}
  		if (initializeStaticMembers)
  		{
-@@ -179,6 +202,10 @@
+ 			ForceStaticInitializers(assembly);
+@@ -179,6 +209,10 @@
  	public static void LaunchGame(string[] args, bool monoArgs = false)
  	{
  		Thread.CurrentThread.Name = "Main Thread";
@@ -98,7 +114,7 @@
  		if (monoArgs)
  		{
  			args = Utils.ConvertMonoArgsToDotNet(args);
-@@ -186,6 +213,8 @@
+@@ -186,6 +220,8 @@
  		LogFNANativeLibVersions();
  		LaunchParameters = Utils.ParseArguements(args);
  		SavePath = (LaunchParameters.ContainsKey("-savedirectory") ? LaunchParameters["-savedirectory"] : Platform.Get<IPathService>().GetStoragePath("Terraria"));
@@ -107,7 +123,7 @@
  		ThreadPool.SetMinThreads(8, 8);
  		InitializeConsoleOutput();
  		SetupLogging();
-@@ -237,6 +266,10 @@
+@@ -237,6 +273,10 @@
  		}
  		catch (Exception e)
  		{
@@ -118,7 +134,7 @@
  			DisplayException(e);
  		}
  	}
-@@ -270,7 +303,13 @@
+@@ -270,7 +310,13 @@
  			{
  				Console.WriteLine(Language.GetTextValue("Error.ServerCrash"), DateTime.Now, text);
  			}

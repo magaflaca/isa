@@ -1,6 +1,40 @@
 --- a/Terraria.GameContent.UI.States/UIMultiplayerLobby.cs
 +++ b/Terraria.GameContent.UI.States/UIMultiplayerLobby.cs
-@@ -401,6 +401,12 @@
+@@ -20,9 +20,9 @@
+ 
+ namespace Terraria.GameContent.UI.States;
+ 
+-public class UIMultiplayerLobby : UIState, IHaveBackButtonCommand
++public partial class UIMultiplayerLobby : UIState, IHaveBackButtonCommand
+ {
+-	public class UIServerHeader : UIPanel
++	public partial class UIServerHeader : UIPanel
+ 	{
+ 		private ServerInformation _data;
+ 
+@@ -98,8 +98,12 @@
+ 
+ 		public override void LeftClick(UIMouseEvent evt)
+ 		{
++			base.LeftClick(evt);
++			if (IsaClient.Menu.LobbySections.SwallowClick((int)_data.TypeId))
++			{
++				return;
++			}
+ 			SoundEngine.PlaySound(12);
+-			base.LeftClick(evt);
+ 			_data.Collapsed = !_data.Collapsed;
+ 		}
+ 
+@@ -160,6 +164,7 @@
+ 				}
+ 			}
+ 			Utils.DrawBorderString(spriteBatch, text, new Vector2(innerDimensions2.X + innerDimensions2.Width / 2f + 4f, innerDimensions.Y + 10f), TextColor);
++			IsaClient.Menu.LobbySections.Draw(spriteBatch, (int)_data.TypeId, GetDimensions());
+ 		}
+ 	}
+ 
+@@ -401,6 +406,12 @@
  				uIImageButton2.SetSnapPoint("Rename", 0);
  				Append(uIImageButton2);
  				num += 24f;
@@ -13,7 +47,7 @@
  				UIImageButton uIImageButton3 = new UIImageButton(_buttonDeleteTexture)
  				{
  					VAlign = 1f,
-@@ -617,6 +623,11 @@
+@@ -617,6 +628,11 @@
  			_buttonLabel.SetText(Language.GetTextValue("UI.Join"));
  		}
  
@@ -25,7 +59,7 @@
  		private void DeleteMouseOver(UIMouseEvent evt, UIElement listeningElement)
  		{
  			if (_data.Favorite)
-@@ -649,14 +660,27 @@
+@@ -649,14 +665,27 @@
  
  		private void PlayGame(UIMouseEvent evt, UIElement listeningElement)
  		{
@@ -55,3 +89,12 @@
  			Main.ServerHasRemoteIP = false;
  			Main.ServerHasPassword = false;
  			if (_data.ExistingSession != 0L)
+@@ -1285,7 +1314,7 @@
+ 
+ 	private int SortEntry(ServerInformation a, ServerInformation b)
+ 	{
+-		int num = a.TypeId.CompareTo(b.TypeId);
++		int num = IsaClient.Menu.LobbySections.Compare((int)a.TypeId, (int)b.TypeId);
+ 		if (num != 0)
+ 		{
+ 			return num;

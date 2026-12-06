@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
-using System.Drawing.Text;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -221,7 +217,7 @@ public static class CreditsScreen
 		}
 	}
 
-	/// <summary>[isasym/RRGGBB:❋] — a symbol Terraria's font does not have, drawn from a Windows font.</summary>
+	/// <summary>[isasym/RRGGBB:❋] — a symbol Terraria's font does not have, drawn in code.</summary>
 	private class SymbolTagHandler : ITagHandler
 	{
 		public TextSnippet Parse(string text, Microsoft.Xna.Framework.Color baseColor, string options)
@@ -351,54 +347,50 @@ public static class CreditsScreen
 			return texture;
 		}
 
-		/// <summary>White glyph on transparency, cropped to its pixels, premultiplied (it is tinted when drawn).</summary>
 		private static Texture2D Render(string text)
 		{
-			const int canvas = 96;
-			using Bitmap bitmap = new Bitmap(canvas, canvas, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-			using (System.Drawing.Graphics graphics = System.Drawing.Graphics.FromImage(bitmap))
-			using (Font font = new Font("Segoe UI Symbol", 48f, System.Drawing.FontStyle.Bold, GraphicsUnit.Pixel))
-			using (StringFormat format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+			const int size = 64;
+			const int samples = 4;
+			const float center = size / 2f;
+			const float inner = 7f;
+			const float outer = 31f;
+			const float widest = 7.5f;
+			Microsoft.Xna.Framework.Color[] pixels = new Microsoft.Xna.Framework.Color[size * size];
+			for (int y = 0; y < size; y++)
 			{
-				graphics.Clear(System.Drawing.Color.Transparent);
-				graphics.SmoothingMode = SmoothingMode.HighQuality;
-				graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-				graphics.DrawString(text, font, Brushes.White, new RectangleF(0, 0, canvas, canvas), format);
-			}
-			BitmapData data = bitmap.LockBits(new System.Drawing.Rectangle(0, 0, canvas, canvas), ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-			byte[] bytes = new byte[data.Stride * canvas];
-			Marshal.Copy(data.Scan0, bytes, 0, bytes.Length);
-			bitmap.UnlockBits(data);
-			int left = canvas, top = canvas, right = -1, bottom = -1;
-			for (int y = 0; y < canvas; y++)
-			{
-				for (int x = 0; x < canvas; x++)
+				for (int x = 0; x < size; x++)
 				{
-					if (bytes[y * data.Stride + x * 4 + 3] > 8)
+					int hits = 0;
+					for (int sy = 0; sy < samples; sy++)
 					{
-						left = Math.Min(left, x);
-						right = Math.Max(right, x);
-						top = Math.Min(top, y);
-						bottom = Math.Max(bottom, y);
+						for (int sx = 0; sx < samples; sx++)
+						{
+							float px = x + (sx + 0.5f) / samples - center;
+							float py = y + (sy + 0.5f) / samples - center;
+							for (int petal = 0; petal < 8; petal++)
+							{
+								double angle = petal * Math.PI / 4.0 - Math.PI / 2.0;
+								double u = px * Math.Cos(angle) + py * Math.Sin(angle);
+								double v = -px * Math.Sin(angle) + py * Math.Cos(angle);
+								if (u <= inner || u >= outer)
+								{
+									continue;
+								}
+								double t = (u - inner) / (outer - inner);
+								double width = widest * Math.Pow(Math.Sin(Math.PI * Math.Pow(t, 0.75)), 0.9);
+								if (Math.Abs(v) <= width)
+								{
+									hits++;
+									break;
+								}
+							}
+						}
 					}
+					int a = hits * 255 / (samples * samples);
+					pixels[y * size + x] = new Microsoft.Xna.Framework.Color(a, a, a, a);
 				}
 			}
-			if (right < 0)
-			{
-				return null;
-			}
-			int width = right - left + 1;
-			int height = bottom - top + 1;
-			Microsoft.Xna.Framework.Color[] pixels = new Microsoft.Xna.Framework.Color[width * height];
-			for (int y = 0; y < height; y++)
-			{
-				for (int x = 0; x < width; x++)
-				{
-					int a = bytes[(y + top) * data.Stride + (x + left) * 4 + 3];
-					pixels[y * width + x] = new Microsoft.Xna.Framework.Color(a, a, a, a);
-				}
-			}
-			Texture2D texture = new Texture2D(Main.instance.GraphicsDevice, width, height);
+			Texture2D texture = new Texture2D(Main.instance.GraphicsDevice, size, size);
 			texture.SetData(pixels);
 			return texture;
 		}

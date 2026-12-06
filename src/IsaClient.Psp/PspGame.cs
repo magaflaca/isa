@@ -313,7 +313,7 @@ public static class PspGame
 		_machine = null;
 		Held = 0;
 		// Terraria's sound comes back right away (the menu may not run the games' update)
-		IsaClient.Music.MediaFocus.GameSoundScale = 1f;
+		IsaClient.Music.MediaFocus.ConsoleSoundScale = 1f;
 		PspEntry game = Current;
 		string path = (game != null && !game.Reading) ? StatePath(game.Key, "resume") : null;
 		return Task.Run(() => m.Stop(path));

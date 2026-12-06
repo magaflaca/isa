@@ -25,6 +25,11 @@ internal sealed class MediaInput
 		};
 	}
 
+	internal string FfmpegInput()
+	{
+		return (Cache == null) ? Path : CacheServer.Url(Cache, ContentType);
+	}
+
 	internal IMFSourceReader CreateReader(IMFAttributes attributes)
 	{
 		if (Cache == null)
@@ -47,7 +52,7 @@ internal sealed class MediaInput
 /// The sound plays through waveOut and is the clock; the picture shows each frame when the clock reaches it and skips
 /// frames it is late for. Speed changes keep the pitch (TimeStretch). Frames go to a texture on the main thread.
 /// </summary>
-internal sealed class VideoPlayback : IDisposable
+internal sealed partial class VideoPlayback : IDisposable
 {
 	#region waveOut interop
 
@@ -448,6 +453,11 @@ internal sealed class VideoPlayback : IDisposable
 
 	private void RunVideo()
 	{
+		if (!IsaClient.Core.HostOS.IsWindows)
+		{
+			RunVideoPortable();
+			return;
+		}
 		IMFSourceReader reader = null;
 		bool started = false;
 		try
@@ -670,6 +680,11 @@ internal sealed class VideoPlayback : IDisposable
 
 	private void RunAudio()
 	{
+		if (!IsaClient.Core.HostOS.IsWindows)
+		{
+			RunAudioPortable();
+			return;
+		}
 		IMFSourceReader reader = null;
 		IntPtr wave = IntPtr.Zero;
 		IntPtr[] headers = new IntPtr[BufferCount];

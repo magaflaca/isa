@@ -408,9 +408,16 @@ internal sealed class HubTextArea
 				}
 			}
 		}
+		if (!Main.imeCompositionActive && keys.IsKeyDown(Keys.Escape) && !_escapeHeld)
+		{
+			HubInput.Focus = null;
+		}
+		_escapeHeld = keys.IsKeyDown(Keys.Escape);
 		Main.keyCount = 0;
 		Main.imeCompositionActive = !string.IsNullOrEmpty(Platform.Get<IImeService>().CompositionString);
 	}
+
+	private static bool _escapeHeld;
 
 	private void EditKeys(KeyboardState keys, bool control, bool shift, bool alt)
 	{

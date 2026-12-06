@@ -10,8 +10,13 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS0108;CS0162;CS0164;CS0168;CS0169;CS0219;CS0414;CS0649;CS0618;CS1717;CS8981;CS0109;CS0114;CS0628;CS0659;CS0661</NoWarn>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
@@ -34,6 +39,8 @@
     <None Remove="Terraria.Libraries.MP3Sharp.MP3Sharp.dll" />
     <None Remove="Terraria.Libraries.Steamworks.NET.Windows.Steamworks.NET.dll" />
     <None Remove="Terraria.Libraries.RailSDK.Windows.RailSDK.Net.dll" />
+    <None Remove="Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll" />
+    <None Remove="Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll" />
     <None Remove="Terraria.Libraries.SteelSeries.SteelSeriesEngineWrapper.dll" />
     <None Remove="Terraria.Localization.Content.de-DE.json" />
     <None Remove="Terraria.Localization.Content.de-DE.Town.json" />
@@ -129,7 +136,7 @@
     <EmbeddedResource Include="IsaClient.Assets\IsaLogoNight.png" LogicalName="IsaClient.Assets.IsaLogoNight.png" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\Flags.png" LogicalName="IsaClient.Assets.Flags.png" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\Flags.txt" LogicalName="IsaClient.Assets.Flags.txt" WithCulture="false" />
-    <EmbeddedResource Include="IsaClient.Assets\TitleMusic.m4a" LogicalName="IsaClient.Assets.TitleMusic.m4a" WithCulture="false" />
+    <EmbeddedResource Include="IsaClient.Assets\TitleMusic.ogg" LogicalName="IsaClient.Assets.TitleMusic.ogg" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\CasinoMusic.ogg" LogicalName="IsaClient.Assets.CasinoMusic.ogg" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\Casino.png" LogicalName="IsaClient.Assets.Casino.png" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\CasinoBets.png" LogicalName="IsaClient.Assets.CasinoBets.png" WithCulture="false" />
@@ -145,7 +152,7 @@
     <!-- GBA player (IsaClient.Gba): the baked Pokemon heads of every hairstyle (tools/gba/make_heads.py) and the mGBA
          libretro core, x86, gzipped (MPL 2.0, source at https://github.com/mgba-emu/mgba; see tools/gba/README.md). -->
     <EmbeddedResource Include="IsaClient.Assets\PokemonHeads.bin" LogicalName="IsaClient.Assets.PokemonHeads.bin" WithCulture="false" />
-    <EmbeddedResource Include="IsaClient.Assets\Gba\mgba_libretro.dll.gz" LogicalName="IsaClient.Gba.mgba_libretro.dll.gz" WithCulture="false" />
+    <EmbeddedResource Include="IsaClient.Assets\Gba\mgba_libretro.*.gz" LogicalName="IsaClient.Gba.%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets\Languages\*.json" LogicalName="IsaClient.Languages.%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="Terraria.GameContent.Creative.Content.Sacrifices.tsv" LogicalName="Terraria.GameContent.Creative.Content.Sacrifices.tsv" WithCulture="false" />
     <EmbeddedResource Include="Terraria.IO.Data.ResourcePacksDefaultInfo.tsv" LogicalName="Terraria.IO.Data.ResourcePacksDefaultInfo.tsv" WithCulture="false" />
@@ -158,6 +165,13 @@
     <EmbeddedResource Include="Terraria.Libraries.NVorbis.System.ValueTuple.dll" LogicalName="Terraria.Libraries.NVorbis.System.ValueTuple.dll" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.MP3Sharp.MP3Sharp.dll" LogicalName="Terraria.Libraries.MP3Sharp.MP3Sharp.dll" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.Steamworks.NET.Windows.Steamworks.NET.dll" LogicalName="Terraria.Libraries.Steamworks.NET.Windows.Steamworks.NET.dll" WithCulture="false" />
+    <EmbeddedResource Include="Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll" LogicalName="Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll" WithCulture="false" />
+    <EmbeddedResource Include="Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll" LogicalName="Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll" WithCulture="false" />
+    <EmbeddedResource Include="../lib/fna/FNA.dll" LogicalName="Terraria.Libraries.FNA.FNA.dll" WithCulture="false" />
+    <EmbeddedResource Include="../lib/mono/Accessibility.dll" LogicalName="Terraria.Libraries.Mono.Accessibility.dll" WithCulture="false" />
+    <EmbeddedResource Include="../lib/mono/netstandard.dll" LogicalName="Terraria.Libraries.Mono.netstandard.dll" WithCulture="false" />
+    <EmbeddedResource Include="IsaClient.Assets/Shaders/*.xnb" LogicalName="IsaClient.Shaders.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="IsaClient.Assets/Native/*.gz" LogicalName="IsaClient.Native.%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.RailSDK.Windows.RailSDK.Net.dll" LogicalName="Terraria.Libraries.RailSDK.Windows.RailSDK.Net.dll" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.SteelSeries.SteelSeriesEngineWrapper.dll" LogicalName="Terraria.Libraries.SteelSeries.SteelSeriesEngineWrapper.dll" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Localization.Content.de-DE.json" LogicalName="Terraria.Localization.Content.de-DE.json" WithCulture="false" />
@@ -255,23 +269,17 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Core" />
-    <Reference Include="Microsoft.Xna.Framework"><HintPath>../lib/xna/Microsoft.Xna.Framework.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Microsoft.Xna.Framework.Graphics"><HintPath>../lib/xna/Microsoft.Xna.Framework.Graphics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FNA"><HintPath>../lib/fna/FNA.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="ReLogic"><HintPath>Terraria.Libraries.ReLogic.ReLogic.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="OpenNAT"><HintPath>../lib/opennat/OpenNAT.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Microsoft.Xna.Framework.Game"><HintPath>../lib/xna/Microsoft.Xna.Framework.Game.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Ionic.Zip.CF"><HintPath>Terraria.Libraries.DotNetZip.Ionic.Zip.CF.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Newtonsoft.Json"><HintPath>Terraria.Libraries.JSON.NET.Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="SteelSeriesEngineWrapper"><HintPath>Terraria.Libraries.SteelSeries.SteelSeriesEngineWrapper.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Microsoft.Xna.Framework.Content.Pipeline">
-      <HintPath>../lib/xna/Microsoft.Xna.Framework.Content.Pipeline.dll</HintPath><Private>false</Private>
-    </Reference>
     <Reference Include="RailSDK.Net"><HintPath>Terraria.Libraries.RailSDK.Windows.RailSDK.Net.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="WindowsBase" />
     <Reference Include="Steamworks.NET"><HintPath>Terraria.Libraries.Steamworks.NET.Windows.Steamworks.NET.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="CsvHelper"><HintPath>Terraria.Libraries.CsvHelper.CsvHelper.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Microsoft.Xna.Framework.Xact"><HintPath>../lib/xna/Microsoft.Xna.Framework.Xact.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="MP3Sharp"><HintPath>Terraria.Libraries.MP3Sharp.MP3Sharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="NVorbis"><HintPath>Terraria.Libraries.NVorbis.NVorbis.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
@@ -280,6 +288,7 @@
   <ItemGroup>
     <PackageReference Include="ImGui.NET" Version="1.91.0.1" GeneratePathProperty="true" />
     <PackageReference Include="System.Buffers" Version="4.6.0" GeneratePathProperty="true" />
+    <PackageReference Include="System.Memory" Version="4.6.0" GeneratePathProperty="true" />
     <PackageReference Include="System.Numerics.Vectors" Version="4.6.0" GeneratePathProperty="true" />
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.0" GeneratePathProperty="true" />
     <!-- Harmony: plugins patch game methods with it (PluginPatches removes a plugin's patches when it is turned off). -->
@@ -294,8 +303,8 @@
     <EmbeddedResource Include="IsaClient.Plugins\DevTools\NetPolyfills.cs.txt" LogicalName="IsaClient.Plugins.DevTools.NetPolyfills.cs" WithCulture="false" />
     <EmbeddedResource Include="$(PkgLib_Harmony)/lib/net48/0Harmony.dll" LogicalName="Terraria.Libraries.Harmony.0Harmony.dll" WithCulture="false" />
     <EmbeddedResource Include="$(PkgImGui_NET)/lib/netstandard2.0/ImGui.NET.dll" LogicalName="Terraria.Libraries.ImGui.ImGui.NET.dll" WithCulture="false" />
-    <EmbeddedResource Include="$(PkgImGui_NET)/runtimes/win-x86/native/cimgui.dll" LogicalName="IsaClient.Plugins.Native.cimgui.dll" WithCulture="false" />
     <EmbeddedResource Include="$(PkgSystem_Buffers)/lib/net462/System.Buffers.dll" LogicalName="Terraria.Libraries.ImGui.System.Buffers.dll" WithCulture="false" />
+    <EmbeddedResource Include="$(PkgSystem_Memory)/lib/net462/System.Memory.dll" LogicalName="Terraria.Libraries.ImGui.System.Memory.dll" WithCulture="false" />
     <EmbeddedResource Include="$(PkgSystem_Numerics_Vectors)/lib/net462/System.Numerics.Vectors.dll" LogicalName="Terraria.Libraries.ImGui.System.Numerics.Vectors.dll" WithCulture="false" />
     <EmbeddedResource Include="$(PkgSystem_Runtime_CompilerServices_Unsafe)/lib/net462/System.Runtime.CompilerServices.Unsafe.dll" LogicalName="Terraria.Libraries.ImGui.System.Runtime.CompilerServices.Unsafe.dll" WithCulture="false" />
   </ItemGroup>
@@ -318,7 +327,69 @@
     <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)\..\tools\refactor&quot; -c Release -- extract-strings &quot;$(IsaL10nDir)\en.json&quot; &quot;$(IsaL10nDir)\context.json&quot;" WorkingDirectory="$(MSBuildProjectDirectory)\.." ContinueOnError="true" />
     <Exec Command="python &quot;$(IsaL10nDir)\build_packs.py&quot;" WorkingDirectory="$(MSBuildProjectDirectory)\.." ContinueOnError="true" />
   </Target>
+  <UsingTask TaskName="IsaGzipResources" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Folder ParameterType="System.String" Required="true" />
+      <Packed ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Collections.Generic" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        Directory.CreateDirectory(Folder);
+        List<ITaskItem> result = new List<ITaskItem>();
+        foreach (ITaskItem file in Files)
+        {
+          string source = file.GetMetadata("FullPath");
+          string logical = file.GetMetadata("LogicalName") + ".gz";
+          string target = Path.Combine(Folder, logical);
+          if (!File.Exists(target) || File.GetLastWriteTimeUtc(target) < File.GetLastWriteTimeUtc(source))
+          {
+            using (FileStream input = File.OpenRead(source))
+            using (FileStream output = File.Create(target))
+            using (GZipStream gzip = new GZipStream(output, CompressionLevel.Optimal))
+            {
+              input.CopyTo(gzip);
+            }
+          }
+          TaskItem item = new TaskItem(target);
+          item.SetMetadata("LogicalName", logical);
+          item.SetMetadata("WithCulture", "false");
+          result.Add(item);
+        }
+        Packed = result.ToArray();
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="IsaPackResources" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <_IsaPack Include="@(EmbeddedResource)" Condition="$([System.String]::Copy('%(EmbeddedResource.LogicalName)').StartsWith('Terraria.Localization.Content.')) Or ($([System.String]::Copy('%(EmbeddedResource.LogicalName)').StartsWith('Terraria.Libraries.')) And $([System.String]::Copy('%(EmbeddedResource.LogicalName)').EndsWith('.dll'))) Or $([System.String]::Copy('%(EmbeddedResource.LogicalName)').StartsWith('IsaClient.Languages.')) Or '%(EmbeddedResource.LogicalName)' == 'IsaClient.Assets.MapColors.xml' Or '%(EmbeddedResource.LogicalName)' == 'IsaClient.Assets.RainbowLetters.xml' Or '%(EmbeddedResource.LogicalName)' == 'Terraria.GameContent.WorldBuilding.Configuration.json' Or $([System.String]::Copy('%(EmbeddedResource.LogicalName)').StartsWith('Terraria.GameContent.Metadata.'))" />
+    </ItemGroup>
+    <IsaGzipResources Files="@(_IsaPack)" Folder="$(IntermediateOutputPath)packed">
+      <Output TaskParameter="Packed" ItemName="_IsaPacked" />
+    </IsaGzipResources>
+    <ItemGroup>
+      <EmbeddedResource Remove="@(_IsaPack)" />
+      <EmbeddedResource Include="@(_IsaPacked)" />
+    </ItemGroup>
+  </Target>
+  <UsingTask TaskName="IsaLargeAddressAware" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Image ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        byte[] image = File.ReadAllBytes(Image);
+        int characteristics = BitConverter.ToInt32(image, 0x3C) + 4 + 18;
+        image[characteristics] |= 0x20;
+        File.WriteAllBytes(Image, image);
+      ]]></Code>
+    </Task>
+  </UsingTask>
   <Target Name="SetLargeAddressAware" AfterTargets="Build">
-    <Exec Command="python &quot;$(MSBuildProjectDirectory)/../tools/set_laa.py&quot; &quot;$(TargetPath)&quot;" />
+    <IsaLargeAddressAware Image="$(TargetPath)" />
   </Target>
 </Project>

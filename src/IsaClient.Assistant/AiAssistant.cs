@@ -219,7 +219,7 @@ public static class AiAssistant
 		{
 			new System.Diagnostics.ProcessStartInfo(notepad, quoted) { UseShellExecute = false },
 			new System.Diagnostics.ProcessStartInfo(ConfigPath) { UseShellExecute = true },
-			new System.Diagnostics.ProcessStartInfo("explorer.exe", "/select," + quoted) { UseShellExecute = false }
+			IsaClient.Core.HostOS.IsWindows ? new System.Diagnostics.ProcessStartInfo("explorer.exe", "/select," + quoted) { UseShellExecute = false } : new System.Diagnostics.ProcessStartInfo(IsaClient.Core.HostOS.IsMac ? "open" : "xdg-open", "\"" + System.IO.Path.GetDirectoryName(ConfigPath) + "\"") { UseShellExecute = false }
 		})
 		{
 			try

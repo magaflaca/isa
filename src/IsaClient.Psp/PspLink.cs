@@ -45,15 +45,51 @@ internal sealed unsafe class PspLink : IDisposable
 		_base = p;
 	}
 
-	public static PspLink Create(string name) => new PspLink(MemoryMappedFile.CreateNew(name, Total));
+	private string _unixPath;
 
-	public static PspLink Open(string name) => new PspLink(MemoryMappedFile.OpenExisting(name));
+	private static string UnixPath(string name)
+	{
+		string folder = System.IO.Directory.Exists("/dev/shm") ? "/dev/shm" : System.IO.Path.GetTempPath();
+		return System.IO.Path.Combine(folder, name);
+	}
+
+	public static PspLink Create(string name)
+	{
+		if (IsaClient.Core.HostOS.IsWindows)
+		{
+			return new PspLink(MemoryMappedFile.CreateNew(name, Total));
+		}
+		string path = UnixPath(name);
+		return new PspLink(MemoryMappedFile.CreateFromFile(path, System.IO.FileMode.Create, null, Total, MemoryMappedFileAccess.ReadWrite))
+		{
+			_unixPath = path
+		};
+	}
+
+	public static PspLink Open(string name)
+	{
+		if (IsaClient.Core.HostOS.IsWindows)
+		{
+			return new PspLink(MemoryMappedFile.OpenExisting(name));
+		}
+		return new PspLink(MemoryMappedFile.CreateFromFile(UnixPath(name), System.IO.FileMode.Open, null, Total, MemoryMappedFileAccess.ReadWrite));
+	}
 
 	public void Dispose()
 	{
 		_view.SafeMemoryMappedViewHandle.ReleasePointer();
 		_view.Dispose();
 		_file.Dispose();
+		if (_unixPath != null)
+		{
+			try
+			{
+				System.IO.File.Delete(_unixPath);
+			}
+			catch
+			{
+			}
+		}
 	}
 
 	private int Get(int at) => Volatile.Read(ref *(int*)(_base + at));

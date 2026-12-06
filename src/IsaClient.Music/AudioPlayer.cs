@@ -405,6 +405,11 @@ public sealed class AudioPlayer : IDisposable
 
 	private void Run()
 	{
+		if (!IsaClient.Core.HostOS.IsWindows)
+		{
+			RunPortable();
+			return;
+		}
 		IMFSourceReader reader = null;
 		IntPtr wave = IntPtr.Zero;
 		IntPtr[] headers = new IntPtr[BufferCount];
@@ -627,6 +632,158 @@ public sealed class AudioPlayer : IDisposable
 		{
 			Finished?.Invoke();
 		}
+	}
+
+	private void RunPortable()
+	{
+		const int Rate = 48000;
+		const int Queue = 5;
+		IsaClient.Core.PcmOutput output = null;
+		System.Diagnostics.Process decoder = null;
+		System.IO.Stream pcm = null;
+		bool finishedNaturally = false;
+		try
+		{
+			int channels = (_source != null) ? Math.Min(2, _source.Channels) : 2;
+			int sampleRate = (_source != null) ? _source.SampleRate : Rate;
+			if (_source == null)
+			{
+				if (!IsaClient.Core.FfmpegTool.EnsureNow(null))
+				{
+					throw new InvalidOperationException("ffmpeg is needed to play this on " + IsaClient.Core.HostOS.Name + ": install it with your package manager");
+				}
+				string path = _path;
+				System.Threading.Tasks.Task.Run(delegate
+				{
+					TimeSpan length = IsaClient.Core.FfmpegTool.Probe(path).Duration;
+					if (length > TimeSpan.Zero)
+					{
+						Interlocked.Exchange(ref _durationTicks, length.Ticks);
+					}
+				});
+			}
+			output = new IsaClient.Core.PcmOutput(sampleRate, channels);
+			int frames = Math.Max(256, sampleRate / 10);
+			short[] buffer = new short[frames * channels];
+			short[] wide = (_source != null && _source.Channels > 2) ? new short[frames * _source.Channels] : null;
+			byte[] raw = new byte[buffer.Length * 2];
+			long baseTicks = 0L;
+			bool endOfStream = false;
+			bool pausedOut = false;
+			while (!_stop)
+			{
+				long seek = Interlocked.Exchange(ref _seekRequest, -1L);
+				if (_source == null && (seek >= 0 || decoder == null))
+				{
+					IsaClient.Core.FfmpegTool.Kill(decoder);
+					output.Reset();
+					baseTicks = Math.Max(0L, seek);
+					decoder = IsaClient.Core.FfmpegTool.Decode(_path, TimeSpan.FromTicks(baseTicks), "-vn -f s16le -acodec pcm_s16le -ac 2 -ar " + Rate);
+					pcm = decoder.StandardOutput.BaseStream;
+					endOfStream = false;
+					Interlocked.Exchange(ref _positionTicks, baseTicks);
+					if (pausedOut)
+					{
+						output.Pause();
+					}
+				}
+				if (_paused != pausedOut)
+				{
+					pausedOut = _paused;
+					if (pausedOut)
+					{
+						output.Pause();
+					}
+					else
+					{
+						output.Resume();
+					}
+				}
+				int queued = output.Queued;
+				while (!endOfStream && queued < Queue && !_stop)
+				{
+					int count;
+					if (_source != null)
+					{
+						if (wide != null)
+						{
+							int read = _source.Read(wide, wide.Length);
+							count = Downmix(wide, read, _source.Channels, buffer);
+						}
+						else
+						{
+							count = _source.Read(buffer, buffer.Length);
+						}
+					}
+					else
+					{
+						int got = 0;
+						while (got < raw.Length)
+						{
+							int n = pcm.Read(raw, got, raw.Length - got);
+							if (n <= 0)
+							{
+								break;
+							}
+							got += n;
+						}
+						got -= got % (2 * channels);
+						Buffer.BlockCopy(raw, 0, buffer, 0, got);
+						count = got / 2;
+					}
+					if (count <= 0)
+					{
+						endOfStream = true;
+						break;
+					}
+					float volume = _volume * _volume;
+					if (volume < 0.999f)
+					{
+						for (int i = 0; i < count; i++)
+						{
+							buffer[i] = (short)(buffer[i] * volume);
+						}
+					}
+					output.Submit(buffer, count);
+					queued++;
+				}
+				Interlocked.Exchange(ref _positionTicks, baseTicks + output.PlayedFrames * TimeSpan.TicksPerSecond / sampleRate);
+				if (endOfStream && output.Queued == 0)
+				{
+					finishedNaturally = true;
+					break;
+				}
+				Thread.Sleep(15);
+			}
+		}
+		catch (Exception ex)
+		{
+			if (!_stop)
+			{
+				Failed?.Invoke(ex.Message);
+			}
+		}
+		finally
+		{
+			IsaClient.Core.FfmpegTool.Kill(decoder);
+			output?.Dispose();
+			_source?.Dispose();
+		}
+		if (finishedNaturally && !_stop)
+		{
+			Finished?.Invoke();
+		}
+	}
+
+	private static int Downmix(short[] wide, int count, int channels, short[] stereo)
+	{
+		int frames = count / channels;
+		for (int i = 0; i < frames; i++)
+		{
+			stereo[i * 2] = wide[i * channels];
+			stereo[i * 2 + 1] = wide[i * channels + 1];
+		}
+		return frames * 2;
 	}
 
 	/// <summary>The next chunk of samples from the client's source (about 50 ms).</summary>

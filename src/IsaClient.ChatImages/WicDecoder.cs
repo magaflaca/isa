@@ -1,6 +1,4 @@
 using System;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using IStream = System.Runtime.InteropServices.ComTypes.IStream;
 
@@ -82,7 +80,7 @@ internal static class WicDecoder
 	private static extern IStream SHCreateMemStream(byte[] data, int size);
 
 	/// <summary>The first frame as a 32-bit bitmap; throws when no codec reads it.</summary>
-	public static Bitmap Decode(byte[] data)
+	public static IsaClient.Core.Pixels Decode(byte[] data)
 	{
 		IWICImagingFactory factory = (IWICImagingFactory)Activator.CreateInstance(Type.GetTypeFromCLSID(FactoryClass));
 		IStream stream = SHCreateMemStream(data, data.Length) ?? throw new InvalidOperationException("No memory stream.");
@@ -100,17 +98,24 @@ internal static class WicDecoder
 			{
 				throw new InvalidOperationException("Unsupported picture size.");
 			}
-			Bitmap bitmap = new Bitmap(width, height, PixelFormat.Format32bppArgb);
-			BitmapData locked = bitmap.LockBits(new Rectangle(0, 0, width, height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+			IsaClient.Core.Pixels pixels = new IsaClient.Core.Pixels(width, height);
+			GCHandle pinned = GCHandle.Alloc(pixels.Data, GCHandleType.Pinned);
 			try
 			{
-				Check(converted.CopyPixels(IntPtr.Zero, locked.Stride, locked.Stride * height, locked.Scan0));
+				Check(converted.CopyPixels(IntPtr.Zero, width * 4, width * 4 * height, pinned.AddrOfPinnedObject()));
 			}
 			finally
 			{
-				bitmap.UnlockBits(locked);
+				pinned.Free();
 			}
-			return bitmap;
+			byte[] d = pixels.Data;
+			for (int i = 0; i < d.Length; i += 4)
+			{
+				byte b = d[i];
+				d[i] = d[i + 2];
+				d[i + 2] = b;
+			}
+			return pixels;
 		}
 		finally
 		{

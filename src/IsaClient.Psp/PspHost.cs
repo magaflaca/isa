@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -65,7 +63,10 @@ internal static class PspHost
 		{
 			Process parent = Process.GetProcessById(int.Parse(args[2]));
 			// the machine's clock sleeps in milliseconds: Windows' default step is 15
-			timeBeginPeriod(1);
+			if (IsaClient.Core.HostOS.IsWindows)
+			{
+				timeBeginPeriod(1);
+			}
 			Play(parent);
 		}
 		catch (Exception ex)
@@ -148,9 +149,16 @@ internal static class PspHost
 		int parentCheck = 0;
 		while (true)
 		{
-			while (PeekMessage(out Message message, IntPtr.Zero, 0, 0, 1))
+			if (IsaClient.Core.HostOS.IsWindows)
 			{
-				DispatchMessage(ref message);
+				while (PeekMessage(out Message message, IntPtr.Zero, 0, 0, 1))
+				{
+					DispatchMessage(ref message);
+				}
+			}
+			else
+			{
+				LibretroGl.Pump();
 			}
 			if (!m.Running)
 			{
@@ -278,20 +286,19 @@ internal static class PspHost
 			return;
 		}
 		int height = frame.Length / width;
-		using Bitmap bmp = new Bitmap(width, height, PixelFormat.Format32bppArgb);
-		BitmapData data = bmp.LockBits(new Rectangle(0, 0, width, height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
-		int[] row = new int[width];
-		for (int y = 0; y < height; y++)
+		if (IsaClient.Core.HostOS.IsWindows)
 		{
-			for (int x = 0; x < width; x++)
-			{
-				uint p = frame[y * width + x];
-				// XNA packs R in the low byte; GDI wants 0xAARRGGBB
-				row[x] = unchecked((int)(0xFF000000u | ((p & 0xFF) << 16) | (p & 0xFF00) | ((p >> 16) & 0xFF)));
-			}
-			Marshal.Copy(row, 0, data.Scan0 + y * data.Stride, width);
+			IsaClient.Core.NativeLibs.Load("FNA3D", "FNA3D.dll");
 		}
-		bmp.UnlockBits(data);
-		bmp.Save(path, ImageFormat.Png);
+		IsaClient.Core.Pixels shot = new IsaClient.Core.Pixels(width, height);
+		for (int i = 0; i < width * height; i++)
+		{
+			uint p = frame[i];
+			shot.Data[i * 4] = (byte)(p & 0xFF);
+			shot.Data[i * 4 + 1] = (byte)((p >> 8) & 0xFF);
+			shot.Data[i * 4 + 2] = (byte)((p >> 16) & 0xFF);
+			shot.Data[i * 4 + 3] = 255;
+		}
+		shot.SavePng(path);
 	}
 }

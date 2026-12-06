@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
+using IsaClient.Core;
 using System.IO;
 using System.Linq;
 using IsaClient.Video;
@@ -79,50 +78,39 @@ internal static class PictureFiles
 		{
 			throw new InvalidOperationException(Path.GetFileName(path) + " is over Imgur's 20 MB for a GIF.");
 		}
-		using Bitmap bitmap = ReadBitmap(data) ?? throw new InvalidOperationException("Windows can't read " + Path.GetFileName(path) + " as a picture.");
-		return FromBitmap(bitmap, name);
+		Pixels picture = ReadPixels(data) ?? throw new InvalidOperationException("IsaClient can't read " + Path.GetFileName(path) + " as a picture.");
+		return FromPixels(picture, name);
 	}
 
-	/// <summary>A picture from the clipboard or a file Windows decoded: PNG, or JPEG when the PNG would be too big.</summary>
-	public static Prepared FromBitmap(Bitmap bitmap, string name)
+	public static Prepared FromPixels(Pixels picture, string name)
 	{
-		Bitmap source = bitmap;
-		Bitmap shrunk = null;
-		try
+		Pixels source = picture;
+		int longest = Math.Max(picture.Width, picture.Height);
+		if (longest > 4096)
 		{
-			// Imgur keeps pictures up to about 5000 px a side; bigger ones are shrunk here (faster to upload too).
-			int longest = Math.Max(bitmap.Width, bitmap.Height);
-			if (longest > 4096)
+			double scale = 4096.0 / longest;
+			source = picture.Resized(Math.Max(1, (int)(picture.Width * scale)), Math.Max(1, (int)(picture.Height * scale)));
+		}
+		byte[] png = source.ToPng();
+		if (png.Length <= 5 * 1024 * 1024 || source.HasTransparency)
+		{
+			if (png.Length > MaxUploadBytes)
 			{
-				double scale = 4096.0 / longest;
-				shrunk = new Bitmap(bitmap, new Size(Math.Max(1, (int)(bitmap.Width * scale)), Math.Max(1, (int)(bitmap.Height * scale))));
-				source = shrunk;
-			}
-			byte[] png = Save(source, ImageFormat.Png);
-			if (png.Length <= 5 * 1024 * 1024 || HasTransparency(source))
-			{
-				if (png.Length > MaxUploadBytes)
-				{
-					throw new InvalidOperationException("The picture is too big for Imgur (over 20 MB).");
-				}
-				return new Prepared
-				{
-					Data = png,
-					FileName = name + ".png",
-					ContentType = "image/png"
-				};
+				throw new InvalidOperationException("The picture is too big for Imgur (over 20 MB).");
 			}
 			return new Prepared
 			{
-				Data = SaveJpeg(source, 90L),
-				FileName = name + ".jpg",
-				ContentType = "image/jpeg"
+				Data = png,
+				FileName = name + ".png",
+				ContentType = "image/png"
 			};
 		}
-		finally
+		return new Prepared
 		{
-			shrunk?.Dispose();
-		}
+			Data = source.ToJpeg(90),
+			FileName = name + ".jpg",
+			ContentType = "image/jpeg"
+		};
 	}
 
 	/// <summary>A video file as a GIF (off the main thread): <paramref name="progress"/> 0..1, conversion first then encoding.</summary>
@@ -149,17 +137,12 @@ internal static class PictureFiles
 		};
 	}
 
-	/// <summary>Any picture Windows can read: GDI+ first, then Windows' imaging codecs (WebP, HEIC, AVIF...). Null when neither can.</summary>
-	public static Bitmap ReadBitmap(byte[] data)
+	public static Pixels ReadPixels(byte[] data)
 	{
-		try
+		Pixels pixels = Pixels.TryDecode(data);
+		if (pixels != null || !HostOS.IsWindows)
 		{
-			using MemoryStream stream = new MemoryStream(data);
-			using Image image = Image.FromStream(stream);
-			return new Bitmap(image);
-		}
-		catch
-		{
+			return pixels;
 		}
 		try
 		{
@@ -171,73 +154,17 @@ internal static class PictureFiles
 		}
 	}
 
-	/// <summary>Bytes GDI+ can show (a WebP received from elsewhere becomes PNG); null when nothing reads them.</summary>
 	public static byte[] Readable(byte[] data)
 	{
 		if (Sniff(data) != null)
 		{
 			return data;
 		}
-		using Bitmap bitmap = ReadBitmap(data);
-		return (bitmap == null) ? null : Save(bitmap, ImageFormat.Png);
+		return ReadPixels(data)?.ToPng();
 	}
 
 	private static string Extension(string type)
 	{
 		return (type == "image/png") ? ".png" : ((type == "image/gif") ? ".gif" : ".jpg");
-	}
-
-	private static byte[] Save(Image image, ImageFormat format)
-	{
-		using MemoryStream stream = new MemoryStream();
-		image.Save(stream, format);
-		return stream.ToArray();
-	}
-
-	private static byte[] SaveJpeg(Image image, long quality)
-	{
-		ImageCodecInfo codec = ImageCodecInfo.GetImageEncoders().First(c => c.FormatID == ImageFormat.Jpeg.Guid);
-		using EncoderParameters parameters = new EncoderParameters(1);
-		parameters.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, quality);
-		using MemoryStream stream = new MemoryStream();
-		// JPEG has no transparency: drawn on white, like most viewers show it.
-		using (Bitmap flat = new Bitmap(image.Width, image.Height, PixelFormat.Format24bppRgb))
-		{
-			using (Graphics graphics = Graphics.FromImage(flat))
-			{
-				graphics.Clear(Color.White);
-				graphics.DrawImage(image, 0, 0, image.Width, image.Height);
-			}
-			flat.Save(stream, codec, parameters);
-		}
-		return stream.ToArray();
-	}
-
-	private static unsafe bool HasTransparency(Bitmap bitmap)
-	{
-		if (!Image.IsAlphaPixelFormat(bitmap.PixelFormat))
-		{
-			return false;
-		}
-		BitmapData data = bitmap.LockBits(new Rectangle(0, 0, bitmap.Width, bitmap.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-		try
-		{
-			for (int y = 0; y < bitmap.Height; y += 2)
-			{
-				byte* row = (byte*)data.Scan0 + (long)y * data.Stride;
-				for (int x = 0; x < bitmap.Width; x += 2)
-				{
-					if (row[x * 4 + 3] < 250)
-					{
-						return true;
-					}
-				}
-			}
-			return false;
-		}
-		finally
-		{
-			bitmap.UnlockBits(data);
-		}
 	}
 }

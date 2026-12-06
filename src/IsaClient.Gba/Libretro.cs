@@ -14,15 +14,6 @@ internal sealed class Libretro : IDisposable
 {
 	#region Native
 
-	[DllImport("kernel32", SetLastError = true, CharSet = CharSet.Unicode)]
-	private static extern IntPtr LoadLibrary(string path);
-
-	[DllImport("kernel32", SetLastError = true, CharSet = CharSet.Ansi, ExactSpelling = true)]
-	private static extern IntPtr GetProcAddress(IntPtr module, string name);
-
-	[DllImport("kernel32", SetLastError = true)]
-	private static extern bool FreeLibrary(IntPtr module);
-
 	[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
 	[return: MarshalAs(UnmanagedType.U1)]
 	public delegate bool EnvironmentFn(uint cmd, IntPtr data);
@@ -244,14 +235,14 @@ internal sealed class Libretro : IDisposable
 
 	public Libretro(string dllPath)
 	{
-		_module = LoadLibrary(dllPath);
+		_module = IsaClient.Core.LibretroCores.Open(dllPath, out string openError);
 		if (_module == IntPtr.Zero)
 		{
-			throw new InvalidOperationException("LoadLibrary failed for the core (error " + Marshal.GetLastWin32Error() + ")");
+			throw new InvalidOperationException("Could not load the core: " + openError);
 		}
 		T Fn<T>(string name) where T : Delegate
 		{
-			IntPtr p = GetProcAddress(_module, name);
+			IntPtr p = IsaClient.Core.LibretroCores.Symbol(_module, name);
 			if (p == IntPtr.Zero)
 			{
 				throw new MissingMethodException("The core has no " + name);

@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using IsaClient.Core;
@@ -184,24 +182,8 @@ public static class GbaSaves
 		Texture2D tex = null;
 		try
 		{
-			using Bitmap bmp = new Bitmap(png);
-			int w = bmp.Width;
-			int h = bmp.Height;
-			BitmapData data = bmp.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-			int[] argb = new int[w * h];
-			for (int y = 0; y < h; y++)
-			{
-				Marshal.Copy(data.Scan0 + y * data.Stride, argb, y * w, w);
-			}
-			bmp.UnlockBits(data);
-			Microsoft.Xna.Framework.Color[] px = new Microsoft.Xna.Framework.Color[w * h];
-			for (int k = 0; k < px.Length; k++)
-			{
-				int c = argb[k];
-				px[k] = new Microsoft.Xna.Framework.Color((c >> 16) & 255, (c >> 8) & 255, c & 255);
-			}
-			tex = new Texture2D(Main.instance.GraphicsDevice, w, h);
-			tex.SetData(px);
+			IsaClient.Core.Pixels picture = IsaClient.Core.Pixels.FromFile(png).Flattened(Microsoft.Xna.Framework.Color.Black);
+			tex = picture.ToTexture(Main.instance.GraphicsDevice);
 		}
 		catch (Exception ex)
 		{
@@ -228,22 +210,17 @@ public static class GbaSaves
 				height /= 2;
 				top = PokemonGame.DsSwap ? height : 0;
 			}
-			using Bitmap bmp = new Bitmap(width, height, PixelFormat.Format32bppArgb);
-			BitmapData data = bmp.LockBits(new Rectangle(0, 0, bmp.Width, bmp.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
-			int[] row = new int[bmp.Width];
-			for (int y = 0; y < bmp.Height; y++)
+			IsaClient.Core.Pixels shot = new IsaClient.Core.Pixels(width, height);
+			for (int i = 0; i < width * height; i++)
 			{
-				for (int x = 0; x < bmp.Width; x++)
-				{
-					uint p = frame[(top + y) * bmp.Width + x];
-					// XNA packs R in the low byte; GDI wants 0xAARRGGBB
-					row[x] = unchecked((int)(0xFF000000u | ((p & 0xFF) << 16) | (p & 0xFF00) | ((p >> 16) & 0xFF)));
-				}
-				Marshal.Copy(row, 0, data.Scan0 + y * data.Stride, row.Length);
+				uint p = frame[top * width + i];
+				shot.Data[i * 4] = (byte)(p & 0xFF);
+				shot.Data[i * 4 + 1] = (byte)((p >> 8) & 0xFF);
+				shot.Data[i * 4 + 2] = (byte)((p >> 16) & 0xFF);
+				shot.Data[i * 4 + 3] = 255;
 			}
-			bmp.UnlockBits(data);
 			Directory.CreateDirectory(Path.GetDirectoryName(path));
-			bmp.Save(path, ImageFormat.Png);
+			shot.SavePng(path);
 		}
 		catch (Exception ex)
 		{

@@ -1,8 +1,6 @@
 using System;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
-using System.IO.Compression;
+using Ionic.Zlib;
 using System.Text;
 
 namespace IsaClient.Sharing;
@@ -63,7 +61,7 @@ public static class PixelVault
 	/// <summary>
 	/// The file hidden in a picture (24-bit, any size with room for it): the PNG to upload, or null when it doesn't fit.
 	/// </summary>
-	public static byte[] Hide(Bitmap cover, byte kind, byte[] payload)
+	public static byte[] Hide(IsaClient.Core.Pixels cover, byte kind, byte[] payload)
 	{
 		int w = cover.Width;
 		int h = cover.Height;
@@ -137,9 +135,7 @@ public static class PixelVault
 		kind = 0;
 		try
 		{
-			using MemoryStream input = new MemoryStream(image);
-			using Bitmap bitmap = new Bitmap(input);
-			return Extract(bitmap, out kind);
+			return Extract(IsaClient.Core.Pixels.Decode(image), out kind);
 		}
 		catch (Exception)
 		{
@@ -147,7 +143,7 @@ public static class PixelVault
 		}
 	}
 
-	public static byte[] Extract(Bitmap bitmap, out byte kind)
+	public static byte[] Extract(IsaClient.Core.Pixels bitmap, out byte kind)
 	{
 		kind = 0;
 		int w = bitmap.Width;
@@ -297,21 +293,18 @@ public static class PixelVault
 	}
 
 	/// <summary>The picture as 24-bit BGR rows.</summary>
-	private static byte[] Pixels(Bitmap bitmap, out int stride)
+	private static byte[] Pixels(IsaClient.Core.Pixels bitmap, out int stride)
 	{
-		Rectangle all = new Rectangle(0, 0, bitmap.Width, bitmap.Height);
-		BitmapData data = bitmap.LockBits(all, ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
-		try
+		stride = bitmap.Width * 3;
+		byte[] bgr = new byte[stride * bitmap.Height];
+		byte[] rgba = bitmap.Data;
+		for (int i = 0, o = 0; o < bgr.Length; i += 4, o += 3)
 		{
-			stride = data.Stride;
-			byte[] bgr = new byte[stride * bitmap.Height];
-			System.Runtime.InteropServices.Marshal.Copy(data.Scan0, bgr, 0, bgr.Length);
-			return bgr;
+			bgr[o] = rgba[i + 2];
+			bgr[o + 1] = rgba[i + 1];
+			bgr[o + 2] = rgba[i];
 		}
-		finally
-		{
-			bitmap.UnlockBits(data);
-		}
+		return bgr;
 	}
 
 	/// <summary>A plain PNG: 8-bit RGB, no filters, no gamma or color profile (nothing that would shift the colors).</summary>
@@ -333,7 +326,7 @@ public static class PixelVault
 		using MemoryStream z = new MemoryStream();
 		z.WriteByte(0x78);
 		z.WriteByte(0x9C);
-		using (DeflateStream deflate = new DeflateStream(z, CompressionLevel.Optimal, leaveOpen: true))
+		using (DeflateStream deflate = new DeflateStream(z, CompressionMode.Compress, CompressionLevel.Default, true))
 		{
 			deflate.Write(raw, 0, raw.Length);
 		}

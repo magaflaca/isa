@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using IsaClient.Core;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -230,12 +227,10 @@ public static class ChatAttachments
 		return true;
 	}
 
-	/// <summary>A picture from the clipboard (a screenshot...).</summary>
-	private static void AddBitmap(Bitmap bitmap)
+	private static void AddPicture(Pixels picture)
 	{
 		if (!Room())
 		{
-			bitmap.Dispose();
 			return;
 		}
 		Attachment attachment = new Attachment
@@ -243,13 +238,7 @@ public static class ChatAttachments
 			Name = "Pasted picture"
 		};
 		_pending.Add(attachment);
-		Prepare(attachment, delegate
-		{
-			using (bitmap)
-			{
-				return PictureFiles.FromBitmap(bitmap, "picture-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
-			}
-		});
+		Prepare(attachment, () => PictureFiles.FromPixels(picture, "picture-" + DateTime.Now.ToString("yyyyMMdd-HHmmss")));
 	}
 
 	private static bool Room()
@@ -362,23 +351,20 @@ public static class ChatAttachments
 		}
 		try
 		{
-			if (Clipboard.ContainsFileDropList())
+			string[] files = Desktop.ClipboardFiles();
+			List<string> usable = files.Where(f => PictureFiles.IsPicture(f) || PictureFiles.IsVideo(f)).ToList();
+			if (usable.Count > 0)
 			{
-				StringCollection files = Clipboard.GetFileDropList();
-				List<string> usable = files.Cast<string>().Where(f => PictureFiles.IsPicture(f) || PictureFiles.IsVideo(f)).ToList();
-				if (usable.Count > 0)
+				foreach (string file in usable)
 				{
-					foreach (string file in usable)
-					{
-						AddFile(file);
-					}
-					return true;
+					AddFile(file);
 				}
+				return true;
 			}
-			Bitmap bitmap = ClipboardBitmap();
-			if (bitmap != null)
+			Pixels picture = Desktop.ClipboardImage();
+			if (picture != null)
 			{
-				AddBitmap(bitmap);
+				AddPicture(picture);
 				return true;
 			}
 		}
@@ -390,33 +376,6 @@ public static class ChatAttachments
 		return false;
 	}
 
-	/// <summary>The clipboard's picture: the PNG form when a program put one (it keeps transparency), else the bitmap.</summary>
-	private static Bitmap ClipboardBitmap()
-	{
-		IDataObject data = Clipboard.GetDataObject();
-		if (data == null)
-		{
-			return null;
-		}
-		if (data.GetDataPresent("PNG") && data.GetData("PNG") is MemoryStream png)
-		{
-			try
-			{
-				using Image image = Image.FromStream(png);
-				return new Bitmap(image);
-			}
-			catch
-			{
-			}
-		}
-		if (Clipboard.ContainsImage())
-		{
-			using Image image = Clipboard.GetImage();
-			return (image == null) ? null : new Bitmap(image);
-		}
-		return null;
-	}
-
 	/// <summary>Windows' file picker (several files at once), on its own thread so the game keeps drawing.</summary>
 	public static void OpenPicker()
 	{
@@ -425,63 +384,30 @@ public static class ChatAttachments
 			return;
 		}
 		_pickerOpen = true;
-		IntPtr owner = Main.instance.Window.Handle;
-		Thread thread = new Thread((ThreadStart)delegate
+		FileFilter[] filters =
 		{
-			string[] files = null;
-			try
+			new FileFilter("All files", "*"),
+			new FileFilter("Pictures and videos", PictureFiles.PictureExtensions.Concat(PictureFiles.VideoExtensions).ToArray()),
+			new FileFilter("Pictures", PictureFiles.PictureExtensions),
+			new FileFilter("Videos (sent as a GIF)", PictureFiles.VideoExtensions),
+			new FileFilter("Characters, schematics and items", ".plr", ".TEditSch", ".isaitem")
+		};
+		Desktop.OpenFiles("Send files in the chat", filters, multiple: true, Desktop.Pictures, delegate(string[] files)
+		{
+			_pickerOpen = false;
+			if (files == null)
 			{
-				using OpenFileDialog dialog = new OpenFileDialog
-				{
-					Title = "Send files in the chat",
-					Multiselect = true,
-					Filter = "All files|*.*|Pictures and videos|" + Pattern(PictureFiles.PictureExtensions.Concat(PictureFiles.VideoExtensions)) + "|Pictures|" + Pattern(PictureFiles.PictureExtensions) + "|Videos (sent as a GIF)|" + Pattern(PictureFiles.VideoExtensions) + "|Characters, schematics and items|*.plr;*.TEditSch;*.isaitem",
-					InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
-				};
-				if (dialog.ShowDialog(new WindowOwner(owner)) == DialogResult.OK)
-				{
-					files = dialog.FileNames;
-				}
+				return;
 			}
-			catch (Exception ex)
+			foreach (string file in files)
 			{
-				ClientLog.LogException(ex);
+				IsaClient.Sharing.FileShare.Attach(file);
 			}
-			Main.QueueMainThreadAction(delegate
+			if (!Main.gameMenu && !Main.drawingPlayerChat)
 			{
-				_pickerOpen = false;
-				if (files == null)
-				{
-					return;
-				}
-				foreach (string file in files)
-				{
-					IsaClient.Sharing.FileShare.Attach(file);
-				}
-				if (!Main.gameMenu && !Main.drawingPlayerChat)
-				{
-					Main.OpenPlayerChat();
-				}
-			});
+				Main.OpenPlayerChat();
+			}
 		});
-		thread.SetApartmentState(ApartmentState.STA);
-		thread.IsBackground = true;
-		thread.Start();
-	}
-
-	private static string Pattern(IEnumerable<string> extensions)
-	{
-		return string.Join(";", extensions.Select(e => "*" + e));
-	}
-
-	private sealed class WindowOwner : IWin32Window
-	{
-		public WindowOwner(IntPtr handle)
-		{
-			Handle = handle;
-		}
-
-		public IntPtr Handle { get; }
 	}
 
 	#endregion

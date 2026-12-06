@@ -46,6 +46,10 @@ public static class ClientLog
 
 	public static void LogException(Exception ex)
 	{
+		if (ex is System.Threading.ThreadAbortException)
+		{
+			return;
+		}
 		string value = ex.ToString();
 		lock (_recent)
 		{

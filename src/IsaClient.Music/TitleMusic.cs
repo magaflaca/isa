@@ -20,7 +20,7 @@ public static class TitleMusic
 	/// <summary>The title theme's track (Journey's End title), the one replaced.</summary>
 	public const int Slot = 51;
 
-	private const string Resource = "IsaClient.Assets.TitleMusic.m4a";
+	private const string Resource = "IsaClient.Assets.TitleMusic.ogg";
 
 	private static IAudioTrack _ours;
 
@@ -89,22 +89,9 @@ public static class TitleMusic
 	private static IAudioTrack Create()
 	{
 		using Stream stream = typeof(TitleMusic).Assembly.GetManifestResourceStream(Resource);
-		string folder = Path.Combine(ClientSettings.IsaClientFolder, "Sounds");
-		string path = Path.Combine(folder, "TitleMusic.m4a");
-		if (!File.Exists(path) || new FileInfo(path).Length != stream.Length)
-		{
-			Directory.CreateDirectory(folder);
-			string temp = path + ".tmp";
-			using (FileStream file = File.Create(temp))
-			{
-				stream.CopyTo(file);
-			}
-			if (File.Exists(path))
-			{
-				File.Delete(path);
-			}
-			File.Move(temp, path);
-		}
-		return new StreamedTrack(path);
+		using MemoryStream memory = new MemoryStream();
+		stream.CopyTo(memory);
+		byte[] ogg = memory.ToArray();
+		return new StreamedTrack(() => new LoopedVorbis(ogg, -1L, 0L));
 	}
 }

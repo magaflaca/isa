@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -60,9 +58,9 @@ public static class MapTools
 							color = MapHelper.GetMapTileXnaColor(MapHelper.CreateMapTile(x, y, byte.MaxValue), x, y);
 						}
 						int k = row + x * 4;
-						pixels[k] = color.B;
+						pixels[k] = color.R;
 						pixels[k + 1] = color.G;
-						pixels[k + 2] = color.R;
+						pixels[k + 2] = color.B;
 						pixels[k + 3] = byte.MaxValue;
 					}
 				}
@@ -71,22 +69,7 @@ public static class MapTools
 				char[] invalid = Path.GetInvalidFileNameChars();
 				string name = new string(Main.worldName.Select((char c) => (invalid.Contains(c) || c == ' ' || c == '.' || c == '*') ? '-' : c).ToArray());
 				string fileName = name + "-" + Main.ActiveWorldFileData.UniqueId + ".png";
-				using (Bitmap bitmap = new Bitmap(width, height, PixelFormat.Format32bppArgb))
-				{
-					BitmapData data = bitmap.LockBits(new System.Drawing.Rectangle(0, 0, width, height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
-					try
-					{
-						for (int y = 0; y < height; y++)
-						{
-							Marshal.Copy(pixels, y * width * 4, data.Scan0 + y * data.Stride, width * 4);
-						}
-					}
-					finally
-					{
-						bitmap.UnlockBits(data);
-					}
-					bitmap.Save(Path.Combine(folder, fileName), ImageFormat.Png);
-				}
+				new IsaClient.Core.Pixels(width, height, pixels).SavePng(Path.Combine(folder, fileName));
 				ClientChat.Info("Image of the world saved as " + fileName + " in Terraria/Exported Maps.");
 			}
 			catch (Exception ex)

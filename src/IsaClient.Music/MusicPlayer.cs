@@ -48,9 +48,21 @@ public static class MusicPlayer
 		Queue
 	}
 
-	public const string YtDlpUrl = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe";
+	public static string YtDlpUrl => "https://github.com/yt-dlp/yt-dlp/releases/latest/download/" + HostOS.Kind switch
+	{
+		HostKind.Linux => LibretroCores.IsArm64 ? "yt-dlp_linux_aarch64" : "yt-dlp_linux",
+		HostKind.Mac => "yt-dlp_macos",
+		_ => "yt-dlp.exe"
+	};
 
-	public const string DenoUrl = "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip";
+	public static string DenoUrl => "https://github.com/denoland/deno/releases/latest/download/deno-" + HostOS.Kind switch
+	{
+		HostKind.Linux => LibretroCores.IsArm64 ? "aarch64-unknown-linux-gnu" : "x86_64-unknown-linux-gnu",
+		HostKind.Mac => LibretroCores.IsArm64 ? "aarch64-apple-darwin" : "x86_64-apple-darwin",
+		_ => "x86_64-pc-windows-msvc"
+	} + ".zip";
+
+	private static string ExeSuffix => HostOS.IsWindows ? ".exe" : "";
 
 	internal static readonly string[] CommandNames = new string[40]
 	{
@@ -132,9 +144,9 @@ public static class MusicPlayer
 
 	public static string BinFolder => Path.Combine(MusicFolder, "bin");
 
-	public static string YtDlpPath => Path.Combine(BinFolder, "yt-dlp.exe");
+	public static string YtDlpPath => Path.Combine(BinFolder, "yt-dlp" + ExeSuffix);
 
-	public static string DenoPath => Path.Combine(BinFolder, "deno.exe");
+	public static string DenoPath => Path.Combine(BinFolder, "deno" + ExeSuffix);
 
 	private static string ConfigPath => Path.Combine(MusicFolder, "IsaMusic.json");
 

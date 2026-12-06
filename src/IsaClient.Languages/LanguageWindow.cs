@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
-using System.Windows.Forms;
 using IsaClient.Core;
 using IsaClient.Hub;
 using IsaClient.Music;
@@ -445,48 +444,18 @@ public static class LanguageWindow
 			return;
 		}
 		_pickerOpen = true;
-		IntPtr owner = Main.instance.Window.Handle;
-		Thread thread = new Thread((ThreadStart)delegate
+		IsaClient.Core.Desktop.OpenFile("IsaClient language file", new[]
 		{
-			string file = null;
-			try
+			new IsaClient.Core.FileFilter("Language files (*.json)", ".json"),
+			new IsaClient.Core.FileFilter("All files", "*")
+		}, null, delegate(string file)
+		{
+			_pickerOpen = false;
+			if (file != null)
 			{
-				using OpenFileDialog dialog = new OpenFileDialog
-				{
-					Title = "IsaClient language file",
-					Filter = "Language files (*.json)|*.json|All files|*.*"
-				};
-				if (dialog.ShowDialog(new Owner(owner)) == DialogResult.OK)
-				{
-					file = dialog.FileName;
-				}
+				ImportFile(file);
 			}
-			catch (Exception ex)
-			{
-				ClientLog.LogException(ex);
-			}
-			Main.QueueMainThreadAction(delegate
-			{
-				_pickerOpen = false;
-				if (file != null)
-				{
-					ImportFile(file);
-				}
-			});
 		});
-		thread.SetApartmentState(ApartmentState.STA);
-		thread.IsBackground = true;
-		thread.Start();
-	}
-
-	private sealed class Owner : IWin32Window
-	{
-		public Owner(IntPtr handle)
-		{
-			Handle = handle;
-		}
-
-		public IntPtr Handle { get; }
 	}
 
 	/// <summary>A language file goes to IsaClient/Languages (named by its code) and is used at once.</summary>

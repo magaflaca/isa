@@ -273,7 +273,7 @@ internal static class WebSearch
 			request.Headers["X-Subscription-Token"] = BraveApiKey.Trim();
 			request.UserAgent = "IsaClient/" + IsaClient.Core.ClientInfo.Version + " (Terraria client assistant)";
 			request.Timeout = 12000;
-			request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+			request.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 			using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
 			using StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
 			body = reader.ReadToEnd();
@@ -368,7 +368,7 @@ internal static class WebSearch
 			request.Headers[HttpRequestHeader.AcceptLanguage] = language + ",en;q=0.8";
 			request.Timeout = 12000;
 			request.ReadWriteTimeout = 12000;
-			request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+			request.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 			if (form != null)
 			{
 				request.Method = "POST";

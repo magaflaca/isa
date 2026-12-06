@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -1326,26 +1323,16 @@ public static class GbaFinder
 			bytes = GetBytes(url, null, 8L << 20, null);
 			File.WriteAllBytes(file, bytes);
 		}
-		using MemoryStream ms = new MemoryStream(bytes);
-		using Image image = Image.FromStream(ms);
+		IsaClient.Core.Pixels image = IsaClient.Core.Pixels.Decode(bytes);
 		float scale = Math.Min(1f, Math.Min(240f / image.Width, 180f / image.Height));
 		int w = Math.Max(1, (int)(image.Width * scale));
 		int h = Math.Max(1, (int)(image.Height * scale));
-		using Bitmap bmp = new Bitmap(w, h, PixelFormat.Format32bppArgb);
-		using (Graphics gr = Graphics.FromImage(bmp))
-		{
-			// Pixel art stays sharp when it's only made smaller by a whole step or not at all.
-			gr.InterpolationMode = (scale >= 0.99f) ? InterpolationMode.NearestNeighbor : InterpolationMode.HighQualityBicubic;
-			gr.PixelOffsetMode = PixelOffsetMode.Half;
-			gr.DrawImage(image, new Rectangle(0, 0, w, h));
-		}
-		BitmapData data = bmp.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+		IsaClient.Core.Pixels sized = (w == image.Width && h == image.Height) ? image : image.Resized(w, h, smooth: scale < 0.99f);
 		int[] argb = new int[w * h];
-		for (int y = 0; y < h; y++)
+		for (int i = 0; i < argb.Length; i++)
 		{
-			Marshal.Copy(data.Scan0 + y * data.Stride, argb, y * w, w);
+			argb[i] = (sized.Data[i * 4 + 3] << 24) | (sized.Data[i * 4] << 16) | (sized.Data[i * 4 + 1] << 8) | sized.Data[i * 4 + 2];
 		}
-		bmp.UnlockBits(data);
 		return new Picture { Width = w, Height = h, Argb = argb };
 	}
 
@@ -1864,7 +1851,7 @@ public static class GbaFinder
 		r.UserAgent = UserAgent;
 		r.Timeout = 30000;
 		r.ReadWriteTimeout = 60000;
-		r.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+		r.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 		r.AllowAutoRedirect = true;
 		r.CookieContainer = cookies;
 		if (url.Contains("api.github.com"))

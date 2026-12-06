@@ -1,9 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
-using System.Drawing.Text;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -50,7 +46,7 @@ public static class ShareImage
 	}
 
 	/// <summary>Starts (once) putting a file on Imgur inside a card; the job's Link is set when it's up and checked.</summary>
-	public static ArchiveStore.Job Upload(ShareKind kind, string key, Func<byte[]> payload, Func<Bitmap> cover)
+	public static ArchiveStore.Job Upload(ShareKind kind, string key, Func<byte[]> payload, Func<Pixels> cover)
 	{
 		lock (_uploads)
 		{
@@ -86,18 +82,16 @@ public static class ShareImage
 	}
 
 	/// <summary>Makes the picture, uploads it and reads it back; twice if needed. The checked link, or null.</summary>
-	private static string Send(ShareKind kind, byte[] payload, Func<Bitmap> cover, ArchiveStore.Job job)
+	private static string Send(ShareKind kind, byte[] payload, Func<Pixels> cover, ArchiveStore.Job job)
 	{
 		if (payload == null || payload.Length == 0)
 		{
 			return null;
 		}
 		byte[] png;
-		using (Bitmap art = cover())
-		using (Bitmap sized = Fit(art, payload.Length))
-		{
-			png = (sized != null) ? PixelVault.Hide(sized, (byte)kind, payload) : null;
-		}
+		Pixels art = cover();
+		Pixels sized = (art != null) ? Fit(art, payload.Length) : null;
+		png = (sized != null) ? PixelVault.Hide(sized, (byte)kind, payload) : null;
 		if (png == null || png.Length > MaxPng)
 		{
 			job.Error = "too big for a picture";
@@ -132,7 +126,7 @@ public static class ShareImage
 	}
 
 	/// <summary>The card scaled up (pixel art stays sharp) until three copies fit, or at least one; null when even the biggest is too small.</summary>
-	private static Bitmap Fit(Bitmap art, int payload)
+	private static Pixels Fit(Pixels art, int payload)
 	{
 		int w = art.Width;
 		int h = art.Height;
@@ -147,12 +141,7 @@ public static class ShareImage
 		{
 			return null;
 		}
-		Bitmap sized = new Bitmap(sw, sh, PixelFormat.Format24bppRgb);
-		using Graphics g = Graphics.FromImage(sized);
-		g.InterpolationMode = InterpolationMode.NearestNeighbor;
-		g.PixelOffsetMode = PixelOffsetMode.Half;
-		g.DrawImage(art, new Rectangle(0, 0, sw, sh));
-		return sized;
+		return art.Resized(sw, sh, smooth: false);
 	}
 
 	/// <summary>
@@ -211,124 +200,98 @@ public static class ShareImage
 
 	#region Cards
 
-	private static Color C(XnaColor c) => Color.FromArgb(c.R, c.G, c.B);
+	private static readonly XnaColor Muted = new XnaColor(154, 167, 190);
 
-	private static Bitmap Canvas(int w, int h, Color top, Color bottom, out Graphics g)
+	private static Pixels Canvas(int w, int h, XnaColor top, XnaColor bottom)
 	{
-		Bitmap b = new Bitmap(w, h, PixelFormat.Format24bppRgb);
-		g = Graphics.FromImage(b);
-		g.SmoothingMode = SmoothingMode.AntiAlias;
-		g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-		using (LinearGradientBrush back = new LinearGradientBrush(new Rectangle(0, 0, w, h), top, bottom, 90f))
-		{
-			g.FillRectangle(back, 0, 0, w, h);
-		}
-		using (Pen frame = new Pen(Color.FromArgb(73, 94, 171), 4f))
-		{
-			g.DrawRectangle(frame, 2, 2, w - 5, h - 5);
-		}
+		Pixels b = new Pixels(w, h);
+		b.FillGradient(new Microsoft.Xna.Framework.Rectangle(0, 0, w, h), top, bottom);
+		b.Frame(new Microsoft.Xna.Framework.Rectangle(2, 2, w - 4, h - 4), new XnaColor(73, 94, 171), 4);
 		return b;
 	}
 
-	private static void Footer(Graphics g, int w, int h, string text)
+	private static void Footer(Pixels b, int w, int h, string text)
 	{
-		using Font small = new Font("Segoe UI", 9f);
-		using SolidBrush muted = new SolidBrush(Color.FromArgb(154, 167, 190));
-		g.DrawString(text, small, muted, 14, h - 24);
+		TextPixels.Draw(b, text, 12, h - 26, Muted, 0.72f);
 	}
 
-	/// <summary>A character's card: a little figure in its colors, its name and its palette.</summary>
-	public static Bitmap CharacterCover(string name, StyleLook look)
+	public static Pixels CharacterCover(string name, StyleLook look)
 	{
 		look ??= new StyleLook();
-		Bitmap b = Canvas(360, 200, Color.FromArgb(44, 58, 108), Color.FromArgb(22, 28, 56), out Graphics g);
-		using (g)
+		Pixels b = Canvas(360, 200, new XnaColor(44, 58, 108), new XnaColor(22, 28, 56));
+		b.Fill(new Microsoft.Xna.Framework.Rectangle(16, 16, 112, 168), new XnaColor(0, 0, 0, 70));
+		string[] rows =
 		{
-			g.SmoothingMode = SmoothingMode.None;
-			using (SolidBrush slot = new SolidBrush(Color.FromArgb(70, 0, 0, 0)))
+			"..hhhh..", ".hhhhhh.", "hhsssshh", "hseseshh", ".hsssshh", "..ssss..", ".uttttu.", "uttttttu",
+			"sttttttS", "sttttttS", "..pppp..", "..pppp..", "..p..p..", "..p..p..", ".oo..oo."
+		};
+		Dictionary<char, XnaColor> colors = new Dictionary<char, XnaColor>
+		{
+			['h'] = look.HairColor, ['s'] = look.SkinColor, ['S'] = look.SkinColor, ['e'] = look.EyeColor,
+			['t'] = look.ShirtColor, ['u'] = look.UnderShirtColor, ['p'] = look.PantsColor, ['o'] = look.ShoeColor
+		};
+		for (int y = 0; y < rows.Length; y++)
+		{
+			for (int x = 0; x < rows[y].Length; x++)
 			{
-				g.FillRectangle(slot, 16, 16, 112, 168);
-			}
-			// The figure, cell by cell (8 px): hair, face, eyes, shirt, sleeves, pants, shoes.
-			string[] rows =
-			{
-				"..hhhh..", ".hhhhhh.", "hhsssshh", "hseseshh", ".hsssshh", "..ssss..", ".uttttu.", "uttttttu",
-				"sttttttS", "sttttttS", "..pppp..", "..pppp..", "..p..p..", "..p..p..", ".oo..oo."
-			};
-			Dictionary<char, Color> colors = new Dictionary<char, Color>
-			{
-				['h'] = C(look.HairColor), ['s'] = C(look.SkinColor), ['S'] = C(look.SkinColor), ['e'] = C(look.EyeColor),
-				['t'] = C(look.ShirtColor), ['u'] = C(look.UnderShirtColor), ['p'] = C(look.PantsColor), ['o'] = C(look.ShoeColor)
-			};
-			for (int y = 0; y < rows.Length; y++)
-			{
-				for (int x = 0; x < rows[y].Length; x++)
+				if (colors.TryGetValue(rows[y][x], out XnaColor c))
 				{
-					if (colors.TryGetValue(rows[y][x], out Color c))
-					{
-						using SolidBrush brush = new SolidBrush(c);
-						g.FillRectangle(brush, 40 + x * 8, 32 + y * 9, 8, 9);
-					}
+					c.A = 255;
+					b.Fill(new Microsoft.Xna.Framework.Rectangle(40 + x * 8, 32 + y * 9, 8, 9), c);
 				}
 			}
-			g.SmoothingMode = SmoothingMode.AntiAlias;
-			using (Font title = new Font("Segoe UI", 17f, FontStyle.Bold))
-			{
-				g.DrawString(Short(name, 18), title, Brushes.White, 140, 22);
-			}
-			using (Font sub = new Font("Segoe UI", 10f))
-			using (SolidBrush muted = new SolidBrush(Color.FromArgb(154, 167, 190)))
-			{
-				g.DrawString("IsaClient character", sub, muted, 142, 56);
-			}
-			XnaColor[] palette = { look.HairColor, look.SkinColor, look.EyeColor, look.ShirtColor, look.UnderShirtColor, look.PantsColor, look.ShoeColor };
-			for (int i = 0; i < palette.Length; i++)
-			{
-				using SolidBrush swatch = new SolidBrush(C(palette[i]));
-				g.FillEllipse(swatch, 144 + i * 28, 96, 20, 20);
-				g.DrawEllipse(Pens.Black, 144 + i * 28, 96, 20, 20);
-			}
-			Footer(g, 360, 200, "Open it in IsaClient: the whole character is inside this picture.");
 		}
+		TextPixels.Draw(b, Short(name, 18), 138, 18, XnaColor.White, 1.25f, big: false, shadow: true);
+		TextPixels.Draw(b, "IsaClient character", 140, 54, Muted, 0.8f);
+		XnaColor[] palette = { look.HairColor, look.SkinColor, look.EyeColor, look.ShirtColor, look.UnderShirtColor, look.PantsColor, look.ShoeColor };
+		for (int i = 0; i < palette.Length; i++)
+		{
+			XnaColor c = palette[i];
+			c.A = 255;
+			Disc(b, 154 + i * 28, 106, 10.5f, XnaColor.Black);
+			Disc(b, 154 + i * 28, 106, 9.5f, c);
+		}
+		Footer(b, 360, 200, "Open it in IsaClient: the whole character is inside this picture.");
 		return b;
 	}
 
-	/// <summary>A schematic's card: its map, name and size.</summary>
-	public static Bitmap SchematicCover(SchematicShare.Entry e)
+	private static void Disc(Pixels b, float cx, float cy, float radius, XnaColor color)
 	{
-		Bitmap b = Canvas(480, 320, Color.FromArgb(34, 52, 84), Color.FromArgb(18, 24, 44), out Graphics g);
-		using (g)
+		for (int y = (int)(cy - radius - 1); y <= (int)(cy + radius + 1); y++)
 		{
-			Rectangle area = new Rectangle(16, 16, 448, 240);
-			using (SolidBrush slot = new SolidBrush(Color.FromArgb(255, 10, 14, 28)))
+			for (int x = (int)(cx - radius - 1); x <= (int)(cx + radius + 1); x++)
 			{
-				g.FillRectangle(slot, area);
-			}
-			XnaColor[] pixels = e?.Pixels;
-			if (pixels != null && e.PreviewWidth > 0 && e.PreviewHeight > 0)
-			{
-				using Bitmap map = new Bitmap(e.PreviewWidth, e.PreviewHeight, PixelFormat.Format24bppRgb);
-				for (int y = 0; y < e.PreviewHeight; y++)
+				float d = (float)Math.Sqrt((x + 0.5f - cx) * (x + 0.5f - cx) + (y + 0.5f - cy) * (y + 0.5f - cy));
+				float a = Math.Max(0f, Math.Min(1f, radius - d + 0.5f));
+				if (a > 0f)
 				{
-					for (int x = 0; x < e.PreviewWidth; x++)
-					{
-						XnaColor c = pixels[y * e.PreviewWidth + x];
-						map.SetPixel(x, y, (c.A == 0) ? Color.FromArgb(10, 14, 28) : C(c));
-					}
+					b.Blend(x, y, new XnaColor(color.R, color.G, color.B, (byte)(a * 255)));
 				}
-				float fit = Math.Min((float)area.Width / map.Width, (float)area.Height / map.Height);
-				int mw = (int)(map.Width * fit);
-				int mh = (int)(map.Height * fit);
-				g.InterpolationMode = InterpolationMode.NearestNeighbor;
-				g.PixelOffsetMode = PixelOffsetMode.Half;
-				g.DrawImage(map, new Rectangle(area.X + (area.Width - mw) / 2, area.Y + (area.Height - mh) / 2, mw, mh));
 			}
-			using (Font title = new Font("Segoe UI", 14f, FontStyle.Bold))
-			{
-				g.DrawString(Short(e?.Name ?? "Schematic", 34), title, Brushes.White, 16, 262);
-			}
-			Footer(g, 480, 320, ((e != null) ? (e.Width + "x" + e.Height + " tiles. ") : "") + "Open it in IsaClient: the schematic is inside this picture.");
 		}
+	}
+
+	public static Pixels SchematicCover(SchematicShare.Entry e)
+	{
+		Pixels b = Canvas(480, 320, new XnaColor(34, 52, 84), new XnaColor(18, 24, 44));
+		Microsoft.Xna.Framework.Rectangle area = new Microsoft.Xna.Framework.Rectangle(16, 16, 448, 240);
+		b.Fill(area, new XnaColor(10, 14, 28));
+		XnaColor[] pixels = e?.Pixels;
+		if (pixels != null && e.PreviewWidth > 0 && e.PreviewHeight > 0)
+		{
+			Pixels map = new Pixels(e.PreviewWidth, e.PreviewHeight);
+			for (int i = 0; i < e.PreviewWidth * e.PreviewHeight; i++)
+			{
+				XnaColor c = pixels[i];
+				map[i % e.PreviewWidth, i / e.PreviewWidth] = (c.A == 0) ? new XnaColor(10, 14, 28) : new XnaColor(c.R, c.G, c.B);
+			}
+			float fit = Math.Min((float)area.Width / map.Width, (float)area.Height / map.Height);
+			int mw = Math.Max(1, (int)(map.Width * fit));
+			int mh = Math.Max(1, (int)(map.Height * fit));
+			b.Draw(map, new Microsoft.Xna.Framework.Rectangle(area.X + (area.Width - mw) / 2, area.Y + (area.Height - mh) / 2, mw, mh), smooth: false);
+		}
+		TextPixels.Draw(b, Short(e?.Name ?? "Schematic", 34), 14, 260, XnaColor.White, 1.05f, big: false, shadow: true);
+		Footer(b, 480, 320, ((e != null) ? (e.Width + "x" + e.Height + " tiles. ") : "") + "Open it in IsaClient: the schematic is inside this picture.");
 		return b;
 	}
 

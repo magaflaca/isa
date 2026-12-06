@@ -192,7 +192,7 @@ internal static class GifSources
 		request.Accept = "application/json";
 		request.Timeout = 15000;
 		request.ReadWriteTimeout = 15000;
-		request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+		request.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 		using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
 		using StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
 		return reader.ReadToEnd();

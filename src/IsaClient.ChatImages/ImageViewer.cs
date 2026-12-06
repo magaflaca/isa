@@ -522,13 +522,12 @@ internal static class ImageViewer
 		}
 		try
 		{
-			using System.Drawing.Bitmap bitmap = PictureFiles.ReadBitmap(data);
-			if (bitmap == null)
+			Pixels picturePixels = PictureFiles.ReadPixels(data);
+			if (picturePixels == null)
 			{
 				return;
 			}
-			// The window's thread is the clipboard's (STA).
-			System.Windows.Forms.Clipboard.SetImage(bitmap);
+			Desktop.SetClipboardImage(picturePixels);
 			Note("Picture copied");
 		}
 		catch (Exception ex)

@@ -229,6 +229,14 @@ public static class AudioDecode
 
 	public static float[] Mono(string path, int targetRate, double startSeconds, double durationSeconds, Func<bool> cancel, Action<float> progress)
 	{
+		if (!IsaClient.Core.HostOS.IsWindows)
+		{
+			if (Path.GetExtension(path).Equals(".ogg", StringComparison.OrdinalIgnoreCase))
+			{
+				return Resample(Vorbis(path, out int oggRate), oggRate, targetRate, startSeconds, durationSeconds);
+			}
+			return DecodeFfmpeg(path, targetRate, startSeconds, durationSeconds, cancel, progress);
+		}
 		float[] result = null;
 		Exception failure = null;
 		System.Threading.Thread thread = new System.Threading.Thread(delegate()
@@ -373,6 +381,66 @@ public static class AudioDecode
 			}
 		}
 		return mono.ToArray();
+	}
+
+	private static float[] DecodeFfmpeg(string path, int targetRate, double startSeconds, double durationSeconds, Func<bool> cancel, Action<float> progress)
+	{
+		if (!IsaClient.Core.FfmpegTool.EnsureNow(null))
+		{
+			throw new InvalidOperationException("ffmpeg is needed to read this file on " + IsaClient.Core.HostOS.Name + ": install it with your package manager");
+		}
+		double total = durationSeconds;
+		if (total <= 0)
+		{
+			TimeSpan length = IsaClient.Core.FfmpegTool.Probe(path).Duration;
+			total = Math.Max(0.0, length.TotalSeconds - Math.Max(0.0, startSeconds));
+		}
+		string output = "-vn -ac 1 -ar " + targetRate + " -f f32le -acodec pcm_f32le";
+		if (durationSeconds > 0)
+		{
+			output = "-t " + durationSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " " + output;
+		}
+		System.Diagnostics.Process process = IsaClient.Core.FfmpegTool.Decode(path, TimeSpan.FromSeconds(Math.Max(0.0, startSeconds)), output);
+		try
+		{
+			Stream pcm = process.StandardOutput.BaseStream;
+			List<float> samples = new List<float>(Math.Max(1024, (int)(total * targetRate)));
+			byte[] buffer = new byte[65536];
+			int carry = 0;
+			int read;
+			while ((read = pcm.Read(buffer, carry, buffer.Length - carry)) > 0)
+			{
+				if (cancel != null && cancel())
+				{
+					throw new OperationCanceledException();
+				}
+				int available = carry + read;
+				int whole = available - available % 4;
+				for (int i = 0; i < whole; i += 4)
+				{
+					samples.Add(BitConverter.ToSingle(buffer, i));
+				}
+				carry = available - whole;
+				if (carry > 0)
+				{
+					Buffer.BlockCopy(buffer, whole, buffer, 0, carry);
+				}
+				if (total > 0)
+				{
+					progress?.Invoke((float)Math.Min(1.0, samples.Count / (total * targetRate)));
+				}
+			}
+			process.WaitForExit(5000);
+			if (samples.Count == 0)
+			{
+				throw new InvalidDataException("ffmpeg could not read this file");
+			}
+			return samples.ToArray();
+		}
+		finally
+		{
+			IsaClient.Core.FfmpegTool.Kill(process);
+		}
 	}
 
 	public static float[] Resample(float[] input, int from, int to, double startSeconds, double durationSeconds)

@@ -415,7 +415,7 @@ public static class ProxyPool
 		request.Timeout = timeoutMs;
 		request.ReadWriteTimeout = timeoutMs;
 		request.UserAgent = ClientInfo.Name + "/" + ClientInfo.FullVersion;
-		request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+		request.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 		using WebResponse response = request.GetResponse();
 		using StreamReader reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8);
 		return reader.ReadToEnd();

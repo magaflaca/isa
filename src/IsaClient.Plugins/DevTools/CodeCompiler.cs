@@ -127,9 +127,11 @@ public static class CodeCompiler
 			{
 				list.Add(MetadataReference.CreateFromFile(memory));
 			}
-			list.Add(MetadataReference.CreateFromFile(typeof(Microsoft.Xna.Framework.Vector2).Assembly.Location));
-			list.Add(MetadataReference.CreateFromFile(typeof(Microsoft.Xna.Framework.Graphics.Texture2D).Assembly.Location));
-			list.Add(MetadataReference.CreateFromFile(typeof(Microsoft.Xna.Framework.Game).Assembly.Location));
+			byte[] fna = Embedded("FNA");
+			if (fna != null)
+			{
+				list.Add(MetadataReference.CreateFromImage(fna));
+			}
 			_base = list.Cast<object>().ToList();
 		}
 		List<MetadataReference> all = _base.Cast<MetadataReference>().ToList();
@@ -159,16 +161,12 @@ public static class CodeCompiler
 
 	internal static byte[] Embedded(string name)
 	{
-		Assembly exe = typeof(Terraria.Main).Assembly;
-		string resource = exe.GetManifestResourceNames().FirstOrDefault(r => r.EndsWith("." + name + ".dll", StringComparison.OrdinalIgnoreCase));
+		string resource = IsaClient.Core.Embedded.Names.FirstOrDefault(r => r.EndsWith("." + name + ".dll", StringComparison.OrdinalIgnoreCase));
 		if (resource == null)
 		{
 			return null;
 		}
-		using Stream stream = exe.GetManifestResourceStream(resource);
-		byte[] bytes = new byte[stream.Length];
-		stream.Read(bytes, 0, bytes.Length);
-		return bytes;
+		return IsaClient.Core.Embedded.Bytes(resource);
 	}
 
 	/// <summary>Compiles <paramref name="sources"/> (path, text) into a library called <paramref name="assemblyName"/>.</summary>

@@ -4,10 +4,15 @@
   "decompiler": "ilspycmd",
   "decompiler_version": "10.1.1.8388",
   "added": [
-    "NuGet.offline.config"
+    "NuGet.offline.config",
+    "Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll",
+    "Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll"
   ],
-  "removed": [],
+  "removed": [
+    "Terraria.Testing/FxReader.cs"
+  ],
   "replaced": [
+    "Terraria.Libraries.ReLogic.ReLogic.dll",
     "Terraria.csproj",
     "app.ico"
   ]

@@ -393,7 +393,7 @@ public static class LanguageRepo
 		{
 			http.UserAgent = "IsaClient/" + ClientInfo.Version;
 			http.ReadWriteTimeout = 30000;
-			http.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+			http.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 		}
 		using WebResponse response = request.GetResponse();
 		using Stream stream = response.GetResponseStream();

@@ -19,24 +19,28 @@ public static class DisplayScaling
 	/// <summary>What this session started with (the setting may change while playing).</summary>
 	public static bool AppliedAtStart { get; private set; }
 
-	[DllImport("user32.dll")]
-	private static extern bool SetProcessDPIAware();
-
 	/// <summary>Program.LaunchGame, before the game window is made.</summary>
 	public static void ApplyAtStart(string savePath)
 	{
+		bool sharp = false;
 		try
 		{
 			string config = Path.Combine(savePath, "IsaClient", "IsaConfig.json");
-			if (File.Exists(config) && (bool?)JObject.Parse(File.ReadAllText(config))["DpiAware"] == true)
-			{
-				AppliedAtStart = SetProcessDPIAware();
-			}
+			sharp = HostOS.IsWindows && File.Exists(config) && (bool?)JObject.Parse(File.ReadAllText(config))["DpiAware"] == true;
 		}
 		catch
 		{
-			// A broken config never stops the game from starting.
 		}
+		if (!HostOS.IsWindows)
+		{
+			return;
+		}
+		Environment.SetEnvironmentVariable("SDL_WINDOWS_DPI_AWARENESS", sharp ? "system" : "unaware");
+		if (sharp)
+		{
+			Environment.SetEnvironmentVariable("FNA_GRAPHICS_ENABLE_HIGHDPI", "1");
+		}
+		AppliedAtStart = sharp;
 	}
 
 	/// <summary>The panel switch: saved, and the chat says it needs a restart.</summary>

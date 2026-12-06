@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
@@ -35,12 +32,6 @@ public static class ClientLogo
 
 	private static bool? _iconShown;
 
-	private static Icon _iconBig;
-
-	private static Icon _iconSmall;
-
-	[DllImport("user32.dll", CharSet = CharSet.Auto)]
-	private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
 	/// <summary>Draws the logo where Terraria draws its own; false when the original logo should be drawn instead.</summary>
 	public static bool TryDraw(SpriteBatch spriteBatch, Microsoft.Xna.Framework.Color dayColor, Microsoft.Xna.Framework.Color nightColor, float rotation, float scale)
@@ -76,20 +67,28 @@ public static class ClientLogo
 		{
 			IntPtr window = Main.instance.Window.Handle;
 			string resource = Enabled ? "IsaClient.Assets.IsaIcon.ico" : "IsaClient.Assets.TerrariaIcon.ico";
-			Icon big;
-			Icon small;
+			byte[] ico;
 			using (Stream stream = typeof(ClientLogo).Assembly.GetManifestResourceStream(resource))
+			using (MemoryStream memory = new MemoryStream())
 			{
-				using Icon all = new Icon(stream);
-				big = new Icon(all, 48, 48);
-				small = new Icon(all, 16, 16);
+				stream.CopyTo(memory);
+				ico = memory.ToArray();
 			}
-			SendMessage(window, 128, (IntPtr)1, big.Handle);
-			SendMessage(window, 128, IntPtr.Zero, small.Handle);
-			_iconBig?.Dispose();
-			_iconSmall?.Dispose();
-			_iconBig = big;
-			_iconSmall = small;
+			Pixels icon = Pixels.FromIcon(ico, HostOS.IsMac ? 256 : 64);
+			GCHandle pinned = GCHandle.Alloc(icon.Data, GCHandleType.Pinned);
+			try
+			{
+				IntPtr surface = SDL3.SDL.SDL_CreateSurfaceFrom(icon.Width, icon.Height, SDL3.SDL.SDL_PixelFormat.SDL_PIXELFORMAT_ABGR8888, pinned.AddrOfPinnedObject(), icon.Width * 4);
+				if (surface != IntPtr.Zero)
+				{
+					SDL3.SDL.SDL_SetWindowIcon(window, surface);
+					SDL3.SDL.SDL_DestroySurface(surface);
+				}
+			}
+			finally
+			{
+				pinned.Free();
+			}
 		}
 		catch (Exception ex)
 		{
@@ -123,8 +122,7 @@ public static class ClientLogo
 	private static Texture2D Load(string resource, int width)
 	{
 		using Stream stream = typeof(ClientLogo).Assembly.GetManifestResourceStream(resource);
-		using Bitmap source = new Bitmap(stream);
-		return ToTexture(source, width);
+		return ToTexture(Pixels.Decode(stream), width);
 	}
 
 	/// <summary>The IsaClient tree (the window icon) as a small texture for buttons; null if it could not be loaded.</summary>
@@ -137,8 +135,9 @@ public static class ClientLogo
 				try
 				{
 					using Stream stream = typeof(ClientLogo).Assembly.GetManifestResourceStream("IsaClient.Assets.IsaIcon.ico");
-					using Icon icon = new Icon(stream, 64, 64);
-					using Bitmap source = icon.ToBitmap();
+					using MemoryStream memory = new MemoryStream();
+					stream.CopyTo(memory);
+					Pixels source = Pixels.FromIcon(memory.ToArray(), 64);
 					_tree = ToTexture(source, source.Width);
 				}
 				catch (Exception ex)
@@ -151,37 +150,10 @@ public static class ClientLogo
 		}
 	}
 
-	/// <summary>Smoothly resizes a bitmap to the given width and turns it into a texture with premultiplied alpha.</summary>
-	private static Texture2D ToTexture(Bitmap source, int width)
+	private static Texture2D ToTexture(Pixels source, int width)
 	{
 		int height = Math.Max(1, (int)Math.Round((double)source.Height * width / source.Width));
-		using Bitmap bitmap = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-		using (System.Drawing.Graphics graphics = System.Drawing.Graphics.FromImage(bitmap))
-		{
-			graphics.CompositingMode = CompositingMode.SourceCopy;
-			graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
-			graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-			graphics.SmoothingMode = SmoothingMode.HighQuality;
-			using ImageAttributes attributes = new ImageAttributes();
-			attributes.SetWrapMode(WrapMode.TileFlipXY);
-			graphics.DrawImage(source, new System.Drawing.Rectangle(0, 0, width, height), 0, 0, source.Width, source.Height, GraphicsUnit.Pixel, attributes);
-		}
-		BitmapData data = bitmap.LockBits(new System.Drawing.Rectangle(0, 0, width, height), ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-		byte[] bytes = new byte[data.Stride * height];
-		Marshal.Copy(data.Scan0, bytes, 0, bytes.Length);
-		bitmap.UnlockBits(data);
-		Microsoft.Xna.Framework.Color[] pixels = new Microsoft.Xna.Framework.Color[width * height];
-		for (int y = 0; y < height; y++)
-		{
-			for (int x = 0; x < width; x++)
-			{
-				int i = y * data.Stride + x * 4;
-				int a = bytes[i + 3];
-				pixels[y * width + x] = new Microsoft.Xna.Framework.Color(bytes[i + 2] * a / 255, bytes[i + 1] * a / 255, bytes[i] * a / 255, a);
-			}
-		}
-		Texture2D texture = new Texture2D(Main.instance.GraphicsDevice, width, height);
-		texture.SetData(pixels);
-		return texture;
+		Pixels sized = (width == source.Width && height == source.Height) ? source : source.Resized(width, height);
+		return sized.ToTexture(Main.instance.GraphicsDevice);
 	}
 }

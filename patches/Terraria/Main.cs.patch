@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68202 @@
+@@ -1,67846 +1,68235 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -71806,7 +71806,7 @@
 +
 +	private static void TrySupporting8K()
 +	{
-+		if (!Platform.IsWindows)
++		if (!Program.IsXna)
 +		{
 +			return;
 +		}
@@ -72369,6 +72369,16 @@
 +	{
 +		if (shouldSetDefaultUIScale)
 +		{
++			if (!Program.IsXna && !PlayerInput.SteamDeckIsUsed)
++			{
++				try
++				{
++					displayHeight = Math.Max(displayHeight, GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height);
++				}
++				catch
++				{
++				}
++			}
 +			newDefaultUIScale = displayHeight / 1080f * 1.1f;
 +			shouldSetDefaultUIScale = false;
 +			Configuration.Put("UIScale", newDefaultUIScale);
@@ -72410,7 +72420,7 @@
 +		}
 +		PendingBorderlessState = screenBorderless;
 +		screenBorderlessPendingResizes = (screenBorderless ? 6 : 0);
-+		if (Platform.IsWindows && !dedServ)
++		if (Program.IsXna && !dedServ)
 +		{
 +			Form form = (Form)Control.FromHandle(instance.Window.Handle);
 +			if (screenBorderless)
@@ -72427,6 +72437,10 @@
 +				form.FormBorderStyle = FormBorderStyle.Sizable;
 +			}
 +			form.BringToFront();
++		}
++		else if (!dedServ && screenMaximized && !screenBorderless)
++		{
++			IsaClient.Core.WindowMaximize.Pending = true;
 +		}
 +		int currentValue2 = graphics.PreferredBackBufferWidth;
 +		int currentValue3 = graphics.PreferredBackBufferHeight;
@@ -72810,7 +72824,7 @@
 +				{
 +					binaryReader.ReadBoolean();
 +				}
-+				if (num >= 91 && binaryReader.ReadBoolean() && !dedServ && Platform.IsWindows)
++				if (num >= 91 && binaryReader.ReadBoolean() && !dedServ && Program.IsXna)
 +				{
 +					((Form)Control.FromHandle(base.Window.Handle)).WindowState = FormWindowState.Maximized;
 +				}
@@ -74802,7 +74816,7 @@
 +		NetworkInitializer.Load();
 +		ChatInitializer.Load();
 +		LucyAxeMessage.Initialize();
-+		if (Platform.IsWindows && !dedServ)
++		if (Program.IsXna && !dedServ)
 +		{
 +			IntPtr systemMenu = GetSystemMenu(base.Window.Handle, bRevert: false);
 +			int menuItemCount = GetMenuItemCount(systemMenu);
@@ -78946,8 +78960,9 @@
 +		BackgroundViewMatrix = new SpriteViewMatrix(base.GraphicsDevice);
 +		audioSystem = SoundEngine.Initialize();
 +		audioSystem.SetPlayCallback(102, RainbowBoulderMusicPlayCallback);
-+		AssetSourceController = new AssetSourceController(Assets, (IEnumerable<IContentSource>)(object)new IContentSource[2]
++		AssetSourceController = new AssetSourceController(Assets, (IEnumerable<IContentSource>)(object)new IContentSource[3]
 +		{
++			new IsaClient.Core.FnaShaders(),
 +			(IContentSource)new XnaContentSource(base.Content.RootDirectory),
 +			new IsaClient.Core.GameFolderContent(base.Content.RootDirectory)
 +		});
@@ -88259,7 +88274,7 @@
 +					text2 = PasteTextIn(allowMultiLine, text2);
 +				}
 +			}
-+			if (!Platform.IsWindows && inputText.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Escape) && !oldInputText.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Escape))
++			if (!Program.IsXna && inputText.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Escape) && !oldInputText.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Escape))
 +			{
 +				inputTextEscape = true;
 +			}
@@ -121504,7 +121519,7 @@
 +	private static bool IsBorderlessDisplayAvailable()
 +	{
 +		bool result = false;
-+		if (Platform.IsWindows)
++		if (Program.IsXna)
 +		{
 +			result = true;
 +		}
@@ -121745,6 +121760,15 @@
 +
 +	protected void DrawSplash(GameTime gameTime)
 +	{
++		if (!Program.IsXna && !graphics.IsFullScreen)
++		{
++			Viewport splashViewport = base.GraphicsDevice.Viewport;
++			if (splashViewport.Width != screenWidth || splashViewport.Height != screenHeight)
++			{
++				screenWidth = splashViewport.Width;
++				screenHeight = splashViewport.Height;
++			}
++		}
 +		int num = 10000;
 +		base.GraphicsDevice.Clear(Microsoft.Xna.Framework.Color.Black);
 +		base.Draw(gameTime);
@@ -135819,7 +135843,7 @@
 +	{
 +		bool flag = false;
 +		Form form = null;
-+		if (Platform.IsWindows)
++		if (Program.IsXna)
 +		{
 +			form = (Form)Control.FromHandle(instance.Window.Handle);
 +			screenMaximized = form.WindowState == FormWindowState.Maximized;
@@ -135832,7 +135856,12 @@
 +		}
 +		else
 +		{
-+			screenMaximized = false;
++			screenMaximized = !dedServ && (SDL3.SDL.SDL_GetWindowFlags(instance.Window.Handle) & SDL3.SDL.SDL_WindowFlags.SDL_WINDOW_MAXIMIZED) != 0;
++			if (screenMaximized && !fullscreen && !graphics.IsFullScreen)
++			{
++				width = instance.Window.ClientBounds.Width;
++				height = instance.Window.ClientBounds.Height;
++			}
 +		}
 +		bool flag2 = false;
 +		int num3;
@@ -135850,7 +135879,7 @@
 +					TryPickingDefaultUIScale(800f);
 +				}
 +			}
-+			if (Platform.IsWindows)
++			if (Program.IsXna)
 +			{
 +				form.MinimumSize = new Size(0, 0);
 +				if (!fullscreen && !flag3)
@@ -135889,7 +135918,7 @@
 +		else
 +		{
 +			PlayerInput.RawMouseScale = Vector2.One;
-+			if (Platform.IsWindows)
++			if (Program.IsXna)
 +			{
 +				form.MinimumSize = new Size(minScreenW, minScreenH);
 +				if (flag)
@@ -135904,7 +135933,7 @@
 +			num4 = graphics.GraphicsDevice.Viewport.Height;
 +			flag2 = graphics.PreferredBackBufferWidth != graphics.GraphicsDevice.Viewport.Width || graphics.PreferredBackBufferHeight != graphics.GraphicsDevice.Viewport.Height;
 +		}
-+		if (Platform.IsWindows && !fullscreen && !flag2)
++		if (Program.IsXna && !fullscreen && !flag2)
 +		{
 +			if (form.ClientSize.Width < graphics.PreferredBackBufferWidth)
 +			{
@@ -135921,6 +135950,10 @@
 +		height &= 0x7FFFFFFE;
 +		width = Math.Max(width, minScreenW);
 +		height = Math.Max(height, minScreenH);
++		if (!Program.IsXna && screenMaximized && !fullscreen && !graphics.IsFullScreen)
++		{
++			SDL3.SDL.SDL_GetWindowSize(instance.Window.Handle, out width, out height);
++		}
 +		if (graphics.IsFullScreen != fullscreen)
 +		{
 +			graphics.PreferredBackBufferWidth = width;
@@ -135949,7 +135982,7 @@
 +			PendingResolutionWidth = screenWidth;
 +			PendingResolutionHeight = screenHeight;
 +			PlayerInput.CacheOriginalScreenDimensions();
-+			if (Platform.IsWindows && !fullscreen)
++			if (Program.IsXna && !fullscreen)
 +			{
 +				if (screenBorderless)
 +				{

@@ -62,7 +62,25 @@
  				Main.menuMode = 14;
  				Main.gameMenu = true;
  				Main.SwitchNetMode(0);
-@@ -903,7 +916,8 @@
+@@ -833,10 +846,13 @@
+ 		{
+ 			try
+ 			{
+-				using StreamWriter streamWriter = new StreamWriter("client-crashlog.txt", append: true);
+-				streamWriter.WriteLine(DateTime.Now);
+-				streamWriter.WriteLine(value);
+-				streamWriter.WriteLine("");
++				if (!(value is ThreadAbortException))
++				{
++					using StreamWriter streamWriter = new StreamWriter("client-crashlog.txt", append: true);
++					streamWriter.WriteLine(DateTime.Now);
++					streamWriter.WriteLine(value);
++					streamWriter.WriteLine("");
++				}
+ 			}
+ 			catch
+ 			{
+@@ -903,7 +919,8 @@
  	{
  		CleanupClientThreads();
  		Main.menuMode = 14;
@@ -72,7 +90,7 @@
  		{
  			GNS_API.Startup();
  		}
-@@ -913,7 +927,7 @@
+@@ -913,7 +930,7 @@
  		ClientLoopSetup(DirectConnectionAddress);
  		DirectMode = DirectConnectionMode.None;
  		DirectTCPSocket = Connection.Socket;
@@ -81,7 +99,7 @@
  		{
  			DirectUDPSocket = new GNS_Socket();
  		}
-@@ -924,7 +938,7 @@
+@@ -924,7 +941,7 @@
  		};
  		AttachClientThread(obj);
  		obj.Start();

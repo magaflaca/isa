@@ -600,7 +600,7 @@ public static class L10n
 	{
 		try
 		{
-			using Stream stream = typeof(L10n).Assembly.GetManifestResourceStream("IsaClient.Languages." + code + ".json");
+			using Stream stream = IsaClient.Core.Embedded.Open("IsaClient.Languages." + code + ".json");
 			if (stream == null)
 			{
 				return null;

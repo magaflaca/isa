@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using System.IO.Compression;
+using Ionic.Zlib;
 using System.Security.Cryptography;
 using System.Text;
 using IsaClient.Core;
@@ -42,7 +42,7 @@ public static class CharacterShare
 			using MemoryStream output = new MemoryStream();
 			output.WriteByte(1);
 			output.WriteByte((byte)(decrypted ? 1 : 0));
-			using (DeflateStream deflate = new DeflateStream(output, CompressionLevel.Optimal, leaveOpen: true))
+			using (DeflateStream deflate = new DeflateStream(output, CompressionMode.Compress, CompressionLevel.Default, true))
 			{
 				inner.Position = 0;
 				inner.CopyTo(deflate);

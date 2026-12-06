@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Windows.Forms;
 using IsaClient.Core;
 using IsaClient.Games;
 using IsaClient.Gba;
@@ -1416,39 +1415,18 @@ public static partial class PspWindow
 			return;
 		}
 		_pickerOpen = true;
-		IntPtr owner = Main.instance.Window.Handle;
-		Thread thread = new Thread(() =>
+		IsaClient.Core.Desktop.OpenFiles("Add PSP games", new[]
 		{
-			string[] files = null;
-			try
+			new IsaClient.Core.FileFilter("PSP games (*.iso, *.cso, *.chd, *.pbp, *.elf, *.prx, *.zip, *.7z)", ".iso", ".cso", ".chd", ".pbp", ".elf", ".prx", ".zip", ".7z"),
+			new IsaClient.Core.FileFilter("All files", "*")
+		}, multiple: true, null, delegate(string[] files)
+		{
+			_pickerOpen = false;
+			if (files != null)
 			{
-				using OpenFileDialog dialog = new OpenFileDialog
-				{
-					Title = "Add PSP games",
-					Filter = "PSP games (*.iso, *.cso, *.chd, *.pbp, *.elf, *.prx, *.zip, *.7z)|*.iso;*.cso;*.chd;*.pbp;*.elf;*.prx;*.zip;*.7z|All files|*.*",
-					Multiselect = true
-				};
-				if (dialog.ShowDialog(new Owner(owner)) == DialogResult.OK)
-				{
-					files = dialog.FileNames;
-				}
+				AddPicked(files, null);
 			}
-			catch (Exception ex)
-			{
-				ClientLog.LogException(ex);
-			}
-			Main.QueueMainThreadAction(() =>
-			{
-				_pickerOpen = false;
-				if (files != null)
-				{
-					AddPicked(files, null);
-				}
-			});
 		});
-		thread.SetApartmentState(ApartmentState.STA);
-		thread.IsBackground = true;
-		thread.Start();
 	}
 
 	/// <summary>Adds files to the library and puts the first new game in the console (if nothing is playing).</summary>
@@ -1481,16 +1459,6 @@ public static partial class PspWindow
 		{
 			OpenGames();
 		}
-	}
-
-	private sealed class Owner : IWin32Window
-	{
-		public Owner(IntPtr handle)
-		{
-			Handle = handle;
-		}
-
-		public IntPtr Handle { get; }
 	}
 
 	#endregion

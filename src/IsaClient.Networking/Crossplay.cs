@@ -42,6 +42,10 @@ public static class Crossplay
 	{
 		try
 		{
+			if (!HostOS.IsWindows)
+			{
+				return GameFolder.HasNative("GNS_Wrapper");
+			}
 			return GameFolder.HasFile("GNS_Wrapper.dll") && LoadLibrary("GNS_Wrapper.dll") != IntPtr.Zero;
 		}
 		catch (Exception)

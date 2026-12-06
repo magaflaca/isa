@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -114,32 +112,14 @@ internal static class AskVision
 		type = null;
 		try
 		{
-			using MemoryStream input = new MemoryStream(data);
-			using Image source = Image.FromStream(input);
-			float scale = Math.Min(1f, (float)MaxSide / Math.Max(source.Width, source.Height));
-			int w = Math.Max(1, (int)(source.Width * scale));
-			int h = Math.Max(1, (int)(source.Height * scale));
-			using Bitmap bitmap = new Bitmap(w, h);
-			using (Graphics g = Graphics.FromImage(bitmap))
+			IsaClient.Core.Pixels source = IsaClient.ChatImages.PictureFiles.ReadPixels(data);
+			if (source == null)
 			{
-				g.Clear(Color.White);
-				g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-				g.DrawImage(source, 0, 0, w, h);
+				return null;
 			}
-			ImageCodecInfo jpeg = ImageCodecInfo.GetImageEncoders().FirstOrDefault(c => c.FormatID == ImageFormat.Jpeg.Guid);
-			using MemoryStream output = new MemoryStream();
-			if (jpeg != null)
-			{
-				EncoderParameters parameters = new EncoderParameters(1);
-				parameters.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 88L);
-				bitmap.Save(output, jpeg, parameters);
-			}
-			else
-			{
-				bitmap.Save(output, ImageFormat.Jpeg);
-			}
+			byte[] jpeg = source.Fit(MaxSide, MaxSide).ToJpeg(88);
 			type = "image/jpeg";
-			return output.ToArray();
+			return jpeg;
 		}
 		catch
 		{

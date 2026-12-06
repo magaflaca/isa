@@ -21,6 +21,8 @@ public sealed class StreamedTrack : IAudioTrack
 
 	private readonly string _path;
 
+	private readonly Func<IPcmSource> _source;
+
 	private AudioPlayer _player;
 
 	private State _state;
@@ -34,6 +36,11 @@ public sealed class StreamedTrack : IAudioTrack
 	public StreamedTrack(string path)
 	{
 		_path = path;
+	}
+
+	public StreamedTrack(Func<IPcmSource> source)
+	{
+		_source = source;
 	}
 
 	public bool IsPlaying => _state == State.Playing;
@@ -82,6 +89,15 @@ public sealed class StreamedTrack : IAudioTrack
 	/// <summary>From the start next time it plays.</summary>
 	public void Reuse()
 	{
+		if (_source != null)
+		{
+			Close();
+			if (_state == State.Playing)
+			{
+				Open();
+			}
+			return;
+		}
 		_player?.Seek(TimeSpan.Zero);
 	}
 
@@ -124,7 +140,7 @@ public sealed class StreamedTrack : IAudioTrack
 		{
 			return;
 		}
-		AudioPlayer player = new AudioPlayer(_path, _volume);
+		AudioPlayer player = (_source != null) ? new AudioPlayer(_source(), _volume) : new AudioPlayer(_path, _volume);
 		player.Finished += () => _ended = true;
 		player.Failed += error =>
 		{

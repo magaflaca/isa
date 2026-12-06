@@ -18,9 +18,9 @@ public static class PspEmulator
 
 	public const string License = "GPL 2.0";
 
-	private const string Dll = "ppsspp_libretro.dll";
+	private static string Dll => LibretroCores.FileName("ppsspp");
 
-	private const string CoreUrl = "https://buildbot.libretro.com/nightly/windows/x86/latest/ppsspp_libretro.dll.zip";
+	private static string CoreUrl => LibretroCores.Url("ppsspp");
 
 	private const string AssetsUrl = "https://buildbot.libretro.com/assets/system/PPSSPP.zip";
 
@@ -158,15 +158,10 @@ public static class PspEmulator
 				}
 			}
 		}
-		// a Windows DLL for 32 bits (what Terraria is): "MZ", then the PE header says i386
-		if (dll == null || dll.Length < 0x400 || dll[0] != 'M' || dll[1] != 'Z')
+		string problem = LibretroCores.Check(dll);
+		if (problem != null)
 		{
-			throw new InvalidDataException("The download has no " + Dll + ".");
-		}
-		int pe = BitConverter.ToInt32(dll, 0x3C);
-		if (pe <= 0 || pe + 6 > dll.Length || BitConverter.ToUInt16(dll, pe + 4) != 0x14C)
-		{
-			throw new InvalidDataException(Dll + " isn't a 32-bit Windows library.");
+			throw new InvalidDataException(Dll + ": " + problem + ".");
 		}
 		Directory.CreateDirectory(Path.GetDirectoryName(CorePath));
 		string tmp = CorePath + ".tmp";

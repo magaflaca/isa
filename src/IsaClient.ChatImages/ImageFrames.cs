@@ -1,8 +1,5 @@
 using System;
 using System.Diagnostics;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Threading.Tasks;
 using IsaClient.Core;
@@ -21,9 +18,9 @@ internal sealed class ImageFrames : IDisposable
 {
 	private readonly object _sync = new object();
 
-	private MemoryStream _stream;
+	private GifDecoder _gif;
 
-	private Image _image;
+	private Pixels _still;
 
 	private int[] _delays;
 
@@ -57,48 +54,46 @@ internal sealed class ImageFrames : IDisposable
 
 	public bool Animated => FrameCount > 1;
 
-	/// <summary>The size of a picture without decoding it (GDI+ reads the header). Throws when it is not a picture.</summary>
-	public static Size Measure(byte[] data, out bool animated)
+	public static Microsoft.Xna.Framework.Point Measure(byte[] data, out bool animated)
 	{
-		using MemoryStream stream = new MemoryStream(data);
-		using Image image = Image.FromStream(stream, useEmbeddedColorManagement: false, validateImageData: false);
-		animated = FrameCountOf(image) > 1;
-		Size size = image.Size;
-		return Turned(image) ? new Size(size.Height, size.Width) : size;
+		if (!ImageInfo.TryMeasure(data, out int width, out int height, out animated))
+		{
+			throw new InvalidDataException("Not a picture");
+		}
+		return new Microsoft.Xna.Framework.Point(width, height);
 	}
 
-	/// <summary>
-	/// Decodes the first frame to fit in <paramref name="maxWidth"/> x <paramref name="maxHeight"/> (never bigger than
-	/// the picture). Slow: off the main thread. Throws when GDI+ can't read it.
-	/// </summary>
 	public static ImageFrames Open(byte[] data, int maxWidth, int maxHeight, bool animate)
 	{
 		ImageFrames frames = new ImageFrames();
-		frames._stream = new MemoryStream(data);
 		try
 		{
-			frames._image = Image.FromStream(frames._stream, useEmbeddedColorManagement: false, validateImageData: false);
-			int count = animate ? FrameCountOf(frames._image) : 1;
-			if (count <= 1)
+			int count = 1;
+			if (GifDecoder.IsGif(data))
 			{
-				// A photo taken sideways stands up (EXIF orientation).
-				ApplyOrientation(frames._image);
+				frames._gif = new GifDecoder(data);
+				count = animate ? frames._gif.FrameCount : 1;
+				frames.SourceWidth = frames._gif.Width;
+				frames.SourceHeight = frames._gif.Height;
 			}
-			frames.SourceWidth = frames._image.Width;
-			frames.SourceHeight = frames._image.Height;
+			else
+			{
+				frames._still = IsaClient.ChatImages.PictureFiles.ReadPixels(data) ?? throw new InvalidDataException("Not a picture");
+				frames.SourceWidth = frames._still.Width;
+				frames.SourceHeight = frames._still.Height;
+			}
 			double scale = Math.Min(1.0, Math.Min((double)maxWidth / frames.SourceWidth, (double)maxHeight / frames.SourceHeight));
 			frames.Width = Math.Max(1, (int)Math.Round(frames.SourceWidth * scale));
 			frames.Height = Math.Max(1, (int)Math.Round(frames.SourceHeight * scale));
 			frames.FrameCount = count;
 			if (count > 1)
 			{
-				frames._delays = Delays(frames._image, count);
+				frames._delays = frames._gif.Delays();
 			}
 			frames._ready = frames.Decode(0);
 			frames._readyIndex = 0;
 			if (count <= 1)
 			{
-				// Nothing more to decode: the picture and its bytes go.
 				frames.ReleaseImage();
 			}
 			return frames;
@@ -110,144 +105,17 @@ internal sealed class ImageFrames : IDisposable
 		}
 	}
 
-	private static int FrameCountOf(Image image)
-	{
-		try
-		{
-			foreach (Guid guid in image.FrameDimensionsList)
-			{
-				if (guid == FrameDimension.Time.Guid)
-				{
-					return image.GetFrameCount(FrameDimension.Time);
-				}
-			}
-		}
-		catch
-		{
-		}
-		return 1;
-	}
-
-	/// <summary>Frame times in ms (GIF property 0x5100, hundredths of a second); too short means 100 ms, like browsers.</summary>
-	private static int[] Delays(Image image, int count)
-	{
-		int[] delays = new int[count];
-		byte[] values = null;
-		try
-		{
-			values = image.GetPropertyItem(0x5100)?.Value;
-		}
-		catch
-		{
-		}
-		for (int i = 0; i < count; i++)
-		{
-			int hundredths = (values != null && values.Length >= (i + 1) * 4) ? BitConverter.ToInt32(values, i * 4) : 10;
-			delays[i] = (hundredths <= 1) ? 100 : (hundredths * 10);
-		}
-		return delays;
-	}
-
-	private static bool Turned(Image image)
-	{
-		int orientation = Orientation(image);
-		return orientation >= 5 && orientation <= 8;
-	}
-
-	private static int Orientation(Image image)
-	{
-		try
-		{
-			foreach (int id in image.PropertyIdList)
-			{
-				if (id == 0x0112)
-				{
-					return BitConverter.ToUInt16(image.GetPropertyItem(0x0112).Value, 0);
-				}
-			}
-		}
-		catch
-		{
-		}
-		return 1;
-	}
-
-	private static void ApplyOrientation(Image image)
-	{
-		RotateFlipType turn;
-		switch (Orientation(image))
-		{
-		case 2:
-			turn = RotateFlipType.RotateNoneFlipX;
-			break;
-		case 3:
-			turn = RotateFlipType.Rotate180FlipNone;
-			break;
-		case 4:
-			turn = RotateFlipType.Rotate180FlipX;
-			break;
-		case 5:
-			turn = RotateFlipType.Rotate90FlipX;
-			break;
-		case 6:
-			turn = RotateFlipType.Rotate90FlipNone;
-			break;
-		case 7:
-			turn = RotateFlipType.Rotate270FlipX;
-			break;
-		case 8:
-			turn = RotateFlipType.Rotate270FlipNone;
-			break;
-		default:
-			return;
-		}
-		image.RotateFlip(turn);
-	}
-
-	/// <summary>One frame at the decoded size, as premultiplied colors for XNA.</summary>
-	private unsafe XnaColor[] Decode(int index)
+	private XnaColor[] Decode(int index)
 	{
 		lock (_sync)
 		{
-			if (_image == null)
+			Pixels frame = (_gif != null) ? _gif.Frame(index) : _still;
+			if (frame == null)
 			{
 				return null;
 			}
-			if (FrameCount > 1)
-			{
-				_image.SelectActiveFrame(FrameDimension.Time, index);
-			}
-			using Bitmap bitmap = new Bitmap(Width, Height, PixelFormat.Format32bppArgb);
-			using (Graphics graphics = Graphics.FromImage(bitmap))
-			{
-				graphics.CompositingMode = CompositingMode.SourceCopy;
-				graphics.InterpolationMode = (Width < SourceWidth) ? InterpolationMode.HighQualityBicubic : InterpolationMode.NearestNeighbor;
-				graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-				using ImageAttributes attributes = new ImageAttributes();
-				// No dark seams at the edges.
-				attributes.SetWrapMode(WrapMode.TileFlipXY);
-				graphics.DrawImage(_image, new Rectangle(0, 0, Width, Height), 0, 0, SourceWidth, SourceHeight, GraphicsUnit.Pixel, attributes);
-			}
-			BitmapData locked = bitmap.LockBits(new Rectangle(0, 0, Width, Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-			try
-			{
-				XnaColor[] pixels = new XnaColor[Width * Height];
-				for (int y = 0; y < Height; y++)
-				{
-					byte* row = (byte*)locked.Scan0 + (long)y * locked.Stride;
-					for (int x = 0; x < Width; x++)
-					{
-						byte* p = row + x * 4;
-						int a = p[3];
-						pixels[y * Width + x] = (a == 255) ? new XnaColor(p[2], p[1], p[0], (byte)255) : new XnaColor(p[2] * a / 255, p[1] * a / 255, p[0] * a / 255, a);
-					}
-				}
-				return pixels;
-			}
-			finally
-			{
-				bitmap.UnlockBits(locked);
-			}
+			Pixels sized = (frame.Width == Width && frame.Height == Height) ? frame : frame.Resized(Width, Height, smooth: Width < SourceWidth);
+			return sized.ToColors(premultiply: true);
 		}
 	}
 
@@ -294,7 +162,7 @@ internal sealed class ImageFrames : IDisposable
 	{
 		lock (_sync)
 		{
-			if (_ready != null || _decoding || _image == null)
+			if (_ready != null || _decoding || (_gif == null && _still == null))
 			{
 				return;
 			}
@@ -327,10 +195,8 @@ internal sealed class ImageFrames : IDisposable
 	{
 		lock (_sync)
 		{
-			_image?.Dispose();
-			_image = null;
-			_stream?.Dispose();
-			_stream = null;
+			_gif = null;
+			_still = null;
 		}
 	}
 

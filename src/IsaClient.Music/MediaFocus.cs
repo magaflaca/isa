@@ -37,7 +37,11 @@ public static class MediaFocus
 	/// A factor on Terraria's sound effects and ambience (read by ActiveSound and LegacySoundPlayer). Unlike
 	/// SoundEffect.MasterVolume it leaves other voices alone (the GBA player's sound keeps playing).
 	/// </summary>
-	public static float GameSoundScale = 1f;
+	public static float GameSoundScale => ConsoleSoundScale * _mediaSoundScale;
+
+	public static float ConsoleSoundScale = 1f;
+
+	private static float _mediaSoundScale = 1f;
 
 	private static bool _touched;
 
@@ -75,6 +79,12 @@ public static class MediaFocus
 			return;
 		}
 		_gameVolume += Math.Sign(target - _gameVolume) * Math.Min(Math.Abs(target - _gameVolume), 1f / 20f);
+		if (!HostOS.IsWindows)
+		{
+			_mediaSoundScale = _gameVolume;
+			_touched = _gameVolume < 1f;
+			return;
+		}
 		try
 		{
 			SoundEffect.MasterVolume = _gameVolume;

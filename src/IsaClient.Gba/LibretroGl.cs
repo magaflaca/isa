@@ -59,41 +59,29 @@ internal static class LibretroGl
 	[DllImport("opengl32", CharSet = CharSet.Ansi)]
 	private static extern IntPtr wglGetProcAddress(string name);
 
-	[DllImport("opengl32")]
-	private static extern IntPtr glGetString(uint name);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate IntPtr GetStringFn(uint name);
 
-	[DllImport("opengl32")]
-	private static extern void glGetIntegerv(uint name, out int value);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate void GetIntegervFn(uint name, out int value);
 
-	[DllImport("opengl32")]
-	private static extern void glGenTextures(int count, out uint texture);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate void TexParameteriFn(uint target, uint name, int value);
 
-	[DllImport("opengl32")]
-	private static extern void glDeleteTextures(int count, ref uint texture);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate void TexImage2DFn(uint target, int level, int inner, int width, int height, int border, uint format, uint type, IntPtr data);
 
-	[DllImport("opengl32")]
-	private static extern void glBindTexture(uint target, uint texture);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate void PixelStoreiFn(uint name, int value);
 
-	[DllImport("opengl32")]
-	private static extern void glTexParameteri(uint target, uint name, int value);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate void UIntFn(uint value);
 
-	[DllImport("opengl32")]
-	private static extern void glTexImage2D(uint target, int level, int inner, int width, int height, int border, uint format, uint type, IntPtr data);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate void ReadPixelsFn(int x, int y, int width, int height, uint format, uint type, IntPtr data);
 
-	[DllImport("opengl32")]
-	private static extern void glPixelStorei(uint name, int value);
-
-	[DllImport("opengl32")]
-	private static extern void glReadBuffer(uint mode);
-
-	[DllImport("opengl32")]
-	private static extern void glReadPixels(int x, int y, int width, int height, uint format, uint type, IntPtr data);
-
-	[DllImport("opengl32")]
-	private static extern void glClearColor(float r, float g, float b, float a);
-
-	[DllImport("opengl32")]
-	private static extern void glClear(uint mask);
+	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
+	private delegate void ClearColorFn(float r, float g, float b, float a);
 
 	[UnmanagedFunctionPointer(CallingConvention.StdCall)]
 	private delegate void GenFn(int count, out uint id);
@@ -158,6 +146,18 @@ internal static class LibretroGl
 
 	private static IntPtr _opengl;
 
+	private static GetStringFn glGetString;
+	private static GetIntegervFn glGetIntegerv;
+	private static GenFn glGenTextures;
+	private static DeleteFn glDeleteTextures;
+	private static BindFn glBindTexture;
+	private static TexParameteriFn glTexParameteri;
+	private static TexImage2DFn glTexImage2D;
+	private static PixelStoreiFn glPixelStorei;
+	private static UIntFn glReadBuffer;
+	private static ReadPixelsFn glReadPixels;
+	private static ClearColorFn glClearColor;
+	private static UIntFn glClear;
 	private static GenFn _genFramebuffers;
 	private static GenFn _genRenderbuffers;
 	private static GenFn _genBuffers;
@@ -239,6 +239,11 @@ internal static class LibretroGl
 
 	private static void Create()
 	{
+		if (!IsaClient.Core.HostOS.IsWindows)
+		{
+			CreateSdl();
+			return;
+		}
 		// WS_POPUP, never shown; the system's STATIC class needs no window procedure of ours
 		_window = CreateWindowExW(0, "STATIC", "IsaClient console", 0x80000000u, 0, 0, 16, 16, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
 		if (_window == IntPtr.Zero)
@@ -274,6 +279,70 @@ internal static class LibretroGl
 		}
 		try
 		{
+			_opengl = GetModuleHandle("opengl32.dll");
+			CheckVersion();
+		}
+		catch
+		{
+			wglMakeCurrent(IntPtr.Zero, IntPtr.Zero);
+			wglDeleteContext(context);
+			throw;
+		}
+		wglMakeCurrent(IntPtr.Zero, IntPtr.Zero);
+		_context = context;
+	}
+
+	private static void CreateSdl()
+	{
+		if (!SDL3.SDL.SDL_InitSubSystem(SDL3.SDL.SDL_InitFlags.SDL_INIT_VIDEO))
+		{
+			throw new InvalidOperationException("No video for OpenGL: " + SDL3.SDL.SDL_GetError());
+		}
+		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_PROFILE_MASK, 1);
+		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_MINOR_VERSION, IsaClient.Core.HostOS.IsMac ? 2 : 3);
+		if (IsaClient.Core.HostOS.IsMac)
+		{
+			SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_FLAGS, 2);
+		}
+		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_DEPTH_SIZE, 24);
+		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_STENCIL_SIZE, 8);
+		_window = SDL3.SDL.SDL_CreateWindow("IsaClient console", 16, 16, SDL3.SDL.SDL_WindowFlags.SDL_WINDOW_OPENGL | SDL3.SDL.SDL_WindowFlags.SDL_WINDOW_HIDDEN);
+		if (_window == IntPtr.Zero)
+		{
+			throw new InvalidOperationException("No hidden window: " + SDL3.SDL.SDL_GetError());
+		}
+		IntPtr context = SDL3.SDL.SDL_GL_CreateContext(_window);
+		if (context == IntPtr.Zero)
+		{
+			throw new InvalidOperationException("No OpenGL context: " + SDL3.SDL.SDL_GetError());
+		}
+		try
+		{
+			CheckVersion();
+		}
+		catch
+		{
+			SDL3.SDL.SDL_GL_MakeCurrent(_window, IntPtr.Zero);
+			SDL3.SDL.SDL_GL_DestroyContext(context);
+			throw;
+		}
+		SDL3.SDL.SDL_GL_MakeCurrent(_window, IntPtr.Zero);
+		_context = context;
+	}
+
+	public static void Pump()
+	{
+		if (!IsaClient.Core.HostOS.IsWindows && _window != IntPtr.Zero)
+		{
+			SDL3.SDL.SDL_PumpEvents();
+		}
+	}
+
+	private static void CheckVersion()
+	{
+		LoadFunctions();
+		{
 			string version = Text(GlVersion);
 			Renderer = (Text(GlVendor) + " " + Text(GlRenderer) + " (OpenGL " + version + ")").Trim();
 			int major = 0;
@@ -289,17 +358,7 @@ internal static class LibretroGl
 			{
 				throw new InvalidOperationException("OpenGL 3 is needed, this PC has " + (version.Length > 0 ? version : "none"));
 			}
-			_opengl = GetModuleHandle("opengl32.dll");
-			LoadFunctions();
 		}
-		catch
-		{
-			wglMakeCurrent(IntPtr.Zero, IntPtr.Zero);
-			wglDeleteContext(context);
-			throw;
-		}
-		wglMakeCurrent(IntPtr.Zero, IntPtr.Zero);
-		_context = context;
 	}
 
 	private static string Text(uint name)
@@ -319,6 +378,18 @@ internal static class LibretroGl
 			}
 			return (T)Marshal.GetDelegateForFunctionPointer(p, typeof(T));
 		}
+		glGetString = Fn<GetStringFn>("glGetString");
+		glGetIntegerv = Fn<GetIntegervFn>("glGetIntegerv");
+		glGenTextures = Fn<GenFn>("glGenTextures");
+		glDeleteTextures = Fn<DeleteFn>("glDeleteTextures");
+		glBindTexture = Fn<BindFn>("glBindTexture");
+		glTexParameteri = Fn<TexParameteriFn>("glTexParameteri");
+		glTexImage2D = Fn<TexImage2DFn>("glTexImage2D");
+		glPixelStorei = Fn<PixelStoreiFn>("glPixelStorei");
+		glReadBuffer = Fn<UIntFn>("glReadBuffer");
+		glReadPixels = Fn<ReadPixelsFn>("glReadPixels");
+		glClearColor = Fn<ClearColorFn>("glClearColor");
+		glClear = Fn<UIntFn>("glClear");
 		_genFramebuffers = Fn<GenFn>("glGenFramebuffers");
 		_genRenderbuffers = Fn<GenFn>("glGenRenderbuffers");
 		_genBuffers = Fn<GenFn>("glGenBuffers");
@@ -339,6 +410,10 @@ internal static class LibretroGl
 
 	private static IntPtr Find(string name)
 	{
+		if (!IsaClient.Core.HostOS.IsWindows)
+		{
+			return SDL3.SDL.SDL_GL_GetProcAddress(name);
+		}
 		IntPtr p = wglGetProcAddress(name);
 		long v = p.ToInt64();
 		if (v >= -1 && v <= 3)
@@ -362,14 +437,21 @@ internal static class LibretroGl
 	}
 
 	/// <summary>The context is this thread's from now on (the machine's, for a game).</summary>
-	public static bool Bind() => Available && wglMakeCurrent(_dc, _context);
+	public static bool Bind() => Available && (IsaClient.Core.HostOS.IsWindows ? wglMakeCurrent(_dc, _context) : (bool)SDL3.SDL.SDL_GL_MakeCurrent(_window, _context));
 
 	/// <summary>Lets go of the context (the next game runs on another thread).</summary>
 	public static void Release()
 	{
 		if (Available)
 		{
-			wglMakeCurrent(IntPtr.Zero, IntPtr.Zero);
+			if (IsaClient.Core.HostOS.IsWindows)
+			{
+				wglMakeCurrent(IntPtr.Zero, IntPtr.Zero);
+			}
+			else
+			{
+				SDL3.SDL.SDL_GL_MakeCurrent(_window, IntPtr.Zero);
+			}
 		}
 	}
 

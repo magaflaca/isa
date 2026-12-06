@@ -9,5 +9,8 @@ __pycache__/
 /src/*
 !/src/IsaClient.*/
 !/src/NuGet.offline.config
+!/src/Terraria.Libraries.ReLogic.ReLogic.dll
+!/src/Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll
+!/src/Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll
 !/src/Terraria.csproj
 !/src/app.ico

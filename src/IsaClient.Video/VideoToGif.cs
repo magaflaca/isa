@@ -21,6 +21,10 @@ public static class VideoToGif
 	/// </summary>
 	public static List<byte[]> ReadFrames(string path, int maxWidth, ref int fps, double maxSeconds, long maxPixels, Action<float> progress, Func<bool> cancelled, out int width, out int height)
 	{
+		if (!IsaClient.Core.HostOS.IsWindows)
+		{
+			return ReadFramesFfmpeg(path, maxWidth, ref fps, maxSeconds, maxPixels, progress, cancelled, out width, out height);
+		}
 		width = 0;
 		height = 0;
 		List<byte[]> frames = new List<byte[]>();
@@ -137,6 +141,69 @@ public static class VideoToGif
 		if (frames.Count == 0)
 		{
 			throw new InvalidOperationException("The video has no frames Windows could read.");
+		}
+		return frames;
+	}
+
+	private static List<byte[]> ReadFramesFfmpeg(string path, int maxWidth, ref int fps, double maxSeconds, long maxPixels, Action<float> progress, Func<bool> cancelled, out int width, out int height)
+	{
+		if (!IsaClient.Core.FfmpegTool.EnsureNow(null))
+		{
+			throw new InvalidOperationException("ffmpeg is needed to read videos on " + IsaClient.Core.HostOS.Name + ": install it with your package manager");
+		}
+		IsaClient.Core.FfmpegTool.Info info = IsaClient.Core.FfmpegTool.Probe(path);
+		if (!info.HasVideo || info.Width <= 0 || info.Height <= 0)
+		{
+			throw new InvalidOperationException("This file has no picture");
+		}
+		double length = (info.Duration > TimeSpan.Zero) ? Math.Min(maxSeconds, info.Duration.TotalSeconds) : maxSeconds;
+		width = Math.Max(2, Math.Min(maxWidth, info.Width) & ~1);
+		height = Math.Max(2, (int)Math.Round((double)info.Height * width / info.Width)) & ~1;
+		long perSecond = (long)width * height * fps;
+		if (perSecond * length > maxPixels)
+		{
+			fps = Math.Max(5, (int)(maxPixels / Math.Max(1.0, length) / ((long)width * height)));
+		}
+		string output = "-t " + length.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " -an -sn -vf fps=" + fps + ",scale=" + width + ":" + height + " -f rawvideo -pix_fmt rgb24";
+		List<byte[]> frames = new List<byte[]>();
+		System.Diagnostics.Process process = IsaClient.Core.FfmpegTool.Decode(path, TimeSpan.Zero, output);
+		try
+		{
+			System.IO.Stream stream = process.StandardOutput.BaseStream;
+			int size = width * height * 3;
+			double expected = Math.Max(1.0, length * fps);
+			while (true)
+			{
+				if (cancelled != null && cancelled())
+				{
+					throw new OperationCanceledException();
+				}
+				byte[] frame = new byte[size];
+				int got = 0;
+				while (got < size)
+				{
+					int n = stream.Read(frame, got, size - got);
+					if (n <= 0)
+					{
+						break;
+					}
+					got += n;
+				}
+				if (got < size)
+				{
+					break;
+				}
+				frames.Add(frame);
+				progress?.Invoke((float)Math.Min(1.0, frames.Count / expected));
+			}
+		}
+		finally
+		{
+			IsaClient.Core.FfmpegTool.Kill(process);
+		}
+		if (frames.Count == 0)
+		{
+			throw new InvalidOperationException("The video has no frames ffmpeg could read.");
 		}
 		return frames;
 	}

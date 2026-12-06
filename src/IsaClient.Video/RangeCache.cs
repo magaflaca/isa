@@ -667,7 +667,10 @@ internal sealed class RangeCache
 				Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
 				_file = new FileStream(FilePath, FileMode.Create, FileAccess.ReadWrite, FileShare.ReadWrite | FileShare.Delete);
 				// Sparse: only what is downloaded takes disk space, not the whole length up front.
-				DeviceIoControl(_file.SafeFileHandle, SetSparse, IntPtr.Zero, 0, IntPtr.Zero, 0, out _, IntPtr.Zero);
+				if (HostOS.IsWindows)
+				{
+					DeviceIoControl(_file.SafeFileHandle, SetSparse, IntPtr.Zero, 0, IntPtr.Zero, 0, out _, IntPtr.Zero);
+				}
 				_file.SetLength(total);
 				_have = new bool[(int)((total + ChunkSize - 1) / ChunkSize)];
 				_length = total;

@@ -8,6 +8,15 @@
  
  namespace Terraria;
  
+@@ -139,7 +140,7 @@
+ 		IsSelectedApplication = Main.instance.IsActive;
+ 		bool flag = !Main.SettingPlayWhenUnfocused;
+ 		wantsToPause = !IsSelectedApplication && Main.netMode == 0 && flag;
+-		if (Platform.IsWindows)
++		if (Program.IsXna)
+ 		{
+ 			Form form = Control.FromHandle(Main.instance.Window.Handle) as Form;
+ 			bool num = form.WindowState == FormWindowState.Minimized;
 @@ -160,9 +161,9 @@
  		}
  		if (!Platform.IsOSX)
@@ -16,7 +25,7 @@
 +			Main.instance.IsMouseVisible = InputState.NativeCursor;
  		}
 -		if (Platform.IsWindows && Main.instance.ReHideCursor)
-+		if (Platform.IsWindows && Main.instance.ReHideCursor && !InputState.NativeCursor)
++		if (Program.IsXna && Main.instance.ReHideCursor && !InputState.NativeCursor)
  		{
  			Main.instance.IsMouseVisible = false;
  			Main.instance.ReHideCursor = false;

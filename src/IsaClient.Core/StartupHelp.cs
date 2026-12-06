@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 using Microsoft.Win32;
 
 namespace IsaClient.Core;
@@ -25,7 +24,7 @@ public static class StartupHelp
 				return false;
 			}
 			string folder = AppDomain.CurrentDomain.BaseDirectory;
-			MessageBox.Show(SteamText(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) + Environment.NewLine + Environment.NewLine + folder, "IsaClient", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			Terraria.Utilities.MessageBox.Show(SteamText(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) + Environment.NewLine + Environment.NewLine + folder, "IsaClient", Terraria.Utilities.MessageBoxButtons.OK, Terraria.Utilities.MessageBoxIcon.Warning);
 			return true;
 		}
 		catch
@@ -39,12 +38,12 @@ public static class StartupHelp
 		try
 		{
 			string here = AppDomain.CurrentDomain.BaseDirectory;
-			if (IsTerrariaFolder(here) || HasArg(args, "-server") || HasArg(args, "-isahere"))
+			if (!HostOS.IsWindows || IsTerrariaFolder(here) || GameFolder.HasGame(here) || HasArg(args, "-server") || HasArg(args, "-isahere"))
 			{
 				return false;
 			}
 			string exe = Process.GetCurrentProcess().MainModule.FileName;
-			string folder = FindTerrariaFolder();
+			string folder = FindTerrariaFolder() ?? AskTerrariaFolder();
 			if (folder == null)
 			{
 				return false;
@@ -67,17 +66,46 @@ public static class StartupHelp
 					return false;
 				}
 			}
-			MakeDesktopShortcut(target, folder);
+			string link = Path.Combine(Path.GetDirectoryName(exe), Path.GetFileNameWithoutExtension(exe) + ".lnk");
+			bool linked = MakeShortcut(link, target, folder);
 			Process.Start(new ProcessStartInfo(target, JoinArgs(args))
 			{
 				WorkingDirectory = folder,
 				UseShellExecute = false
 			});
+			if (linked)
+			{
+				DeleteAfterExit(exe);
+			}
 			return true;
 		}
 		catch
 		{
 			return false;
+		}
+	}
+
+	private static string AskTerrariaFolder()
+	{
+		string start = null;
+		while (true)
+		{
+			string picked = FolderPicker.Pick("IsaClient: where is Terraria installed? Choose its folder", "Use this folder", start ?? Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86));
+			if (picked == null)
+			{
+				return null;
+			}
+			picked = picked.TrimEnd('\\');
+			if (IsTerrariaFolder(picked))
+			{
+				return picked;
+			}
+			start = picked;
+			System.Windows.Forms.DialogResult answer = System.Windows.Forms.MessageBox.Show("That folder doesn't have Terraria from Steam or GOG.\n\nChoose your game folder, the one with Terraria.exe inside, for example:\nSteam\\steamapps\\common\\Terraria", "IsaClient", System.Windows.Forms.MessageBoxButtons.RetryCancel, System.Windows.Forms.MessageBoxIcon.Warning);
+			if (answer != System.Windows.Forms.DialogResult.Retry)
+			{
+				return null;
+			}
 		}
 	}
 
@@ -249,15 +277,30 @@ public static class StartupHelp
 		}
 	}
 
-	private static void MakeDesktopShortcut(string target, string folder)
+	private static void DeleteAfterExit(string file)
 	{
 		try
 		{
-			string link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "IsaClient.lnk");
+			Process.Start(new ProcessStartInfo("cmd.exe", "/c ping -n 3 127.0.0.1 >nul & del /f /q \"" + file + "\"")
+			{
+				CreateNoWindow = true,
+				UseShellExecute = false,
+				WindowStyle = ProcessWindowStyle.Hidden
+			});
+		}
+		catch
+		{
+		}
+	}
+
+	private static bool MakeShortcut(string link, string target, string folder)
+	{
+		try
+		{
 			Type type = Type.GetTypeFromProgID("WScript.Shell");
 			if (type == null)
 			{
-				return;
+				return false;
 			}
 			object shell = Activator.CreateInstance(type);
 			object shortcut = type.InvokeMember("CreateShortcut", System.Reflection.BindingFlags.InvokeMethod, null, shell, new object[1] { link });
@@ -266,9 +309,11 @@ public static class StartupHelp
 			st.InvokeMember("WorkingDirectory", System.Reflection.BindingFlags.SetProperty, null, shortcut, new object[1] { folder });
 			st.InvokeMember("IconLocation", System.Reflection.BindingFlags.SetProperty, null, shortcut, new object[1] { target + ",0" });
 			st.InvokeMember("Save", System.Reflection.BindingFlags.InvokeMethod, null, shortcut, null);
+			return File.Exists(link);
 		}
 		catch
 		{
+			return false;
 		}
 	}
 
@@ -283,7 +328,7 @@ public static class StartupHelp
 				return true;
 			}
 		}
-		return !File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "steam_api.dll")) && e.ToString().Contains("Steamworks");
+		return !GameFolder.HasSteamApi(AppDomain.CurrentDomain.BaseDirectory) && e.ToString().Contains("Steamworks");
 	}
 
 	private static string SteamText(string language)

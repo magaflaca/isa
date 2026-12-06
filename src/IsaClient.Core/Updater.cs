@@ -279,7 +279,7 @@ public static class Updater
 				bool writable = AdminFiles.CanWrite(GameDirectory);
 				string stagingDir = writable ? Path.Combine(GameDirectory, ".isaupdate") : Path.Combine(Path.GetTempPath(), "IsaClient", ".isaupdate");
 				Directory.CreateDirectory(stagingDir);
-				List<ManifestFile> pending = manifest.Files.Where((ManifestFile f) => !SafePath(f.Path, out var p) || !string.Equals(HashFile(p), f.Sha256, StringComparison.OrdinalIgnoreCase)).ToList();
+				List<ManifestFile> pending = manifest.Files.Where((ManifestFile f) => HostOS.IsWindows || !f.Path.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)).Where((ManifestFile f) => !SafePath(f.Path, out var p) || !string.Equals(HashFile(p), f.Sha256, StringComparison.OrdinalIgnoreCase)).ToList();
 				long totalBytes = Math.Max(1L, pending.Sum((ManifestFile f) => f.Size));
 				long doneBytes = 0L;
 				List<KeyValuePair<string, string>> staged = new List<KeyValuePair<string, string>>();
@@ -318,9 +318,13 @@ public static class Updater
 						Install(item.Key, item.Value);
 					}
 				}
-				else
+				else if (HostOS.IsWindows)
 				{
 					InstallAsAdmin(staged);
+				}
+				else
+				{
+					throw new UnauthorizedAccessException("The game folder can't be written (" + GameDirectory + "): run the IsaClient installer again or fix the folder's permissions.");
 				}
 				_progress = 1f;
 				_progressText = "Update installed. Restarting...";
@@ -402,14 +406,39 @@ public static class Updater
 		catch
 		{
 		}
-		string exe = Assembly.GetEntryAssembly().Location;
+		string exe = HostOS.IsWindows ? Assembly.GetEntryAssembly().Location : UnixLauncher();
 		string args = string.Join(" ", Environment.GetCommandLineArgs().Skip(1).Select(QuoteArgument));
 		Process.Start(new ProcessStartInfo(exe, args)
 		{
 			WorkingDirectory = Environment.CurrentDirectory,
 			UseShellExecute = false
 		});
+		if (!HostOS.IsWindows)
+		{
+			Console.Out.Flush();
+			UnixExit(0);
+		}
 		Environment.Exit(0);
+	}
+
+	[System.Runtime.InteropServices.DllImport("libc", EntryPoint = "_exit")]
+	private static extern void UnixExit(int status);
+
+	private static string UnixLauncher()
+	{
+		string binary = Process.GetCurrentProcess().MainModule.FileName;
+		foreach (string suffix in new[] { ".bin.x86_64", ".bin.osx", ".bin.aarch64" })
+		{
+			if (binary.EndsWith(suffix, StringComparison.Ordinal))
+			{
+				string script = binary.Substring(0, binary.Length - suffix.Length);
+				if (File.Exists(script))
+				{
+					return script;
+				}
+			}
+		}
+		return binary;
 	}
 
 	private static string QuoteArgument(string arg)

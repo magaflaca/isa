@@ -383,7 +383,7 @@ public static class FileShareDialog
 		}
 		catch (Exception ex)
 		{
-			ClientChat.Error("Windows couldn't open it: " + ex.Message);
+			ClientChat.Error("Couldn't open it: " + ex.Message);
 		}
 	}
 
@@ -391,7 +391,7 @@ public static class FileShareDialog
 	{
 		try
 		{
-			Process.Start("explorer.exe", "/select,\"" + path + "\"");
+			IsaClient.Core.Desktop.Reveal(path);
 		}
 		catch (Exception ex)
 		{

@@ -56,6 +56,26 @@ Two things stay in the game file:
   files is not defined. For the same reason, never move a static field whose initializer reads another static of the
   same class into a partial file.
 
+## Platforms
+
+One source and one exe for Windows, Linux and macOS, built on FNA (SDL3, FNA3D, FAudio) instead of XNA.
+
+- `IsaClient.Core.HostOS` says where it runs. `ClientPlatform` installs the ReLogic platform services for that system.
+- `NativeLibs` extracts native libraries embedded under `IsaClient.Assets/Native/<rid>.<file>.gz` (SDL3, FNA3D,
+  FAudio and cimgui for Windows; cimgui and Mono's TLS library for Linux and macOS). On Linux and macOS the game
+  folder's own FNA libraries are used.
+- `Embedded` reads resources; big ones are gzipped at build time (`IsaPackResources` in the csproj) and inflated by
+  `Inflate` (managed, because Mono on Linux has no native zlib). Compression in code uses `Ionic.Zlib` for the same
+  reason.
+- No `System.Drawing` or WinForms on paths that run everywhere: `Pixels`, `GifDecoder`, `ImageInfo`, `TextPixels`
+  for pictures, `Desktop` for dialogs, clipboard and opening files.
+- Media: Windows keeps Media Foundation and waveOut. Elsewhere `FfmpegTool` decodes and `PcmOutput` plays through
+  FAudio; `CacheServer` serves the video download cache to ffmpeg over local HTTP.
+- Libretro cores and ONNX Runtime load through `LibretroCores.Open/Symbol` (LoadLibrary or dlopen).
+- Plugins built against XNA: `XnaRetarget` drops the public key token of their XNA references so the resolver can
+  hand them FNA.
+- Windows-only P/Invokes are behind `HostOS.IsWindows`.
+
 ## Game versions
 
 The game is the decompile of Terraria 1.4.6.2 (Steam, `ilspycmd 10.1.1.8388 -p`), kept clean on the branch `vanilla`.

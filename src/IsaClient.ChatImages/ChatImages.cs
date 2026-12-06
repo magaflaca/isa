@@ -304,10 +304,10 @@ internal sealed class ChatPicture
 					}
 				}
 				byte[] readable = PictureFiles.Readable(bytes) ?? throw new InvalidOperationException("Not a picture IsaClient can show.");
-				System.Drawing.Size size = ImageFrames.Measure(readable, out var animated);
-				SourceWidth = size.Width;
-				SourceHeight = size.Height;
-				Aspect = (size.Height > 0) ? ((float)size.Width / size.Height) : 1f;
+				Microsoft.Xna.Framework.Point size = ImageFrames.Measure(readable, out var animated);
+				SourceWidth = size.X;
+				SourceHeight = size.Y;
+				Aspect = (size.Y > 0) ? ((float)size.X / size.Y) : 1f;
 				Animated = animated;
 				Data = readable;
 				State = PictureState.Ready;

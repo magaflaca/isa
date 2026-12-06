@@ -74,7 +74,8 @@ internal sealed class PspRemote
 			StartInfo = new ProcessStartInfo(Process.GetCurrentProcess().MainModule.FileName, PspHost.Argument + " " + name + " " + pid)
 			{
 				UseShellExecute = false,
-				CreateNoWindow = true
+				CreateNoWindow = true,
+				WorkingDirectory = Environment.CurrentDirectory
 			}
 		};
 		process.Start();

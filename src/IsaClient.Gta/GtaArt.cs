@@ -379,8 +379,7 @@ internal static class GtaArt
 		{
 			if (_memory == null)
 			{
-				MemoryStatus status = new MemoryStatus { Length = (uint)Marshal.SizeOf(typeof(MemoryStatus)) };
-				double gb = GlobalMemoryStatusEx(ref status) ? status.TotalPhys / 1073741824.0 : 0.0;
+				double gb = IsaClient.Core.HostOS.IsWindows ? WindowsMemory() : IsaClient.Core.HostOS.TotalMemory / 1073741824.0;
 				_memory = (gb > 0.0) ? (Math.Round(gb).ToString("0") + " GB") : "?";
 			}
 			return _memory;
@@ -422,4 +421,10 @@ internal static class GtaArt
 
 	[DllImport("kernel32.dll", SetLastError = true)]
 	private static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
+
+	private static double WindowsMemory()
+	{
+		MemoryStatus status = new MemoryStatus { Length = (uint)Marshal.SizeOf(typeof(MemoryStatus)) };
+		return GlobalMemoryStatusEx(ref status) ? status.TotalPhys / 1073741824.0 : 0.0;
+	}
 }

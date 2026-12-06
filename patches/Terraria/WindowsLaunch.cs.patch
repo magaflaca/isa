@@ -1,15 +1,9 @@
 --- a/Terraria/WindowsLaunch.cs
 +++ b/Terraria/WindowsLaunch.cs
-@@ -57,18 +57,48 @@
+@@ -57,43 +57,113 @@
  	[STAThread]
  	private static void Main(string[] args)
  	{
-+		// the PSP emulator's own process: this executable, without the game
-+		if (args.Length >= 3 && args[0] == IsaClient.Psp.PspHost.Argument)
-+		{
-+			IsaClient.Psp.PspHost.Run(args);
-+			return;
-+		}
 +		// Each embedded library is loaded once: plugins asking for ImGui.NET (or Newtonsoft...) get the same copy as the
 +		// client, so their types match. Plugins built against Terraria get this executable whatever its file name.
 +		var loaded = new System.Collections.Generic.Dictionary<string, Assembly>(StringComparer.OrdinalIgnoreCase);
@@ -29,6 +23,11 @@
 -			byte[] array = new byte[stream.Length];
 -			stream.Read(array, 0, array.Length);
 -			return Assembly.Load(array);
++			if (name.StartsWith("Microsoft.Xna.Framework", StringComparison.OrdinalIgnoreCase) && !name.EndsWith(".resources", StringComparison.OrdinalIgnoreCase))
++			{
++				name = "FNA";
++				requested = new AssemblyName("FNA");
++			}
 +			lock (loaded)
 +			{
 +				if (loaded.TryGetValue(name, out Assembly cached))
@@ -41,30 +40,105 @@
 +					}
 +					return cached;
 +				}
-+				string resourceName = name + ".dll";
-+				string text = Array.Find(typeof(Program).Assembly.GetManifestResourceNames(), (string element) => element.EndsWith(resourceName));
++				string text = FindLibrary(name + ".dll");
 +				if (text == null)
 +				{
 +					return (Assembly)null;
 +				}
-+				using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(text);
-+				byte[] array = new byte[stream.Length];
-+				stream.Read(array, 0, array.Length);
-+				Assembly assembly = Assembly.Load(array);
++				Assembly assembly = Assembly.Load(IsaClient.Core.Embedded.Bytes(text));
 +				loaded[name] = assembly;
 +				return assembly;
 +			}
  		};
- 		Preload("msvcr100.dll");
- 		Preload("msvcp100.dll");
-@@ -82,6 +112,10 @@
- 
- 	private static void Preload(string nativeLibName)
- 	{
-+		if (!IsaClient.Core.GameFolder.HasFile(nativeLibName))
+-		Preload("msvcr100.dll");
+-		Preload("msvcp100.dll");
+-		Preload("d3dx9_41.dll");
+-		Preload("X3DAudio1_7.dll");
+-		Program.LaunchGame(args);
++		// the PSP emulator's own process: this executable, without the game
++		if (args.Length >= 3 && args[0] == IsaClient.Psp.PspHost.Argument)
 +		{
++			RunPspHost(args);
 +			return;
 +		}
- 		if (!(LoadLibraryEx(nativeLibName, IntPtr.Zero, 8u) != IntPtr.Zero))
++		Start(args);
+ 	}
+ 
+-	[DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
+-	private static extern IntPtr LoadLibraryEx(string path, IntPtr file, uint flags);
+-
+-	private static void Preload(string nativeLibName)
++	private static void RunPspHost(string[] args)
+ 	{
+-		if (!(LoadLibraryEx(nativeLibName, IntPtr.Zero, 8u) != IntPtr.Zero))
++		IsaClient.Psp.PspHost.Run(args);
++		if (IsaClient.Core.HostOS.IsUnix && IsaClient.Core.HostOS.IsMono)
  		{
- 			int lastWin32Error = Marshal.GetLastWin32Error();
+-			int lastWin32Error = Marshal.GetLastWin32Error();
+-			string text = "Failed to load native lib: " + nativeLibName + ", Error Code: " + lastWin32Error + " " + new Win32Exception(lastWin32Error).Message.Replace("%1", nativeLibName);
+-			using (StreamWriter streamWriter = new StreamWriter("client-crashlog.txt", append: true))
+-			{
+-				streamWriter.WriteLine(DateTime.Now);
+-				streamWriter.WriteLine(text);
+-				streamWriter.WriteLine("");
+-			}
+-			Console.Error.WriteLine(text);
+-			MessageBox.Show(text, "Terraria: Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
++			UnixExit(0);
+ 		}
+ 	}
++
++	private static void Start(string[] args)
++	{
++		IsaClient.Core.ClientPlatform.Install();
++		if (IsaClient.Core.HostOS.IsWindows)
++		{
++			IsaClient.Core.NativeLibs.Load("SDL3", "SDL3.dll");
++			IsaClient.Core.NativeLibs.Load("FNA3D", "FNA3D.dll");
++			IsaClient.Core.NativeLibs.Load("FAudio", "FAudio.dll");
++		}
++		else
++		{
++			Environment.SetEnvironmentVariable("FNA_WORKAROUND_WINDOW_RESIZABLE", "1");
++			IsaClient.Core.MonoTls.Setup();
++		}
++		Program.LaunchGame(args, IsaClient.Core.HostOS.IsUnix);
++		if (IsaClient.Core.HostOS.IsUnix && IsaClient.Core.HostOS.IsMono)
++		{
++			Console.Out.Flush();
++			UnixExit(0);
++		}
++	}
++
++	[DllImport("libc", EntryPoint = "_exit")]
++	private static extern void UnixExit(int status);
++
++	private static string FindLibrary(string resourceName)
++	{
++		string[] names = IsaClient.Core.Embedded.Names;
++		string folder = "." + IsaClient.Core.HostOS.Kind switch
++		{
++			IsaClient.Core.HostKind.Linux => "Linux",
++			IsaClient.Core.HostKind.Mac => "OSX",
++			_ => "Windows"
++		} + ".";
++		string any = null;
++		foreach (string element in names)
++		{
++			if (!element.EndsWith(resourceName) || element.StartsWith("IsaClient.", StringComparison.Ordinal))
++			{
++				continue;
++			}
++			if (element.Contains(folder))
++			{
++				return element;
++			}
++			if (any == null && !element.Contains(".Windows.") && !element.Contains(".Linux.") && !element.Contains(".OSX."))
++			{
++				any = element;
++			}
++		}
++		return any;
++
++	}
+ }

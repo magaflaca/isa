@@ -801,7 +801,8 @@ internal static class HubPluginMaker
 	{
 		try
 		{
-			if (!System.Windows.Forms.Clipboard.ContainsImage())
+			byte[] png = IsaClient.Core.Desktop.ClipboardPng();
+			if (png == null)
 			{
 				if (!quiet)
 				{
@@ -809,14 +810,7 @@ internal static class HubPluginMaker
 				}
 				return;
 			}
-			using System.Drawing.Image image = System.Windows.Forms.Clipboard.GetImage();
-			if (image == null)
-			{
-				return;
-			}
-			using MemoryStream png = new MemoryStream();
-			image.Save(png, System.Drawing.Imaging.ImageFormat.Png);
-			AddPicture(png.ToArray(), "image/png");
+			AddPicture(png, "image/png");
 		}
 		catch (Exception ex)
 		{
@@ -827,54 +821,26 @@ internal static class HubPluginMaker
 	private static void PickPictures()
 	{
 		_picking = true;
-		IntPtr owner = Main.instance.Window.Handle;
-		System.Threading.Thread thread = new System.Threading.Thread((System.Threading.ThreadStart)delegate
+		IsaClient.Core.Desktop.OpenFiles("Pictures for the Plugin Maker", new[]
 		{
-			List<KeyValuePair<byte[], string>> files = new List<KeyValuePair<byte[], string>>();
-			try
+			new IsaClient.Core.FileFilter("Pictures", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp"),
+			new IsaClient.Core.FileFilter("All files", "*")
+		}, multiple: true, IsaClient.Core.Desktop.Pictures, delegate(string[] picked)
+		{
+			_picking = false;
+			foreach (string file in (picked ?? new string[0]).Take(PluginAgent.MaxPictures))
 			{
-				using System.Windows.Forms.OpenFileDialog dialog = new System.Windows.Forms.OpenFileDialog
+				try
 				{
-					Title = "Pictures for the Plugin Maker",
-					Multiselect = true,
-					Filter = "Pictures|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp|All files|*.*",
-					InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)
-				};
-				if (dialog.ShowDialog(new Owner(owner)) == System.Windows.Forms.DialogResult.OK)
+					string ext = Path.GetExtension(file).ToLowerInvariant();
+					AddPicture(File.ReadAllBytes(file), (ext == ".png") ? "image/png" : ((ext == ".gif") ? "image/gif" : "image/jpeg"));
+				}
+				catch (Exception ex)
 				{
-					foreach (string file in dialog.FileNames.Take(PluginAgent.MaxPictures))
-					{
-						string ext = Path.GetExtension(file).ToLowerInvariant();
-						files.Add(new KeyValuePair<byte[], string>(File.ReadAllBytes(file), (ext == ".png") ? "image/png" : ((ext == ".gif") ? "image/gif" : "image/jpeg")));
-					}
+					ClientLog.LogException(ex);
 				}
 			}
-			catch (Exception ex)
-			{
-				ClientLog.LogException(ex);
-			}
-			Main.QueueMainThreadAction(delegate
-			{
-				_picking = false;
-				foreach (KeyValuePair<byte[], string> file in files)
-				{
-					AddPicture(file.Key, file.Value);
-				}
-			});
 		});
-		thread.SetApartmentState(System.Threading.ApartmentState.STA);
-		thread.IsBackground = true;
-		thread.Start();
-	}
-
-	private sealed class Owner : System.Windows.Forms.IWin32Window
-	{
-		public Owner(IntPtr handle)
-		{
-			Handle = handle;
-		}
-
-		public IntPtr Handle { get; }
 	}
 
 	#endregion

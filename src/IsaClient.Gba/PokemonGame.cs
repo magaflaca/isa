@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.IO.Compression;
+using Ionic.Zlib;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -24,7 +24,12 @@ namespace IsaClient.Gba;
 /// </summary>
 public static partial class PokemonGame
 {
-	private const string CoreResource = "IsaClient.Gba.mgba_libretro.dll.gz";
+	private static string CoreResource => "IsaClient.Gba.mgba_libretro." + IsaClient.Core.HostOS.Kind switch
+	{
+		IsaClient.Core.HostKind.Linux => "so",
+		IsaClient.Core.HostKind.Mac => (IsaClient.Core.LibretroCores.IsArm64 ? "arm64" : "x86_64") + ".dylib",
+		_ => "dll"
+	} + ".gz";
 
 	/// <summary>Where the ROM is (the user picks it; it's only read).</summary>
 	[Setting("GbaRomPath")]
@@ -749,7 +754,7 @@ public static partial class PokemonGame
 		_audio?.Dispose();
 		_audio = null;
 		// Terraria's sound comes back right away (the menu may not run the games' update)
-		IsaClient.Music.MediaFocus.GameSoundScale = 1f;
+		IsaClient.Music.MediaFocus.ConsoleSoundScale = 1f;
 	}
 
 	public static void Reset()
@@ -803,7 +808,7 @@ public static partial class PokemonGame
 		try
 		{
 			string libs = Path.Combine(ClientSettings.IsaClientFolder, "Libraries");
-			string path = Path.Combine(libs, "mgba_libretro.dll");
+			string path = Path.Combine(libs, IsaClient.Core.LibretroCores.FileName("mgba"));
 			using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(CoreResource))
 			{
 				if (s == null)
@@ -859,12 +864,12 @@ public static partial class PokemonGame
 		}
 		bool on = SoundOn || IsaClient.Psp.PspGame.SoundOn;
 		float target = on ? 0f : 1f;
-		float now = IsaClient.Music.MediaFocus.GameSoundScale;
+		float now = IsaClient.Music.MediaFocus.ConsoleSoundScale;
 		if (now != target)
 		{
-			IsaClient.Music.MediaFocus.GameSoundScale = (Math.Abs(target - now) < 0.05f) ? target : (now + Math.Sign(target - now) * 0.05f);
+			IsaClient.Music.MediaFocus.ConsoleSoundScale = (Math.Abs(target - now) < 0.05f) ? target : (now + Math.Sign(target - now) * 0.05f);
 		}
-		if (on && IsaClient.Music.MediaFocus.GameSoundScale == 0f)
+		if (on && IsaClient.Music.MediaFocus.ConsoleSoundScale == 0f)
 		{
 			// rain, wind and other ambient tracks don't go through the music volume: hold every fade at zero
 			for (int i = 0; i < Main.musicFade.Length; i++)

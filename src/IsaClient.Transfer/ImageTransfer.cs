@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
-using System.IO.Compression;
+using Ionic.Zlib;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -268,7 +266,7 @@ public static class ImageTransfer
 		byte[] packed;
 		using (MemoryStream buffer = new MemoryStream())
 		{
-			using (DeflateStream deflate = new DeflateStream(buffer, CompressionLevel.Optimal, leaveOpen: true))
+			using (DeflateStream deflate = new DeflateStream(buffer, CompressionMode.Compress, CompressionLevel.Default, true))
 			{
 				deflate.Write(data, 0, data.Length);
 			}
@@ -406,33 +404,15 @@ public static class ImageTransfer
 	/// <summary>A PNG's pixels as R, G, B bytes in order (whatever form Imgur saved it in).</summary>
 	private static byte[] Pixels(byte[] png)
 	{
-		using MemoryStream stream = new MemoryStream(png);
-		using Bitmap bitmap = new Bitmap(stream);
-		int width = bitmap.Width;
-		int height = bitmap.Height;
-		BitmapData locked = bitmap.LockBits(new Rectangle(0, 0, width, height), ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
-		try
+		IsaClient.Core.Pixels decoded = IsaClient.Core.Pixels.Decode(png);
+		byte[] result = new byte[decoded.Width * decoded.Height * 3];
+		for (int i = 0, o = 0; o < result.Length; i += 4, o += 3)
 		{
-			byte[] row = new byte[locked.Stride];
-			byte[] result = new byte[width * height * 3];
-			for (int y = 0; y < height; y++)
-			{
-				Marshal.Copy(locked.Scan0 + y * locked.Stride, row, 0, locked.Stride);
-				int o = y * width * 3;
-				for (int x = 0; x < width; x++)
-				{
-					// GDI+ keeps them B, G, R.
-					result[o + x * 3] = row[x * 3 + 2];
-					result[o + x * 3 + 1] = row[x * 3 + 1];
-					result[o + x * 3 + 2] = row[x * 3];
-				}
-			}
-			return result;
+			result[o] = decoded.Data[i];
+			result[o + 1] = decoded.Data[i + 1];
+			result[o + 2] = decoded.Data[i + 2];
 		}
-		finally
-		{
-			bitmap.UnlockBits(locked);
-		}
+		return result;
 	}
 
 	private static byte[] Zlib(byte[] raw)
@@ -440,7 +420,7 @@ public static class ImageTransfer
 		using MemoryStream output = new MemoryStream();
 		output.WriteByte(0x78);
 		output.WriteByte(0x01);
-		using (DeflateStream deflate = new DeflateStream(output, CompressionLevel.Fastest, leaveOpen: true))
+		using (DeflateStream deflate = new DeflateStream(output, CompressionMode.Compress, CompressionLevel.BestSpeed, true))
 		{
 			deflate.Write(raw, 0, raw.Length);
 		}

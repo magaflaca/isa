@@ -1,6 +1,4 @@
 using System;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using IsaClient.Core;
 using IsaClient.Networking;
@@ -63,8 +61,7 @@ internal static class CountryFlags
 				try
 				{
 					using Stream stream = typeof(CountryFlags).Assembly.GetManifestResourceStream("IsaClient.Assets.Flags.png");
-					using Bitmap bitmap = new Bitmap(stream);
-					_atlas = ToTexture(bitmap);
+					_atlas = IsaClient.Core.Pixels.Decode(stream).ToTexture(Main.instance.GraphicsDevice);
 				}
 				catch (Exception ex)
 				{
@@ -109,23 +106,5 @@ internal static class CountryFlags
 	private static float MathHelperClamp(float value)
 	{
 		return (value < 0f) ? 0f : ((value > 1f) ? 1f : value);
-	}
-
-	/// <summary>Bitmap to texture with premultiplied alpha (what the sprite batch expects).</summary>
-	private static Texture2D ToTexture(Bitmap bitmap)
-	{
-		BitmapData bits = bitmap.LockBits(new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-		byte[] bgra = new byte[bitmap.Width * bitmap.Height * 4];
-		System.Runtime.InteropServices.Marshal.Copy(bits.Scan0, bgra, 0, bgra.Length);
-		bitmap.UnlockBits(bits);
-		Color[] data = new Color[bitmap.Width * bitmap.Height];
-		for (int i = 0; i < data.Length; i++)
-		{
-			int a = bgra[i * 4 + 3];
-			data[i] = new Color(bgra[i * 4 + 2] * a / 255, bgra[i * 4 + 1] * a / 255, bgra[i * 4] * a / 255, a);
-		}
-		Texture2D texture = new Texture2D(Main.instance.GraphicsDevice, bitmap.Width, bitmap.Height);
-		texture.SetData(data);
-		return texture;
 	}
 }

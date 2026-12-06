@@ -249,7 +249,7 @@ public static class DiscordPresence
 				Connected = false;
 				return;
 			}
-			NamedPipeClientStream pipe = Connect();
+			Stream pipe = Connect();
 			if (pipe == null)
 			{
 				Connected = false;
@@ -315,8 +315,12 @@ public static class DiscordPresence
 		}
 	}
 
-	private static NamedPipeClientStream Connect()
+	private static Stream Connect()
 	{
+		if (!HostOS.IsWindows)
+		{
+			return ConnectUnix();
+		}
 		for (int i = 0; i < 10; i++)
 		{
 			NamedPipeClientStream pipe = new NamedPipeClientStream(".", "discord-ipc-" + i, PipeDirection.InOut, PipeOptions.None);
@@ -344,7 +348,81 @@ public static class DiscordPresence
 		pipe.Flush();
 	}
 
-	private static void Drain(NamedPipeClientStream pipe)
+	private static Stream ConnectUnix()
+	{
+		List<string> folders = new List<string>();
+		foreach (string variable in new[] { "XDG_RUNTIME_DIR", "TMPDIR", "TMP", "TEMP" })
+		{
+			string value = Environment.GetEnvironmentVariable(variable);
+			if (!string.IsNullOrEmpty(value))
+			{
+				folders.Add(value);
+			}
+		}
+		folders.Add("/tmp");
+		List<string> candidates = new List<string>();
+		foreach (string folder in folders)
+		{
+			candidates.Add(folder);
+			candidates.Add(Path.Combine(folder, "app", "com.discordapp.Discord"));
+			candidates.Add(Path.Combine(folder, "snap.discord"));
+			candidates.Add(Path.Combine(folder, ".flatpak", "dev.vencord.Vesktop", "xdg-run"));
+		}
+		foreach (string folder in candidates)
+		{
+			for (int i = 0; i < 10; i++)
+			{
+				string path = Path.Combine(folder, "discord-ipc-" + i);
+				System.Net.Sockets.Socket socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.Unix, System.Net.Sockets.SocketType.Stream, System.Net.Sockets.ProtocolType.Unspecified);
+				try
+				{
+					socket.Connect(new UnixSocketEndPoint(path));
+					return new System.Net.Sockets.NetworkStream(socket, ownsSocket: true);
+				}
+				catch (Exception)
+				{
+					socket.Dispose();
+				}
+			}
+		}
+		return null;
+	}
+
+	private sealed class UnixSocketEndPoint : System.Net.EndPoint
+	{
+		private readonly string _path;
+
+		public UnixSocketEndPoint(string path)
+		{
+			_path = path;
+		}
+
+		public override System.Net.Sockets.AddressFamily AddressFamily => System.Net.Sockets.AddressFamily.Unix;
+
+		public override System.Net.SocketAddress Serialize()
+		{
+			byte[] bytes = Encoding.UTF8.GetBytes(_path);
+			System.Net.SocketAddress address = new System.Net.SocketAddress(System.Net.Sockets.AddressFamily.Unix, 2 + bytes.Length + 1);
+			for (int i = 0; i < bytes.Length; i++)
+			{
+				address[2 + i] = bytes[i];
+			}
+			address[2 + bytes.Length] = 0;
+			return address;
+		}
+
+		public override System.Net.EndPoint Create(System.Net.SocketAddress socketAddress)
+		{
+			return new UnixSocketEndPoint(_path);
+		}
+
+		public override string ToString()
+		{
+			return _path;
+		}
+	}
+
+	private static void Drain(Stream pipe)
 	{
 		while (Available(pipe) > 0)
 		{
@@ -352,7 +430,7 @@ public static class DiscordPresence
 		}
 	}
 
-	private static bool AwaitReply(NamedPipeClientStream pipe, string nonce)
+	private static bool AwaitReply(Stream pipe, string nonce)
 	{
 		for (int i = 0; i < 20; i++)
 		{
@@ -365,7 +443,7 @@ public static class DiscordPresence
 		return false;
 	}
 
-	private static JObject Read(NamedPipeClientStream pipe)
+	private static JObject Read(Stream pipe)
 	{
 		byte[] header = ReadExactly(pipe, 8);
 		int op = BitConverter.ToInt32(header, 0);
@@ -415,8 +493,13 @@ public static class DiscordPresence
 	[System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
 	private static extern bool PeekNamedPipe(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, IntPtr buffer, int size, IntPtr read, out int available, IntPtr left);
 
-	private static int Available(NamedPipeClientStream pipe)
+	private static int Available(Stream stream)
 	{
+		if (stream is System.Net.Sockets.NetworkStream network)
+		{
+			return network.DataAvailable ? 1 : 0;
+		}
+		NamedPipeClientStream pipe = (NamedPipeClientStream)stream;
 		if (!PeekNamedPipe(pipe.SafePipeHandle, IntPtr.Zero, 0, IntPtr.Zero, out int available, IntPtr.Zero))
 		{
 			throw new IOException("Discord pipe closed");

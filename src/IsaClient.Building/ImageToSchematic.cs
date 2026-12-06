@@ -215,6 +215,6 @@ internal class ImageToSchematic
 
 	public static Stream FromEmbeddedPath(string path)
 	{
-		return Assembly.GetExecutingAssembly().GetManifestResourceStream(path);
+		return IsaClient.Core.Embedded.Open(path);
 	}
 }

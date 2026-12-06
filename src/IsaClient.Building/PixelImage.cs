@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
-using System.Runtime.InteropServices;
+using IsaClient.Core;
 
 namespace IsaClient.Building;
 
-/// <summary>Minimal 32bpp BGRA bitmap loaded through GDI+ (replaces the SkiaSharp dependency of the original client).</summary>
+/// <summary>Minimal 32bpp BGRA bitmap (replaces the SkiaSharp dependency of the original client).</summary>
 public sealed class PixelImage : IDisposable
 {
 	public int Width { get; private set; }
@@ -28,11 +26,11 @@ public sealed class PixelImage : IDisposable
 	{
 		try
 		{
-			using Bitmap source = new Bitmap(stream);
+			Pixels source = Pixels.Decode(stream);
 			float scale = Math.Max(0.001f, Math.Min(100f, scalePercent)) / 100f;
 			int width = Math.Max(1, (int)Math.Round((float)source.Width * scale));
 			int height = Math.Max(1, (int)Math.Round((float)source.Height * scale));
-			return FromBitmap(source, width, height, sharp: false);
+			return FromPixels(source, width, height, sharp: false);
 		}
 		catch
 		{
@@ -50,12 +48,11 @@ public sealed class PixelImage : IDisposable
 		sourceWidth = 0;
 		sourceHeight = 0;
 		fitted = false;
-		using Bitmap source = IsaClient.ChatImages.PictureFiles.ReadBitmap(File.ReadAllBytes(path));
+		Pixels source = IsaClient.ChatImages.PictureFiles.ReadPixels(File.ReadAllBytes(path));
 		if (source == null)
 		{
 			return null;
 		}
-		Upright(source);
 		sourceWidth = source.Width;
 		sourceHeight = source.Height;
 		float scale = Math.Max(0.001f, Math.Min(100f, scalePercent)) / 100f;
@@ -68,87 +65,26 @@ public sealed class PixelImage : IDisposable
 			height = Math.Max(1.0, Math.Floor(height * fit));
 			fitted = true;
 		}
-		return FromBitmap(source, (int)width, (int)height, sharp);
+		return FromPixels(source, (int)width, (int)height, sharp);
 	}
 
-	/// <summary>Phone photos are saved sideways with an EXIF note saying how to turn them.</summary>
-	private static void Upright(Bitmap bitmap)
+	private static PixelImage FromPixels(Pixels source, int width, int height, bool sharp)
 	{
-		try
+		Pixels sized = (width == source.Width && height == source.Height) ? source : source.Resized(width, height, !sharp);
+		byte[] data = new byte[sized.Width * sized.Height * 4];
+		for (int i = 0; i < data.Length; i += 4)
 		{
-			if (Array.IndexOf(bitmap.PropertyIdList, 0x0112) < 0)
-			{
-				return;
-			}
-			switch (bitmap.GetPropertyItem(0x0112).Value[0])
-			{
-			case 2:
-				bitmap.RotateFlip(RotateFlipType.RotateNoneFlipX);
-				break;
-			case 3:
-				bitmap.RotateFlip(RotateFlipType.Rotate180FlipNone);
-				break;
-			case 4:
-				bitmap.RotateFlip(RotateFlipType.Rotate180FlipX);
-				break;
-			case 5:
-				bitmap.RotateFlip(RotateFlipType.Rotate90FlipX);
-				break;
-			case 6:
-				bitmap.RotateFlip(RotateFlipType.Rotate90FlipNone);
-				break;
-			case 7:
-				bitmap.RotateFlip(RotateFlipType.Rotate270FlipX);
-				break;
-			case 8:
-				bitmap.RotateFlip(RotateFlipType.Rotate270FlipNone);
-				break;
-			}
+			data[i] = sized.Data[i + 2];
+			data[i + 1] = sized.Data[i + 1];
+			data[i + 2] = sized.Data[i];
+			data[i + 3] = sized.Data[i + 3];
 		}
-		catch
+		return new PixelImage
 		{
-		}
-	}
-
-	/// <summary>
-	/// <paramref name="source"/> drawn at <paramref name="width"/>x<paramref name="height"/>, as BGRA bytes: smooth
-	/// (area-averaged), or <paramref name="sharp"/> (nearest pixel: pixel art stays crisp).
-	/// </summary>
-	private static PixelImage FromBitmap(Bitmap source, int width, int height, bool sharp)
-	{
-		{
-			using Bitmap bitmap = new Bitmap(width, height, PixelFormat.Format32bppArgb);
-			using (System.Drawing.Graphics graphics = System.Drawing.Graphics.FromImage(bitmap))
-			{
-				graphics.Clear(System.Drawing.Color.Transparent);
-				if (width == source.Width && height == source.Height)
-				{
-					graphics.DrawImage(source, 0, 0, source.Width, source.Height);
-				}
-				else
-				{
-					graphics.InterpolationMode = sharp ? System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor : System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-					graphics.PixelOffsetMode = sharp ? System.Drawing.Drawing2D.PixelOffsetMode.Half : System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
-					graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
-					using ImageAttributes imageAttributes = new ImageAttributes();
-					imageAttributes.SetWrapMode(System.Drawing.Drawing2D.WrapMode.TileFlipXY);
-					graphics.DrawImage(source, new System.Drawing.Rectangle(0, 0, width, height), 0, 0, source.Width, source.Height, System.Drawing.GraphicsUnit.Pixel, imageAttributes);
-				}
-			}
-			BitmapData bitmapData = bitmap.LockBits(new System.Drawing.Rectangle(0, 0, bitmap.Width, bitmap.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-			PixelImage pixelImage = new PixelImage
-			{
-				Width = bitmap.Width,
-				Height = bitmap.Height,
-				Data = new byte[bitmap.Width * bitmap.Height * 4]
-			};
-			for (int i = 0; i < bitmap.Height; i++)
-			{
-				Marshal.Copy(bitmapData.Scan0 + i * bitmapData.Stride, pixelImage.Data, i * pixelImage.RowBytes, pixelImage.RowBytes);
-			}
-			bitmap.UnlockBits(bitmapData);
-			return pixelImage;
-		}
+			Width = sized.Width,
+			Height = sized.Height,
+			Data = data
+		};
 	}
 
 	public PixelImage PeekPixels()

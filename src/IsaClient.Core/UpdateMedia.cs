@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -208,43 +207,9 @@ public sealed class UpdateMedia
 	/// <summary>PNG/JPEG frame to premultiplied XNA colors at the media size.</summary>
 	private Microsoft.Xna.Framework.Color[] Decode(int index)
 	{
-		using MemoryStream stream = new MemoryStream(_frames[index]);
-		using System.Drawing.Bitmap source = new System.Drawing.Bitmap(stream);
-		System.Drawing.Bitmap bitmap = (source.Width == Width && source.Height == Height) ? source : new System.Drawing.Bitmap(source, Width, Height);
-		try
-		{
-			BitmapData bits = bitmap.LockBits(new System.Drawing.Rectangle(0, 0, Width, Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-			byte[] raw = new byte[Width * 4];
-			Microsoft.Xna.Framework.Color[] pixels = new Microsoft.Xna.Framework.Color[Width * Height];
-			try
-			{
-				for (int y = 0; y < Height; y++)
-				{
-					Marshal.Copy(bits.Scan0 + y * bits.Stride, raw, 0, raw.Length);
-					int row = y * Width;
-					for (int x = 0; x < Width; x++)
-					{
-						int b = raw[x * 4];
-						int g = raw[x * 4 + 1];
-						int r = raw[x * 4 + 2];
-						int a = raw[x * 4 + 3];
-						pixels[row + x] = (a == 255) ? new Microsoft.Xna.Framework.Color(r, g, b, 255) : new Microsoft.Xna.Framework.Color(r * a / 255, g * a / 255, b * a / 255, a);
-					}
-				}
-			}
-			finally
-			{
-				bitmap.UnlockBits(bits);
-			}
-			return pixels;
-		}
-		finally
-		{
-			if (bitmap != source)
-			{
-				bitmap.Dispose();
-			}
-		}
+		Pixels source = Pixels.Decode(_frames[index]);
+		Pixels sized = (source.Width == Width && source.Height == Height) ? source : source.Resized(Width, Height);
+		return sized.ToColors(premultiply: true);
 	}
 
 	public void Dispose()

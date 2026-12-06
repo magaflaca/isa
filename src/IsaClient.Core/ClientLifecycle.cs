@@ -279,6 +279,8 @@ public static class ClientLifecycle
 				PasteUndo.UndoLastPaste();
 			}
 			FileDrop.EnsureDropTarget();
+			SmoothWheel.Install();
+			WindowMaximize.Update();
 			ClientSettings.AutoSaveSettings();
 			IsaClient.MultiClient.MultiClientManager.UpdateMainThread();
 			if (!Main.drawingPlayerChat && !Main.gameMenu && PlayerInput.Triggers.Current.KeyStatusHandler("Hold for Activator"))

@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using System.IO.Compression;
+using Ionic.Zlib;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -14,9 +14,30 @@ public static class OnnxRuntime
 
 	private const string Package = "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/" + Version + "/microsoft.ml.onnxruntime." + Version + ".nupkg";
 
-	private const string Entry = "runtimes/win-x86/native/onnxruntime.dll";
+	private static string Rid => IsaClient.Core.HostOS.Kind switch
+	{
+		IsaClient.Core.HostKind.Linux => IsaClient.Core.LibretroCores.IsArm64 ? "linux-arm64" : "linux-x64",
+		IsaClient.Core.HostKind.Mac => IsaClient.Core.LibretroCores.IsArm64 ? "osx-arm64" : "osx-x64",
+		_ => "win-x86"
+	};
 
-	private const string Sha256 = "8d2d4aab482f11efbf80b014d9428f90def03a4d417a75e8b2487b23af670d49";
+	private static string LibraryName => IsaClient.Core.HostOS.Kind switch
+	{
+		IsaClient.Core.HostKind.Linux => "libonnxruntime.so",
+		IsaClient.Core.HostKind.Mac => "libonnxruntime.dylib",
+		_ => "onnxruntime.dll"
+	};
+
+	private static string Entry => "runtimes/" + Rid + "/native/" + LibraryName;
+
+	private static string Sha256 => Rid switch
+	{
+		"linux-x64" => "a5faaf78a37590d3fe640f887620e74f6022d34550172b91ad2131bf0ad77d64",
+		"linux-arm64" => "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1",
+		"osx-x64" => "2d2306de2ea691044b0afa552d1b8ffb0e51baee3172d0988be587f0b68f27a0",
+		"osx-arm64" => "530cdb5a0de774677d369a83ec8912b0242e9769acd12d34b61412ee6ae368ae",
+		_ => "8d2d4aab482f11efbf80b014d9428f90def03a4d417a75e8b2487b23af670d49"
+	};
 
 	private const int ApiVersion = 20;
 
@@ -29,7 +50,7 @@ public static class OnnxRuntime
 		_folder = folder;
 	}
 
-	public static string DllPath => Path.Combine(Folder, "onnxruntime.dll");
+	public static string DllPath => Path.Combine(Folder, LibraryName);
 
 	public static bool Installed => File.Exists(DllPath);
 
@@ -108,7 +129,7 @@ public static class OnnxRuntime
 			File.Move(tmp, DllPath);
 			return;
 		}
-		throw new IOException("The ONNX Runtime package has no 32-bit Windows library.");
+		throw new IOException("The ONNX Runtime package has no library for " + Rid + ".");
 	}
 
 	private static HttpWebRequest Request(long from, long to)
@@ -250,17 +271,20 @@ public static class OnnxRuntime
 			{
 				return;
 			}
-			if (IntPtr.Size != 4)
+			if (IsaClient.Core.HostOS.IsWindows && IntPtr.Size != 4)
 			{
 				throw new PlatformNotSupportedException("The note finder needs the 32-bit game.");
 			}
-			IntPtr module = LoadLibraryW(DllPath);
+			if (!IsaClient.Core.HostOS.IsWindows)
+			{
+				IsaClient.Core.FfmpegTool.MakeExecutable(DllPath);
+			}
+			IntPtr module = IsaClient.Core.LibretroCores.Open(DllPath, out string openError);
 			if (module == IntPtr.Zero)
 			{
-				int error = Marshal.GetLastWin32Error();
-				throw new DllNotFoundException((error == 126) ? "ONNX Runtime needs the Microsoft Visual C++ Redistributable (x86). Get it from aka.ms/vs/17/release/vc_redist.x86.exe" : ("ONNX Runtime could not be loaded (error " + error + ")."));
+				throw new DllNotFoundException((IsaClient.Core.HostOS.IsWindows && openError.Contains("error 126")) ? "ONNX Runtime needs the Microsoft Visual C++ Redistributable (x86). Get it from aka.ms/vs/17/release/vc_redist.x86.exe" : ("ONNX Runtime could not be loaded: " + openError));
 			}
-			IntPtr baseFn = GetProcAddress(module, "OrtGetApiBase");
+			IntPtr baseFn = IsaClient.Core.LibretroCores.Symbol(module, "OrtGetApiBase");
 			if (baseFn == IntPtr.Zero)
 			{
 				throw new EntryPointNotFoundException("OrtGetApiBase");

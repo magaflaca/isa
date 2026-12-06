@@ -36,3 +36,12 @@
  		Vector2D perpOffset = new Vector2D(0.0 - val2.Y, val2.X);
  		Point pointStart = start.ToTileCoordinates();
  		Point point = end.ToTileCoordinates();
+@@ -2735,7 +2735,7 @@
+ 
+ 	public static string ReadEmbeddedResource(string path)
+ 	{
+-		using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(path);
++		using Stream stream = IsaClient.Core.Embedded.Open(path);
+ 		using StreamReader streamReader = new StreamReader(stream);
+ 		return streamReader.ReadToEnd();
+ 	}

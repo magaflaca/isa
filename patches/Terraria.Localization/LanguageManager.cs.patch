@@ -1,0 +1,11 @@
+--- a/Terraria.Localization/LanguageManager.cs
++++ b/Terraria.Localization/LanguageManager.cs
+@@ -87,7 +87,7 @@
+ 	private string[] GetLanguageFilesForCulture(GameCulture culture)
+ 	{
+ 		Assembly.GetExecutingAssembly();
+-		return Array.FindAll(typeof(Program).Assembly.GetManifestResourceNames(), (string element) => element.StartsWith("Terraria.Localization.Content." + culture.CultureInfo.Name) && element.EndsWith(".json"));
++		return Array.FindAll(IsaClient.Core.Embedded.Names, (string element) => element.StartsWith("Terraria.Localization.Content." + culture.CultureInfo.Name) && element.EndsWith(".json"));
+ 	}
+ 
+ 	public void SetLanguage(GameCulture culture)

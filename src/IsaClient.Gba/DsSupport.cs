@@ -18,14 +18,15 @@ public sealed class DsEngine
 
 	public string Name = "";
 
-	public string Dll = "";
+	public string Core = "";
+
+	public string Dll => IsaClient.Core.LibretroCores.FileName(Core);
 
 	public string License = "";
 
 	public string About = "";
 
-	/// <summary>The zipped core on libretro's build server (Windows, 32 bits like Terraria).</summary>
-	public string Url = "";
+	public string Url => IsaClient.Core.LibretroCores.Url(Core);
 
 	/// <summary>The core's settings: both screens one above the other with no gap, the stylus as an absolute pointer.</summary>
 	public Func<string, Dictionary<string, string>> Options;
@@ -34,10 +35,9 @@ public sealed class DsEngine
 	{
 		Id = "melonds",
 		Name = "melonDS",
-		Dll = "melonds_libretro.dll",
+		Core = "melonds",
 		License = "GPL 3.0",
 		About = "Accurate, plays almost everything",
-		Url = "https://buildbot.libretro.com/nightly/windows/x86/latest/melonds_libretro.dll.zip",
 		Options = lang => new Dictionary<string, string>
 		{
 			["melonds_console_mode"] = "DS",
@@ -56,10 +56,9 @@ public sealed class DsEngine
 	{
 		Id = "desmume",
 		Name = "DeSmuME",
-		Dll = "desmume2015_libretro.dll",
+		Core = "desmume2015",
 		License = "GPL 2.0",
 		About = "Lighter: try it if a game runs slow",
-		Url = "https://buildbot.libretro.com/nightly/windows/x86/latest/desmume2015_libretro.dll.zip",
 		Options = lang => new Dictionary<string, string>
 		{
 			["desmume_cpu_mode"] = "jit",
@@ -204,15 +203,10 @@ public static class DsDownload
 				}
 			}
 		}
-		// a Windows DLL for 32 bits (what Terraria is): "MZ", then the PE header says i386
-		if (dll == null || dll.Length < 0x400 || dll[0] != 'M' || dll[1] != 'Z')
+		string problem = IsaClient.Core.LibretroCores.Check(dll);
+		if (problem != null)
 		{
-			throw new InvalidDataException("The download has no " + engine.Dll + ".");
-		}
-		int pe = BitConverter.ToInt32(dll, 0x3C);
-		if (pe <= 0 || pe + 6 > dll.Length || BitConverter.ToUInt16(dll, pe + 4) != 0x14C)
-		{
-			throw new InvalidDataException(engine.Dll + " isn't a 32-bit Windows library.");
+			throw new InvalidDataException(engine.Dll + ": " + problem + ".");
 		}
 		string path = engine.Path;
 		Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));

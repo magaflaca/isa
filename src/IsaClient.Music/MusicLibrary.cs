@@ -222,7 +222,7 @@ public static class MusicLibrary
 			foreach (string file in Directory.GetFiles(MusicPlayer.SongsFolder))
 			{
 				string ext = Path.GetExtension(file).ToLowerInvariant();
-				if (ext == ".part" || ext == ".ytdl" || ext == ".json" || ext == ".tmp" || known.Contains(Path.GetFullPath(file)))
+				if (ext == ".part" || ext == ".ytdl" || ext == ".json" || ext == ".tmp" || ext == ".isasource" || known.Contains(Path.GetFullPath(file)))
 				{
 					continue;
 				}
@@ -416,6 +416,10 @@ public static class MusicLibrary
 			if (song.Downloaded && !key.StartsWith("file:") && IsInsideSongs(song.File))
 			{
 				System.IO.File.Delete(song.File);
+				if (!HostOS.IsWindows && System.IO.File.Exists(UnixSourceTag(song.File)))
+				{
+					System.IO.File.Delete(UnixSourceTag(song.File));
+				}
 			}
 		}
 		catch (Exception ex)
@@ -738,10 +742,35 @@ public static class MusicLibrary
 			target = Path.Combine(folder, baseName + " (" + n++ + ")" + ext);
 		}
 		System.IO.File.Move(file, target);
+		MoveSourceTag(file, target);
 		return target;
 	}
 
 	private const string SourceStream = ":IsaClient.Source";
+
+	private static void MoveSourceTag(string from, string to)
+	{
+		if (HostOS.IsWindows)
+		{
+			return;
+		}
+		try
+		{
+			string tag = UnixSourceTag(from);
+			if (System.IO.File.Exists(tag))
+			{
+				System.IO.File.Move(tag, UnixSourceTag(to));
+			}
+		}
+		catch
+		{
+		}
+	}
+
+	private static string UnixSourceTag(string file)
+	{
+		return Path.Combine(Path.GetDirectoryName(file) ?? "", "." + Path.GetFileName(file) + ".isasource");
+	}
 
 	[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
 	private static extern SafeFileHandle CreateFileW(string name, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
@@ -751,6 +780,11 @@ public static class MusicLibrary
 	{
 		try
 		{
+			if (!HostOS.IsWindows)
+			{
+				System.IO.File.WriteAllText(UnixSourceTag(file), id + "\n" + url, Encoding.UTF8);
+				return;
+			}
 			using SafeFileHandle handle = CreateFileW(file + SourceStream, 0x40000000u, 0u, IntPtr.Zero, 2u, 0u, IntPtr.Zero);
 			if (handle.IsInvalid)
 			{
@@ -770,6 +804,16 @@ public static class MusicLibrary
 	{
 		try
 		{
+			if (!HostOS.IsWindows)
+			{
+				string tag = UnixSourceTag(file);
+				if (!System.IO.File.Exists(tag))
+				{
+					return null;
+				}
+				string first = System.IO.File.ReadAllLines(tag, Encoding.UTF8).FirstOrDefault();
+				return string.IsNullOrWhiteSpace(first) ? null : first.Trim();
+			}
 			using SafeFileHandle handle = CreateFileW(file + SourceStream, 0x80000000u, 1u, IntPtr.Zero, 3u, 0u, IntPtr.Zero);
 			if (handle.IsInvalid)
 			{

@@ -92,7 +92,7 @@ public static class PluginConverter
 				{
 					return new PEFile(plugin);
 				}
-				byte[] embedded = CodeCompiler.Embedded(reference.Name);
+				byte[] embedded = CodeCompiler.Embedded(IsaClient.Core.XnaRetarget.IsXnaName(reference.Name) ? "FNA" : reference.Name);
 				if (embedded != null)
 				{
 					return new PEFile(reference.Name + ".dll", new MemoryStream(embedded));

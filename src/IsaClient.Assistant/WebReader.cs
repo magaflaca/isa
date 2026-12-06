@@ -55,7 +55,7 @@ internal static class WebReader
 		request.ReadWriteTimeout = 9000;
 		request.AllowAutoRedirect = true;
 		request.MaximumAutomaticRedirections = 5;
-		request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+		request.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 		using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
 		string type = response.ContentType ?? "";
 		if (type.Length > 0 && type.IndexOf("html", StringComparison.OrdinalIgnoreCase) < 0 && type.IndexOf("text/plain", StringComparison.OrdinalIgnoreCase) < 0)
@@ -78,7 +78,7 @@ internal static class WebReader
 		request.Accept = "application/json";
 		request.Timeout = 9000;
 		request.ReadWriteTimeout = 9000;
-		request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+		request.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 		using HttpWebResponse response = (HttpWebResponse)request.GetResponse();
 		Newtonsoft.Json.Linq.JObject data = Newtonsoft.Json.Linq.JObject.Parse(Encoding.UTF8.GetString(ReadLimited(response.GetResponseStream())));
 		title = ((string)data["parse"]?["title"] ?? page.Replace('_', ' ')) + " - Terraria Wiki";

@@ -24,15 +24,44 @@ public static class GameFolder
 
 	public static bool IsSteamFolder(string folder)
 	{
-		return HasGame(folder) && File.Exists(System.IO.Path.Combine(folder, "steam_api.dll"));
+		return HasGame(folder) && HasSteamApi(folder);
 	}
 
 	public static bool IsGogFolder(string folder)
 	{
-		return HasGame(folder) && File.Exists(System.IO.Path.Combine(folder, GogMarker)) && !File.Exists(System.IO.Path.Combine(folder, "steam_api.dll"));
+		return HasGame(folder) && File.Exists(System.IO.Path.Combine(folder, GogMarker)) && !HasSteamApi(folder);
 	}
 
-	private static bool HasGame(string folder)
+	public static bool HasSteamApi(string folder)
+	{
+		try
+		{
+			return HostOS.Kind switch
+			{
+				HostKind.Linux => File.Exists(System.IO.Path.Combine(folder, "lib64", "libsteam_api.so")),
+				HostKind.Mac => File.Exists(System.IO.Path.Combine(folder, "..", "MacOS", "osx", "libsteam_api.dylib")) || File.Exists(System.IO.Path.Combine(folder, "libsteam_api.dylib")),
+				_ => File.Exists(System.IO.Path.Combine(folder, "steam_api.dll"))
+			};
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	public static string NativeFolder => HostOS.Kind switch
+	{
+		HostKind.Linux => System.IO.Path.Combine(Path, "lib64"),
+		HostKind.Mac => System.IO.Path.GetFullPath(System.IO.Path.Combine(Path, "..", "MacOS", "osx")),
+		_ => Path
+	};
+
+	public static bool HasNative(string name)
+	{
+		return File.Exists(System.IO.Path.Combine(NativeFolder, NativeLibs.FileName(name))) || (HostOS.IsLinux && File.Exists(System.IO.Path.Combine(NativeFolder, NativeLibs.FileName(name) + ".0")));
+	}
+
+	public static bool HasGame(string folder)
 	{
 		try
 		{

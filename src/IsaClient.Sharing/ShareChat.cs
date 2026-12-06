@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 using IsaClient.Building;
 using IsaClient.Core;
 using IsaClient.Net.Pipe;
@@ -112,15 +111,9 @@ public static class ShareChat
 	{
 		try
 		{
-			IDataObject data = Clipboard.GetDataObject();
-			if (data == null)
-			{
-				return "";
-			}
-			string formats = string.Join(",", data.GetFormats());
-			string text = Clipboard.ContainsText() ? Clipboard.GetText() : "";
-			string files = Clipboard.ContainsFileDropList() ? string.Join("|", Clipboard.GetFileDropList().Cast<string>()) : "";
-			return formats + "#" + text.Length + ":" + text.GetHashCode() + "#" + files;
+			string text = IsaClient.Core.Desktop.ClipboardText;
+			string files = string.Join("|", IsaClient.Core.Desktop.ClipboardFiles());
+			return (IsaClient.Core.Desktop.HasClipboardImage ? "image" : "") + "#" + text.Length + ":" + text.GetHashCode() + "#" + files;
 		}
 		catch
 		{
@@ -428,13 +421,13 @@ public static class ShareChat
 			{
 				return false;
 			}
-			if (GetClipboardSequenceNumber() == (uint)_copySequence)
+			if (IsaClient.Core.HostOS.IsWindows && GetClipboardSequenceNumber() == (uint)_copySequence)
 			{
 				return true;
 			}
 			string now = ClipboardSignature();
 			string then = _copyClipboard ?? now;
-			return now == then && !Clipboard.ContainsImage() && !Clipboard.ContainsFileDropList();
+			return now == then && !IsaClient.Core.Desktop.HasClipboardImage && IsaClient.Core.Desktop.ClipboardFiles().Length == 0;
 		}
 	}
 
@@ -450,11 +443,11 @@ public static class ShareChat
 		}
 		try
 		{
-			if (Clipboard.ContainsFileDropList())
+			string[] files = IsaClient.Core.Desktop.ClipboardFiles();
+			if (files.Length > 0)
 			{
-				StringCollection files = Clipboard.GetFileDropList();
 				bool linked = false;
-				foreach (string file in files.Cast<string>())
+				foreach (string file in files)
 				{
 					string ext = Path.GetExtension(file).ToLowerInvariant();
 					if (ext == ".plr")
@@ -479,9 +472,9 @@ public static class ShareChat
 					return true;
 				}
 			}
-			if (Clipboard.ContainsText())
+			if (IsaClient.Core.Desktop.HasClipboardText)
 			{
-				StyleLook style = StyleLook.FromTemplate(Clipboard.GetText());
+				StyleLook style = StyleLook.FromTemplate(IsaClient.Core.Desktop.ClipboardText);
 				if (style != null)
 				{
 					LinkStyle(style, "Style");

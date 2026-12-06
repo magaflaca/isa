@@ -57,6 +57,7 @@ public static class YtDlp
 					File.Delete(MusicPlayer.YtDlpPath);
 				}
 				File.Move(temp, MusicPlayer.YtDlpPath);
+				FfmpegTool.MakeExecutable(MusicPlayer.YtDlpPath);
 				MusicPlayer.Say("yt-dlp installed.");
 			}
 			catch (Exception ex)
@@ -118,14 +119,15 @@ public static class YtDlp
 				{
 					foreach (Ionic.Zip.ZipEntry entry in archive)
 					{
-						if (entry.FileName.EndsWith("deno.exe", StringComparison.OrdinalIgnoreCase))
+						if (!entry.IsDirectory && string.Equals(Path.GetFileName(entry.FileName), Path.GetFileName(MusicPlayer.DenoPath), StringComparison.OrdinalIgnoreCase))
 						{
 							using FileStream output = File.Create(MusicPlayer.DenoPath);
 							entry.Extract(output);
 						}
 					}
 				}
-				MusicPlayer.Say(File.Exists(MusicPlayer.DenoPath) ? "deno installed." : "deno.exe was not found in the download.");
+				FfmpegTool.MakeExecutable(MusicPlayer.DenoPath);
+				MusicPlayer.Say(File.Exists(MusicPlayer.DenoPath) ? "deno installed." : "deno was not found in the download.");
 			}
 			catch (Exception ex)
 			{
@@ -234,6 +236,11 @@ public static class YtDlp
 				all.Add("--js-runtimes");
 				all.Add("deno:" + MusicPlayer.DenoPath);
 			}
+			if (!HostOS.IsWindows && FfmpegTool.Ready)
+			{
+				all.Add("--ffmpeg-location");
+				all.Add(FfmpegTool.Path);
+			}
 		}
 		all.AddRange(arguments);
 		StringBuilder commandLine = new StringBuilder();
@@ -319,12 +326,16 @@ public static class YtDlp
 	{
 		try
 		{
-			using Process taskkill = Process.Start(new ProcessStartInfo("taskkill", "/T /F /PID " + process.Id)
+			using Process killer = HostOS.IsWindows ? Process.Start(new ProcessStartInfo("taskkill", "/T /F /PID " + process.Id)
+			{
+				UseShellExecute = false,
+				CreateNoWindow = true
+			}) : Process.Start(new ProcessStartInfo("pkill", "-KILL -P " + process.Id)
 			{
 				UseShellExecute = false,
 				CreateNoWindow = true
 			});
-			taskkill?.WaitForExit(5000);
+			killer?.WaitForExit(5000);
 		}
 		catch
 		{

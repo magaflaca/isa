@@ -1,0 +1,10 @@
+--- a/Terraria.Initializers/AssetInitializer.cs
++++ b/Terraria.Initializers/AssetInitializer.cs
+@@ -39,7 +39,6 @@
+ 		AssetReaderCollection val = new AssetReaderCollection();
+ 		val.RegisterReader((IAssetReader)new PngReader(XnaExtensions.Get<IGraphicsDeviceService>((IServiceProvider)services).GraphicsDevice), new string[1] { ".png" });
+ 		val.RegisterReader((IAssetReader)new XnbReader((IServiceProvider)services), new string[1] { ".xnb" });
+-		val.RegisterReader((IAssetReader)(object)new FxReader(XnaExtensions.Get<IGraphicsDeviceService>((IServiceProvider)services).GraphicsDevice), new string[1] { ".fx" });
+ 		AsyncAssetLoader val2 = new AsyncAssetLoader(val, 20);
+ 		val2.RequireTypeCreationOnTransfer(typeof(Texture2D));
+ 		val2.RequireTypeCreationOnTransfer(typeof(DynamicSpriteFont));

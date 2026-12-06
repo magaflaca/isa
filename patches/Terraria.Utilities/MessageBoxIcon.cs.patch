@@ -1,0 +1,17 @@
+--- a/Terraria.Utilities/MessageBoxIcon.cs
++++ b/Terraria.Utilities/MessageBoxIcon.cs
+@@ -1,9 +1,9 @@
+ namespace Terraria.Utilities;
+ 
+-public enum MessageBoxIcon
++public enum MessageBoxIcon : uint
+ {
+-	None = 0,
+-	Error = 16,
+-	Warning = 48,
+-	Information = 64
++	None = 0u,
++	Error = 0x10u,
++	Warning = 0x20u,
++	Information = 0x40u
+ }

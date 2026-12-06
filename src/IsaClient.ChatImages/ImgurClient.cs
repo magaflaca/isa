@@ -116,7 +116,7 @@ internal static class ImgurClient
 		request.Accept = accept ?? "image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5";
 		request.Timeout = 30000;
 		request.ReadWriteTimeout = 30000;
-		request.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+		request.AutomaticDecompression = IsaClient.Core.HostOS.HttpDecompression;
 		try
 		{
 			using HttpWebResponse response = (HttpWebResponse)request.GetResponse();

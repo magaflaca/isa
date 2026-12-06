@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Windows.Forms;
 using IsaClient.Core;
 using Terraria;
 
@@ -58,20 +57,15 @@ public static class SongFiles
 
 	public static void Import()
 	{
-		IsaClient.Items.ItemFiles.Dialog(delegate(IWin32Window owner)
+		IsaClient.Items.ItemFiles.OpenDialog("Open songs", new[]
 		{
-			using OpenFileDialog dialog = new OpenFileDialog
-			{
-				Title = "Open songs",
-				Multiselect = true,
-				Filter = "Songs, MIDI and audio|*" + SongFormat.Extension + ";*.json;*.mid;*.midi;*.mp3;*.wav;*.ogg;*.m4a;*.flac;*.aac;*.wma|Songs (*" + SongFormat.Extension + ", *.json)|*" + SongFormat.Extension + ";*.json|MIDI (*.mid)|*.mid;*.midi|Audio|*.mp3;*.wav;*.ogg;*.m4a;*.flac;*.aac;*.wma|All files|*.*",
-				InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
-			};
-			if (dialog.ShowDialog(owner) != DialogResult.OK)
-			{
-				return null;
-			}
-			string[] files = dialog.FileNames;
+			new IsaClient.Core.FileFilter("Songs, MIDI and audio", SongFormat.Extension, ".json", ".mid", ".midi", ".mp3", ".wav", ".ogg", ".m4a", ".flac", ".aac", ".wma"),
+			new IsaClient.Core.FileFilter("Songs (*" + SongFormat.Extension + ", *.json)", SongFormat.Extension, ".json"),
+			new IsaClient.Core.FileFilter("MIDI (*.mid)", ".mid", ".midi"),
+			new IsaClient.Core.FileFilter("Audio", ".mp3", ".wav", ".ogg", ".m4a", ".flac", ".aac", ".wma"),
+			new IsaClient.Core.FileFilter("All files", "*")
+		}, multiple: true, Environment.GetFolderPath(Environment.SpecialFolder.Desktop), delegate(string[] files)
+		{
 			return delegate
 			{
 				foreach (string file in files)
@@ -89,20 +83,17 @@ public static class SongFiles
 			return;
 		}
 		List<Song> copies = songs.Select(s => s.Clone()).ToList();
-		IsaClient.Items.ItemFiles.Dialog(delegate(IWin32Window owner)
+		List<IsaClient.Core.FileFilter> filters = new List<IsaClient.Core.FileFilter>
 		{
-			using SaveFileDialog dialog = new SaveFileDialog
-			{
-				Title = "Export songs",
-				Filter = "IsaClient song (*" + SongFormat.Extension + ")|*" + SongFormat.Extension + "|JSON (*.json)|*.json" + ((copies.Count == 1) ? "|MIDI (*.mid)|*.mid" : ""),
-				FileName = SongLibrary.SafeName(suggested) + SongFormat.Extension,
-				InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
-			};
-			if (dialog.ShowDialog(owner) != DialogResult.OK)
-			{
-				return null;
-			}
-			string path = dialog.FileName;
+			new IsaClient.Core.FileFilter("IsaClient song (*" + SongFormat.Extension + ")", SongFormat.Extension),
+			new IsaClient.Core.FileFilter("JSON (*.json)", ".json")
+		};
+		if (copies.Count == 1)
+		{
+			filters.Add(new IsaClient.Core.FileFilter("MIDI (*.mid)", ".mid"));
+		}
+		IsaClient.Items.ItemFiles.SaveDialog("Export songs", filters.ToArray(), SongLibrary.SafeName(suggested) + SongFormat.Extension, Environment.GetFolderPath(Environment.SpecialFolder.Desktop), delegate(string path)
+		{
 			if (Path.GetExtension(path).Equals(".mid", StringComparison.OrdinalIgnoreCase))
 			{
 				File.WriteAllBytes(path, MidiImport.Write(copies[0]));
@@ -119,7 +110,7 @@ public static class SongFiles
 	{
 		try
 		{
-			Clipboard.SetText(SongFormat.Write(song, indented: false));
+			IsaClient.Core.Desktop.ClipboardText = SongFormat.Write(song, indented: false);
 			ClientChat.Info("Song copied: paste it in the Songs page, or send the file to a friend.");
 		}
 		catch (Exception ex)
@@ -132,10 +123,11 @@ public static class SongFiles
 	{
 		try
 		{
-			if (Clipboard.ContainsFileDropList())
+			string[] clipboardFiles = IsaClient.Core.Desktop.ClipboardFiles();
+			if (clipboardFiles.Length > 0)
 			{
 				bool any = false;
-				foreach (string file in Clipboard.GetFileDropList())
+				foreach (string file in clipboardFiles)
 				{
 					if (Accepts(file))
 					{
@@ -148,9 +140,9 @@ public static class SongFiles
 					return true;
 				}
 			}
-			if (Clipboard.ContainsText())
+			if (IsaClient.Core.Desktop.HasClipboardText)
 			{
-				string text = Clipboard.GetText().Trim();
+				string text = IsaClient.Core.Desktop.ClipboardText.Trim();
 				if (SongConvert.IsLink(text))
 				{
 					SongConvert.Start(text, HubSongsOptions.Current);

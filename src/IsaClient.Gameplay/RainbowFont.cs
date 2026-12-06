@@ -96,7 +96,7 @@ public static class RainbowFont
 		_mine = new Dictionary<char, RainbowGlyph>();
 		try
 		{
-			using Stream stream = typeof(RainbowFont).Assembly.GetManifestResourceStream("IsaClient.Assets.RainbowLetters.xml");
+			using Stream stream = IsaClient.Core.Embedded.Open("IsaClient.Assets.RainbowLetters.xml");
 			if (stream != null)
 			{
 				using StreamReader reader = new StreamReader(stream);

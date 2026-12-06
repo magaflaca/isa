@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using ReLogic.Content;
@@ -32,7 +30,7 @@ public sealed class GameFolderContent : IContentSource
 	private static readonly Dictionary<string, Func<byte[]>> Drawn = new Dictionary<string, Func<byte[]>>(StringComparer.OrdinalIgnoreCase)
 	{
 		{ "Images\\UI\\Invite_0", () => Icon(Envelope, null) },
-		{ "Images\\UI\\Invite_1", () => Icon(Envelope, Color.FromArgb(255, 222, 110)) },
+		{ "Images\\UI\\Invite_1", () => Icon(Envelope, new Microsoft.Xna.Framework.Color(255, 222, 110)) },
 		{ "Images\\UI\\MultiplayerLobby\\JoinHeader", () => Icon(Join, null) },
 		{ "Images\\UI\\MultiplayerLobby\\HostHeader", () => Icon(Host, null) }
 	};
@@ -197,38 +195,36 @@ public sealed class GameFolderContent : IContentSource
 		return File.Exists(XnbPath(name));
 	}
 
-	private static byte[] Icon(string[] grid, Color? outline)
+	private static byte[] Icon(string[] grid, Microsoft.Xna.Framework.Color? outline)
 	{
 		const int scale = 2;
-		using Bitmap bitmap = new Bitmap(grid[0].Length * scale, grid.Length * scale, PixelFormat.Format32bppArgb);
+		Pixels bitmap = new Pixels(grid[0].Length * scale, grid.Length * scale);
 		for (int y = 0; y < grid.Length; y++)
 		{
 			for (int x = 0; x < grid[y].Length; x++)
 			{
-				Color color = Ink(grid[y][x], outline);
+				Microsoft.Xna.Framework.Color color = Ink(grid[y][x], outline);
 				for (int d = 0; d < scale * scale; d++)
 				{
-					bitmap.SetPixel(x * scale + d % scale, y * scale + d / scale, color);
+					bitmap[x * scale + d % scale, y * scale + d / scale] = color;
 				}
 			}
 		}
-		using MemoryStream stream = new MemoryStream();
-		bitmap.Save(stream, ImageFormat.Png);
-		return stream.ToArray();
+		return bitmap.ToPng();
 	}
 
-	private static Color Ink(char c, Color? outline)
+	private static Microsoft.Xna.Framework.Color Ink(char c, Microsoft.Xna.Framework.Color? outline)
 	{
 		switch (c)
 		{
 		case 'o':
-			return outline ?? Color.FromArgb(35, 37, 72);
+			return outline ?? new Microsoft.Xna.Framework.Color(35, 37, 72);
 		case 'w':
-			return Color.FromArgb(232, 232, 240);
+			return new Microsoft.Xna.Framework.Color(232, 232, 240);
 		case 's':
-			return Color.FromArgb(160, 166, 210);
+			return new Microsoft.Xna.Framework.Color(160, 166, 210);
 		default:
-			return Color.Transparent;
+			return Microsoft.Xna.Framework.Color.Transparent;
 		}
 	}
 }

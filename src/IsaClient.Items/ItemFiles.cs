@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
-using System.Windows.Forms;
 using IsaClient.Core;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -41,20 +40,8 @@ public static class ItemFiles
 		}
 		List<ItemDesign> copies = designs.Select(d => d.Copy()).ToList();
 		string name = Safe(suggestedName);
-		Dialog(delegate(IWin32Window owner)
+		SaveDialog("Export IsaClient items", new[] { new FileFilter("IsaClient items (*" + Extension + ")", Extension) }, name + Extension, Environment.GetFolderPath(Environment.SpecialFolder.Desktop), delegate(string path)
 		{
-			using SaveFileDialog dialog = new SaveFileDialog
-			{
-				Title = "Export IsaClient items",
-				Filter = "IsaClient items (*" + Extension + ")|*" + Extension,
-				FileName = name + Extension,
-				InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
-			};
-			if (dialog.ShowDialog(owner) != DialogResult.OK)
-			{
-				return null;
-			}
-			string path = dialog.FileName;
 			File.WriteAllText(path, JsonConvert.SerializeObject(new Pack { Items = copies }, Formatting.Indented), new UTF8Encoding(false));
 			return () => ClientChat.Info(IsaClient.Languages.L10n.F("Exported {0} items to {1}", copies.Count, Path.GetFileName(path)));
 		});
@@ -67,22 +54,15 @@ public static class ItemFiles
 		{
 			return;
 		}
-		Dialog(delegate(IWin32Window owner)
+		OpenDialog("Import IsaClient items", new[]
 		{
-			using OpenFileDialog dialog = new OpenFileDialog
-			{
-				Title = "Import IsaClient items",
-				Multiselect = true,
-				Filter = "IsaClient items (*" + Extension + ";*.json)|*" + Extension + ";*.json|All files|*.*",
-				InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
-			};
-			if (dialog.ShowDialog(owner) != DialogResult.OK)
-			{
-				return null;
-			}
+			new FileFilter("IsaClient items (*" + Extension + ", *.json)", Extension, ".json"),
+			new FileFilter("All files", "*")
+		}, multiple: true, Environment.GetFolderPath(Environment.SpecialFolder.Desktop), delegate(string[] files)
+		{
 			List<ItemDesign> found = new List<ItemDesign>();
 			int bad = 0;
-			foreach (string file in dialog.FileNames)
+			foreach (string file in files)
 			{
 				try
 				{
@@ -153,33 +133,46 @@ public static class ItemFiles
 		return result;
 	}
 
-	/// <summary>Runs a Windows file dialog on its own thread (the game keeps drawing); what it returns runs on the game's thread.</summary>
-	internal static void Dialog(Func<IWin32Window, Action> show)
+	internal static void SaveDialog(string title, FileFilter[] filters, string fileName, string folder, Func<string, Action> write)
 	{
 		_dialogOpen = true;
-		IntPtr owner = Main.instance.Window.Handle;
-		Thread thread = new Thread((ThreadStart)delegate
+		Desktop.SaveFile(title, fileName, filters, folder, delegate(string path)
 		{
-			Action then = null;
-			try
+			_dialogOpen = false;
+			if (path != null)
 			{
-				then = show(new WindowOwner(owner));
+				Finish(() => write(path));
 			}
-			catch (Exception ex)
-			{
-				ClientLog.LogException(ex);
-				string message = ex.Message;
-				then = () => ClientChat.Error(IsaClient.Languages.L10n.F("Could not do it: {0}", message));
-			}
-			Main.QueueMainThreadAction(delegate
-			{
-				_dialogOpen = false;
-				then?.Invoke();
-			});
 		});
-		thread.SetApartmentState(ApartmentState.STA);
-		thread.IsBackground = true;
-		thread.Start();
+	}
+
+	internal static void OpenDialog(string title, FileFilter[] filters, bool multiple, string folder, Func<string[], Action> read)
+	{
+		_dialogOpen = true;
+		Desktop.OpenFiles(title, filters, multiple, folder, delegate(string[] files)
+		{
+			_dialogOpen = false;
+			if (files != null)
+			{
+				Finish(() => read(files));
+			}
+		});
+	}
+
+	private static void Finish(Func<Action> work)
+	{
+		Action then;
+		try
+		{
+			then = work();
+		}
+		catch (Exception ex)
+		{
+			ClientLog.LogException(ex);
+			string message = ex.Message;
+			then = () => ClientChat.Error(IsaClient.Languages.L10n.F("Could not do it: {0}", message));
+		}
+		then?.Invoke();
 	}
 
 	private static string Safe(string name)
@@ -192,13 +185,4 @@ public static class ItemFiles
 		return (name.Length > 60) ? name.Substring(0, 60) : name;
 	}
 
-	private sealed class WindowOwner : IWin32Window
-	{
-		public WindowOwner(IntPtr handle)
-		{
-			Handle = handle;
-		}
-
-		public IntPtr Handle { get; }
-	}
 }

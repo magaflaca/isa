@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Windows.Forms;
 using IsaClient.Core;
 using IsaClient.Gameplay;
 using Microsoft.Xna.Framework;
@@ -1720,42 +1719,29 @@ internal static class HubRainbow
 	private static void ExportFile()
 	{
 		string xml = RainbowFont.Export();
-		IsaClient.Items.ItemFiles.Dialog(delegate(IWin32Window owner)
+		Directory.CreateDirectory(RainbowFont.ExportFolder);
+		IsaClient.Items.ItemFiles.SaveDialog("Save the rainbow font", new[]
 		{
-			Directory.CreateDirectory(RainbowFont.ExportFolder);
-			using SaveFileDialog dialog = new SaveFileDialog
-			{
-				Title = "Save the rainbow font",
-				Filter = "Rainbow font (RainbowLetters XML)|*.xml|All files|*.*",
-				FileName = "RainbowFont.xml",
-				InitialDirectory = RainbowFont.ExportFolder
-			};
-			if (dialog.ShowDialog(owner) != DialogResult.OK)
-			{
-				return null;
-			}
-			File.WriteAllText(dialog.FileName, xml);
-			string fileName = Path.GetFileName(dialog.FileName);
+			new IsaClient.Core.FileFilter("Rainbow font (RainbowLetters XML)", ".xml"),
+			new IsaClient.Core.FileFilter("All files", "*")
+		}, "RainbowFont.xml", RainbowFont.ExportFolder, delegate(string path)
+		{
+			File.WriteAllText(path, xml);
+			string fileName = Path.GetFileName(path);
 			return () => ClientChat.Info("Rainbow font saved: " + fileName);
 		});
 	}
 
 	private static void ImportFile()
 	{
-		IsaClient.Items.ItemFiles.Dialog(delegate(IWin32Window owner)
+		Directory.CreateDirectory(RainbowFont.ExportFolder);
+		IsaClient.Items.ItemFiles.OpenDialog("Add letters from a rainbow font", new[]
 		{
-			Directory.CreateDirectory(RainbowFont.ExportFolder);
-			using OpenFileDialog dialog = new OpenFileDialog
-			{
-				Title = "Add letters from a rainbow font",
-				Filter = "Rainbow font (RainbowLetters XML)|*.xml|All files|*.*",
-				InitialDirectory = RainbowFont.ExportFolder
-			};
-			if (dialog.ShowDialog(owner) != DialogResult.OK)
-			{
-				return null;
-			}
-			string xml = File.ReadAllText(dialog.FileName);
+			new IsaClient.Core.FileFilter("Rainbow font (RainbowLetters XML)", ".xml"),
+			new IsaClient.Core.FileFilter("All files", "*")
+		}, multiple: false, RainbowFont.ExportFolder, delegate(string[] files)
+		{
+			string xml = File.ReadAllText(files[0]);
 			return () => Imported(xml);
 		});
 	}
@@ -1779,7 +1765,7 @@ internal static class HubRainbow
 	{
 		try
 		{
-			Clipboard.SetText(text);
+			IsaClient.Core.Desktop.ClipboardText = text;
 			ClientChat.Info(done);
 		}
 		catch (Exception ex)
@@ -1792,7 +1778,7 @@ internal static class HubRainbow
 	{
 		try
 		{
-			string text = Clipboard.ContainsText() ? Clipboard.GetText() : "";
+			string text = IsaClient.Core.Desktop.ClipboardText;
 			if (text.IndexOf("<char", StringComparison.OrdinalIgnoreCase) < 0)
 			{
 				ClientChat.Error("Copy a rainbow font (RainbowLetters XML) first.");

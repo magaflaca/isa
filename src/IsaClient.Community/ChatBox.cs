@@ -612,6 +612,10 @@ public static class ChatBox
 				}
 			}
 		}
+		if (!ime && keys.IsKeyDown(Keys.Escape) && !_previousKeys.IsKeyDown(Keys.Escape))
+		{
+			Main.inputTextEscape = true;
+		}
 		Main.keyCount = 0;
 		Main.oldInputText = Main.inputText;
 		Main.inputText = keys;

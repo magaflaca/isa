@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using System.Windows.Forms;
 using IsaClient.Core;
 using IsaClient.Games;
 using IsaClient.Gba.Trainer;
@@ -1778,40 +1777,18 @@ public static partial class PokemonWindow
 			return;
 		}
 		_pickerOpen = true;
-		IntPtr owner = Main.instance.Window.Handle;
-		Thread thread = new Thread(() =>
+		IsaClient.Core.Desktop.OpenFiles("Add Game Boy Advance and DS games", new[]
 		{
-			string[] files = null;
-			try
+			new IsaClient.Core.FileFilter("GBA and DS games (*.gba, *.nds, *.zip)", ".gba", ".nds", ".srl", ".zip"),
+			new IsaClient.Core.FileFilter("All files", "*")
+		}, multiple: true, null, delegate(string[] files)
+		{
+			_pickerOpen = false;
+			if (files != null)
 			{
-				using OpenFileDialog dialog = new OpenFileDialog
-				{
-					Title = "Add Game Boy Advance and DS games",
-					Filter = "GBA and DS games (*.gba, *.nds, *.zip)|*.gba;*.nds;*.srl;*.zip|All files|*.*",
-					Multiselect = true
-				};
-				if (dialog.ShowDialog(new Owner(owner)) == DialogResult.OK)
-				{
-					files = dialog.FileNames;
-				}
-			}
-			catch (Exception ex)
-			{
-				ClientLog.LogException(ex);
-			}
-			Main.QueueMainThreadAction(() =>
-			{
-				_pickerOpen = false;
-				if (files == null)
-				{
-					return;
-				}
 				AddPicked(files);
-			});
+			}
 		});
-		thread.SetApartmentState(ApartmentState.STA);
-		thread.IsBackground = true;
-		thread.Start();
 	}
 
 	/// <summary>Adds the chosen files to the library and puts the first new game in the console (if nothing is playing).</summary>
@@ -1849,16 +1826,6 @@ public static partial class PokemonWindow
 			OpenGames();
 		}
 		return true;
-	}
-
-	private sealed class Owner : IWin32Window
-	{
-		public Owner(IntPtr handle)
-		{
-			Handle = handle;
-		}
-
-		public IntPtr Handle { get; }
 	}
 
 	#endregion
