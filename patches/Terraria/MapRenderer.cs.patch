@@ -1,0 +1,104 @@
+--- a/Terraria/MapRenderer.cs
++++ b/Terraria/MapRenderer.cs
+@@ -10,27 +10,27 @@
+ 
+ namespace Terraria;
+ 
+-public class MapRenderer
++public partial class MapRenderer
+ {
+ 	public static readonly int textureMaxWidth;
+ 
+ 	public static readonly int textureMaxHeight;
+ 
+-	private static readonly int numTargetsX;
++	private static int numTargetsX;
+ 
+-	private static readonly int numTargetsY;
++	private static int numTargetsY;
+ 
+ 	private static readonly Color[] _mapColorCacheArray;
+ 
+ 	private static RenderTarget2D mapSectionTexture;
+ 
+-	private static readonly RenderTarget2D[,] mapTarget;
++	private static RenderTarget2D[,] mapTarget;
+ 
+-	private static readonly bool[,] initMap;
++	private static bool[,] initMap;
+ 
+-	private static readonly bool[,] mapWasContentLost;
++	private static bool[,] mapWasContentLost;
+ 
+-	private static readonly List<Point16>[,] changeQueues;
++	private static List<Point16>[,] changeQueues;
+ 
+ 	private static readonly int ChangeRefreshThreshold;
+ 
+@@ -94,11 +94,11 @@
+ 			int height = textureMaxHeight;
+ 			if (i == numTargetsX - 1)
+ 			{
+-				width = 400;
++				width = LastTargetWidth;
+ 			}
+ 			if (j == numTargetsY - 1)
+ 			{
+-				height = 600;
++				height = LastTargetHeight;
+ 			}
+ 			mapTarget[i, j] = new RenderTarget2D(GraphicsDevice, width, height, mipMap: false, GraphicsDevice.PresentationParameters.BackBufferFormat, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
+ 			initMap[i, j] = true;
+@@ -132,6 +132,7 @@
+ 			return;
+ 		}
+ 		area = WorldUtils.ClampToWorld(area);
++		FitTargetsToWorld();
+ 		int num = Main.maxTilesX / textureMaxWidth;
+ 		int num2 = Main.maxTilesY / textureMaxHeight;
+ 		for (int i = 0; i <= num; i++)
+@@ -303,6 +304,11 @@
+ 		{
+ 			int num = x / textureMaxWidth;
+ 			int num2 = y / textureMaxHeight;
++			if (num >= numTargetsX || num2 >= numTargetsY)
++			{
++				Main.refreshMap = true;
++				return;
++			}
+ 			List<Point16> list = changeQueues[num, num2];
+ 			if (list.Count >= ChangeRefreshThreshold)
+ 			{
+@@ -321,6 +327,7 @@
+ 		{
+ 			mapSectionTexture = new RenderTarget2D(GraphicsDevice, 200, 150);
+ 		}
++		FitTargetsToWorld();
+ 		Stopwatch stopwatch = Stopwatch.StartNew();
+ 		Color[] mapColorCacheArray = _mapColorCacheArray;
+ 		int num = secX * 200;
+@@ -392,13 +399,13 @@
+ 
+ 	public static void DrawMap(float X, float Y, float minSizeX, float maxSizeX, float minSizeY, float maxSizeY, float xOff, float yOff, float scale, byte alpha)
+ 	{
+-		_ = Main.maxTilesX / textureMaxWidth;
++		FitTargetsToWorld();
+ 		int num = Main.maxTilesY / textureMaxHeight;
+ 		float num2 = (float)textureMaxWidth * scale;
+ 		float num3 = (float)textureMaxHeight * scale;
+ 		float num4 = X;
+ 		float num5 = 0f;
+-		for (int i = 0; i <= 4; i++)
++		for (int i = 0; i < numTargetsX; i++)
+ 		{
+ 			if ((float)((i + 1) * textureMaxWidth) <= minSizeX || (float)(i * textureMaxWidth) >= minSizeX + maxSizeX)
+ 			{
+@@ -445,7 +452,7 @@
+ 					{
+ 						num13 -= num15 - maxSizeY;
+ 					}
+-					if (num12 > num10)
++					if (num12 > num10 && mapTarget[i, j] != null)
+ 					{
+ 						Rectangle value = new Rectangle((int)num10, (int)num11, (int)num12 - (int)num10, (int)num13 - (int)num11);
+ 						Main.spriteBatch.Draw(mapTarget[i, j], new Vector2(num6 + xOff, num7 + yOff), value, new Color(alpha, alpha, alpha, alpha), 0f, default(Vector2), scale, SpriteEffects.None, 0f);

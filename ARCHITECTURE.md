@@ -58,7 +58,15 @@ Two things stay in the game file:
 
 ## Platforms
 
-One source and one exe for Windows, Linux and macOS, built on FNA (SDL3, FNA3D, FAudio) instead of XNA.
+One source and one exe for Windows, Linux and macOS, built against FNA (SDL3, FNA3D, FAudio).
+
+- Engine: Windows runs on XNA by default, like Terraria itself; Linux and macOS run on FNA. `IsaClient.Core.Engine`
+  decides at launch (Client > Use FNA Engine, saved as `UseFna`, or `-fna` / `-xna`; FNA when XNA is not installed).
+  On XNA the resolver hands out `lib/xnafacade/FNAXna.dll` for `FNA` (type forwarders to XNA 4.0, regenerate with
+  `dotnet run --project tools/xnafacade -- lib/xna lib/fna/FNA.dll lib/xnafacade/Forwards.cs` and build
+  `lib/xnafacade/FNAXna.csproj`) and the Windows ReLogic (`Terraria.Libraries.ReLogic.ReLogicXna.dll`).
+- Anything that touches SDL, FNA3D, FAudio or other FNA-only API lives in `src/IsaClient.Fna` and is only called when
+  `Engine.IsFna`. `tools/xnacheck` fails the build when FNA-only API is used anywhere else (the CI runs it).
 
 - `IsaClient.Core.HostOS` says where it runs. `ClientPlatform` installs the ReLogic platform services for that system.
 - `NativeLibs` extracts native libraries embedded under `IsaClient.Assets/Native/<rid>.<file>.gz` (SDL3, FNA3D,

@@ -44,6 +44,11 @@ jobs:
           curl -fsSL https://client.hacks.win/download -o Terraria.exe
           sha=$(python3 -c "import json; print(next(f['sha256'] for f in json.load(open('latest.json'))['files'] if f['path'] == 'Terraria.exe'))")
           echo "$sha  Terraria.exe" | sha256sum -c -
+          python3 -c "import json; [print(d['platform'], d['path'], d['sha256']) for d in json.load(open('latest.json')).get('downloads', [])]" > downloads.txt
+          while read -r platform name sha; do
+            curl -fsSL "https://client.hacks.win/download/$platform" -o "$name"
+            echo "$sha  $name" | sha256sum -c -
+          done < downloads.txt
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Release
@@ -55,6 +60,6 @@ jobs:
             gh release create "$TAG" --verify-tag --title "$title" --notes-file notes.md
           fi
 
-      - name: Attach Terraria.exe
+      - name: Attach Terraria.exe and the Linux/macOS installers
         if: steps.client.outputs.ready == 'true'
-        run: gh release upload "$TAG" Terraria.exe --clobber
+        run: gh release upload "$TAG" Terraria.exe $(cut -d' ' -f2 downloads.txt) --clobber

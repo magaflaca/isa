@@ -648,6 +648,15 @@ internal static class ClientContent
 		b.Row("Music Note Button", "Music Note Button", "Opens the music player.", I.MusicBox, "hud note music", ".hud note", cheat: false);
 		b.Row("Use Windows Cursor", "Windows Cursor", "The normal Windows mouse instead of Terraria's.", I.Cog, "cursor mouse", cheat: false);
 		Flag(b, "dpiaware", "Sharp Display (DPI Aware)", "With Windows scaling at 125% or more: the game draws at your screen's real resolution, sharper and with everything smaller. Off: Windows stretches it like always. Takes effect when the game starts again.", I.Lens, () => DisplayScaling.DpiAware, DisplayScaling.Set);
+		if (HostOS.IsWindows)
+		{
+			Flag(b, "use-fna", "Use FNA Engine", "Off (the default): the game runs on XNA like Terraria always has on Windows. On: it runs on FNA, the engine Linux and Mac use. Try it if XNA gives you trouble. Takes effect when the game starts again." + (Engine.XnaMissing ? " XNA is not installed on this PC, so FNA is used anyway." : ""), I.Cog, () => Engine.UseFna, Engine.Set);
+			HubFeature driver = b.Native("graphics-driver", "Graphics Driver", "Only with the FNA engine: what draws the game. Automatic uses Direct3D 11 and moves to OpenGL by itself if the graphics card stops working with it. Try another one if the game crashes or flickers. Takes effect when the game starts again. Right click goes back.", HubIcon.Item(I.Lens), FeatureKind.Choice);
+			driver.GetValue = () => GraphicsBackend.Drivers[Math.Max(0, Math.Min(GraphicsBackend.Driver, GraphicsBackend.Drivers.Length - 1))] + ((GraphicsBackend.Active.Length > 0) ? " (now " + GraphicsBackend.Active + ")" : "");
+			driver.Cycle = back => GraphicsBackend.Set((GraphicsBackend.Driver + (back ? GraphicsBackend.Drivers.Length - 1 : 1)) % GraphicsBackend.Drivers.Length);
+			driver.Keywords = "graphics driver directx d3d opengl vulkan gpu video crash";
+			driver.Cheat = false;
+		}
 
 		b.Group("Client", HubIcon.Item(I.Cog), "General behavior");
 		HubFeature language = b.Native("language", "Language", "The language of IsaClient's menus and messages: the game's own, or another one. Import and export language files there too.", HubIcon.Item(I.WorldGlobe), FeatureKind.Action);

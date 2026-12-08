@@ -13,6 +13,9 @@ namespace IsaClient.Core;
 /// </summary>
 public static class DisplayScaling
 {
+	[DllImport("user32.dll")]
+	private static extern bool SetProcessDPIAware();
+
 	[Setting("DpiAware")]
 	public static bool DpiAware;
 
@@ -33,6 +36,11 @@ public static class DisplayScaling
 		}
 		if (!HostOS.IsWindows)
 		{
+			return;
+		}
+		if (Engine.IsXna)
+		{
+			AppliedAtStart = sharp && SetProcessDPIAware();
 			return;
 		}
 		Environment.SetEnvironmentVariable("SDL_WINDOWS_DPI_AWARENESS", sharp ? "system" : "unaware");

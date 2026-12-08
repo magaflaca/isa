@@ -387,7 +387,7 @@ public static class PluginHost
 		}
 	}
 
-	private static readonly System.Reflection.FieldInfo _spriteBatchBegun = typeof(SpriteBatch).GetField("inBeginEndPair", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+	private static readonly System.Reflection.FieldInfo _spriteBatchBegun = typeof(SpriteBatch).GetField("inBeginEndPair", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic) ?? typeof(SpriteBatch).GetField("beginCalled", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
 
 	/// <summary>
 	/// A plugin that drew and failed half way (or forgot) can leave the game's SpriteBatch open or a render target set:

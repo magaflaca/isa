@@ -239,6 +239,7 @@ public static class FeedbackReports
 	{
 		try
 		{
+			GraphicsBackend.NoteFailure(ex);
 			string signature = Signature(ex);
 			lock (_lock)
 			{
@@ -269,6 +270,11 @@ public static class FeedbackReports
 			if (earlier != null)
 			{
 				log.AppendLine().AppendLine("Errors before the crash:").AppendLine(earlier);
+			}
+			List<string> graphics = GraphicsBackend.RecentLines;
+			if (graphics.Count > 0)
+			{
+				log.AppendLine().AppendLine("Graphics log:").AppendLine(string.Join(Environment.NewLine, graphics));
 			}
 			report.Attachment = log.ToString();
 			report.AttachmentName = "crash-" + report.Id + ".txt";

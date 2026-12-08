@@ -128426,7 +128426,7 @@
 +	public void LoadBackground(int i)
 +	{
 +		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-+		if (i >= 0 && (int)TextureAssets.Background[i].State == 0)
++		if (i >= 0 && i < TextureAssets.Background.Length && (int)TextureAssets.Background[i].State == 0)
 +		{
 +			Assets.Request<Texture2D>(TextureAssets.Background[i].Name, (AssetRequestMode)1);
 +			backgroundWidth[i] = TextureAssets.Background[i].Width();
@@ -135856,7 +135856,7 @@
 +		}
 +		else
 +		{
-+			screenMaximized = !dedServ && (SDL3.SDL.SDL_GetWindowFlags(instance.Window.Handle) & SDL3.SDL.SDL_WindowFlags.SDL_WINDOW_MAXIMIZED) != 0;
++			screenMaximized = !dedServ && IsaClient.Fna.FnaBridge.IsMaximized(instance.Window.Handle);
 +			if (screenMaximized && !fullscreen && !graphics.IsFullScreen)
 +			{
 +				width = instance.Window.ClientBounds.Width;
@@ -135952,7 +135952,7 @@
 +		height = Math.Max(height, minScreenH);
 +		if (!Program.IsXna && screenMaximized && !fullscreen && !graphics.IsFullScreen)
 +		{
-+			SDL3.SDL.SDL_GetWindowSize(instance.Window.Handle, out width, out height);
++			IsaClient.Fna.FnaBridge.GetWindowSize(instance.Window.Handle, out width, out height);
 +		}
 +		if (graphics.IsFullScreen != fullscreen)
 +		{

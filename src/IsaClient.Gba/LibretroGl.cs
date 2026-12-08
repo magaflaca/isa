@@ -294,40 +294,17 @@ internal static class LibretroGl
 
 	private static void CreateSdl()
 	{
-		if (!SDL3.SDL.SDL_InitSubSystem(SDL3.SDL.SDL_InitFlags.SDL_INIT_VIDEO))
-		{
-			throw new InvalidOperationException("No video for OpenGL: " + SDL3.SDL.SDL_GetError());
-		}
-		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_PROFILE_MASK, 1);
-		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_MINOR_VERSION, IsaClient.Core.HostOS.IsMac ? 2 : 3);
-		if (IsaClient.Core.HostOS.IsMac)
-		{
-			SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_CONTEXT_FLAGS, 2);
-		}
-		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_DEPTH_SIZE, 24);
-		SDL3.SDL.SDL_GL_SetAttribute(SDL3.SDL.SDL_GLAttr.SDL_GL_STENCIL_SIZE, 8);
-		_window = SDL3.SDL.SDL_CreateWindow("IsaClient console", 16, 16, SDL3.SDL.SDL_WindowFlags.SDL_WINDOW_OPENGL | SDL3.SDL.SDL_WindowFlags.SDL_WINDOW_HIDDEN);
-		if (_window == IntPtr.Zero)
-		{
-			throw new InvalidOperationException("No hidden window: " + SDL3.SDL.SDL_GetError());
-		}
-		IntPtr context = SDL3.SDL.SDL_GL_CreateContext(_window);
-		if (context == IntPtr.Zero)
-		{
-			throw new InvalidOperationException("No OpenGL context: " + SDL3.SDL.SDL_GetError());
-		}
+		IsaClient.Fna.FnaGl.Create(IsaClient.Core.HostOS.IsMac, out _window, out IntPtr context);
 		try
 		{
 			CheckVersion();
 		}
 		catch
 		{
-			SDL3.SDL.SDL_GL_MakeCurrent(_window, IntPtr.Zero);
-			SDL3.SDL.SDL_GL_DestroyContext(context);
+			IsaClient.Fna.FnaGl.Destroy(_window, context);
 			throw;
 		}
-		SDL3.SDL.SDL_GL_MakeCurrent(_window, IntPtr.Zero);
+		IsaClient.Fna.FnaGl.MakeCurrent(_window, IntPtr.Zero);
 		_context = context;
 	}
 
@@ -335,7 +312,7 @@ internal static class LibretroGl
 	{
 		if (!IsaClient.Core.HostOS.IsWindows && _window != IntPtr.Zero)
 		{
-			SDL3.SDL.SDL_PumpEvents();
+			IsaClient.Fna.FnaGl.Pump();
 		}
 	}
 
@@ -412,7 +389,7 @@ internal static class LibretroGl
 	{
 		if (!IsaClient.Core.HostOS.IsWindows)
 		{
-			return SDL3.SDL.SDL_GL_GetProcAddress(name);
+			return IsaClient.Fna.FnaGl.ProcAddress(name);
 		}
 		IntPtr p = wglGetProcAddress(name);
 		long v = p.ToInt64();
@@ -437,7 +414,7 @@ internal static class LibretroGl
 	}
 
 	/// <summary>The context is this thread's from now on (the machine's, for a game).</summary>
-	public static bool Bind() => Available && (IsaClient.Core.HostOS.IsWindows ? wglMakeCurrent(_dc, _context) : (bool)SDL3.SDL.SDL_GL_MakeCurrent(_window, _context));
+	public static bool Bind() => Available && (IsaClient.Core.HostOS.IsWindows ? wglMakeCurrent(_dc, _context) : IsaClient.Fna.FnaGl.MakeCurrent(_window, _context));
 
 	/// <summary>Lets go of the context (the next game runs on another thread).</summary>
 	public static void Release()
@@ -450,7 +427,7 @@ internal static class LibretroGl
 			}
 			else
 			{
-				SDL3.SDL.SDL_GL_MakeCurrent(_window, IntPtr.Zero);
+				IsaClient.Fna.FnaGl.MakeCurrent(_window, IntPtr.Zero);
 			}
 		}
 	}

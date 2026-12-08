@@ -23,6 +23,7 @@ internal static class ReportBuilder
 			("IsaClient ID", Safe(() => IsaClient.Identity.ClientIdentity.Text)),
 			("Where", Safe(Where)),
 			("System", Safe(SystemLine)),
+			("Graphics", Safe(() => GraphicsBackend.Summary)),
 			("Memory", Safe(() => (Process.GetCurrentProcess().WorkingSet64 >> 20) + " MB used")),
 			("Plugins", Safe(Plugins))
 		};

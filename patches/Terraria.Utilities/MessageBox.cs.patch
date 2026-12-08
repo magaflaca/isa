@@ -1,20 +1,22 @@
 --- a/Terraria.Utilities/MessageBox.cs
 +++ b/Terraria.Utilities/MessageBox.cs
-@@ -1,4 +1,8 @@
+@@ -1,4 +1,5 @@
 -using System.Windows.Forms;
 +using System;
 +using System.Linq;
-+using System.Runtime.InteropServices;
-+using System.Text;
-+using SDL3;
  
  namespace Terraria.Utilities;
  
-@@ -6,6 +10,89 @@
+@@ -6,6 +7,68 @@
  {
  	public static DialogResult Show(string message, string title, MessageBoxButtons buttons = MessageBoxButtons.OK, MessageBoxIcon icon = MessageBoxIcon.None)
  	{
 -		return (DialogResult)System.Windows.Forms.MessageBox.Show(message, title, (System.Windows.Forms.MessageBoxButtons)buttons, (System.Windows.Forms.MessageBoxIcon)icon);
++		if (IsaClient.Core.Engine.IsXna)
++		{
++			System.Windows.Forms.DialogResult result = System.Windows.Forms.MessageBox.Show(message, title, (System.Windows.Forms.MessageBoxButtons)Enum.Parse(typeof(System.Windows.Forms.MessageBoxButtons), buttons.ToString()), XnaIcon(icon));
++			return Enum.TryParse(result.ToString(), out DialogResult mapped) ? mapped : DialogResult.None;
++		}
 +		return buttons switch
 +		{
 +			MessageBoxButtons.OK => Show(message, title, new DialogResult[1] { DialogResult.OK }, icon, 0, 0), 
@@ -54,50 +56,24 @@
 +		return DialogResult.None;
 +	}
 +
-+	private unsafe static byte* AllocUTF8(string s)
++	public static int Show(string message, string title, string[] buttonLabels, int returnButtonIndex = -1, int cancelButtonIndex = -1, MessageBoxIcon icon = MessageBoxIcon.None)
 +	{
-+		byte[] bytes = Encoding.UTF8.GetBytes(s + "\0");
-+		byte* ptr = (byte*)(void*)Marshal.AllocHGlobal(bytes.Length);
-+		Marshal.Copy(bytes, 0, (IntPtr)ptr, bytes.Length);
-+		return ptr;
++		if (IsaClient.Core.Engine.IsXna)
++		{
++			System.Windows.Forms.MessageBox.Show(message, title, System.Windows.Forms.MessageBoxButtons.OK, XnaIcon(icon));
++			return (returnButtonIndex >= 0) ? returnButtonIndex : 0;
++		}
++		return IsaClient.Fna.FnaBridge.ShowMessageBox(message, title, buttonLabels, returnButtonIndex, cancelButtonIndex, (uint)icon);
 +	}
 +
-+	public unsafe static int Show(string message, string title, string[] buttonLabels, int returnButtonIndex = -1, int cancelButtonIndex = -1, MessageBoxIcon icon = MessageBoxIcon.None)
++	private static System.Windows.Forms.MessageBoxIcon XnaIcon(MessageBoxIcon icon)
 +	{
-+		SDL.SDL_MessageBoxButtonData* ptr = (SDL.SDL_MessageBoxButtonData*)(void*)Marshal.AllocHGlobal(Marshal.SizeOf(typeof(SDL.SDL_MessageBoxButtonData)) * buttonLabels.Length);
-+		for (int i = 0; i < buttonLabels.Length; i++)
++		return icon switch
 +		{
-+			ptr[i] = new SDL.SDL_MessageBoxButtonData
-+			{
-+				flags = ((i == returnButtonIndex) ? SDL.SDL_MessageBoxButtonFlags.SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT : ((i == cancelButtonIndex) ? SDL.SDL_MessageBoxButtonFlags.SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT : ((SDL.SDL_MessageBoxButtonFlags)0u))),
-+				buttonID = i,
-+				text = AllocUTF8(buttonLabels[i])
-+			};
-+		}
-+		SDL.SDL_MessageBoxData messageboxdata = new SDL.SDL_MessageBoxData
-+		{
-+			flags = (SDL.SDL_MessageBoxFlags)(icon | (MessageBoxIcon)128u),
-+			message = AllocUTF8(message),
-+			title = AllocUTF8(title),
-+			buttons = ptr,
-+			numbuttons = buttonLabels.Length
++			MessageBoxIcon.Error => System.Windows.Forms.MessageBoxIcon.Error,
++			MessageBoxIcon.Warning => System.Windows.Forms.MessageBoxIcon.Warning,
++			MessageBoxIcon.Information => System.Windows.Forms.MessageBoxIcon.Information,
++			_ => System.Windows.Forms.MessageBoxIcon.None
 +		};
-+		try
-+		{
-+			if (!SDL.SDL_ShowMessageBox(ref messageboxdata, out var buttonid))
-+			{
-+				return -1;
-+			}
-+			return buttonid;
-+		}
-+		finally
-+		{
-+			for (int j = 0; j < buttonLabels.Length; j++)
-+			{
-+				Marshal.FreeHGlobal((IntPtr)ptr[j].text);
-+			}
-+			Marshal.FreeHGlobal((IntPtr)messageboxdata.message);
-+			Marshal.FreeHGlobal((IntPtr)messageboxdata.title);
-+		}
  	}
  }

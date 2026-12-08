@@ -31,6 +31,7 @@
     <None Remove="Terraria.GameContent.Creative.Content.Sacrifices.tsv" />
     <None Remove="Terraria.IO.Data.ResourcePacksDefaultInfo.tsv" />
     <None Remove="Terraria.Libraries.ReLogic.ReLogic.dll" />
+    <None Remove="Terraria.Libraries.ReLogic.ReLogicXna.dll" />
     <None Remove="Terraria.Libraries.DotNetZip.Ionic.Zip.CF.dll" />
     <None Remove="Terraria.Libraries.JSON.NET.Newtonsoft.Json.dll" />
     <None Remove="Terraria.Libraries.CsvHelper.CsvHelper.dll" />
@@ -157,6 +158,7 @@
     <EmbeddedResource Include="Terraria.GameContent.Creative.Content.Sacrifices.tsv" LogicalName="Terraria.GameContent.Creative.Content.Sacrifices.tsv" WithCulture="false" />
     <EmbeddedResource Include="Terraria.IO.Data.ResourcePacksDefaultInfo.tsv" LogicalName="Terraria.IO.Data.ResourcePacksDefaultInfo.tsv" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.ReLogic.ReLogic.dll" LogicalName="Terraria.Libraries.ReLogic.ReLogic.dll" WithCulture="false" />
+    <EmbeddedResource Include="Terraria.Libraries.ReLogic.ReLogicXna.dll" LogicalName="Terraria.Libraries.ReLogic.ReLogicXna.dll" WithCulture="false" />
     <EmbeddedResource Include="../lib/opennat/OpenNAT.dll" LogicalName="Terraria.Libraries.OpenNAT.OpenNAT.dll" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.DotNetZip.Ionic.Zip.CF.dll" LogicalName="Terraria.Libraries.DotNetZip.Ionic.Zip.CF.dll" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.JSON.NET.Newtonsoft.Json.dll" LogicalName="Terraria.Libraries.JSON.NET.Newtonsoft.Json.dll" WithCulture="false" />
@@ -168,6 +170,7 @@
     <EmbeddedResource Include="Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll" LogicalName="Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll" WithCulture="false" />
     <EmbeddedResource Include="Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll" LogicalName="Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll" WithCulture="false" />
     <EmbeddedResource Include="../lib/fna/FNA.dll" LogicalName="Terraria.Libraries.FNA.FNA.dll" WithCulture="false" />
+    <EmbeddedResource Include="../lib/xnafacade/FNAXna.dll" LogicalName="Terraria.Libraries.XnaFacade.FNAXna.dll" WithCulture="false" />
     <EmbeddedResource Include="../lib/mono/Accessibility.dll" LogicalName="Terraria.Libraries.Mono.Accessibility.dll" WithCulture="false" />
     <EmbeddedResource Include="../lib/mono/netstandard.dll" LogicalName="Terraria.Libraries.Mono.netstandard.dll" WithCulture="false" />
     <EmbeddedResource Include="IsaClient.Assets/Shaders/*.xnb" LogicalName="IsaClient.Shaders.%(Filename)%(Extension)" WithCulture="false" />

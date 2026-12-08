@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
-using SDL3;
 using Terraria;
 
 namespace IsaClient.Core;
@@ -28,14 +27,6 @@ public sealed class FileFilter
 
 public static class Desktop
 {
-	private static SDL.SDL_ClipboardDataCallback _clipboardData;
-
-	private static SDL.SDL_ClipboardCleanupCallback _clipboardCleanup;
-
-	private static byte[] _clipboardPng;
-
-	private static IntPtr _clipboardMime;
-
 	public static IntPtr WindowHandle
 	{
 		get
@@ -47,7 +38,7 @@ public static class Desktop
 				{
 					return IntPtr.Zero;
 				}
-				return SDL.SDL_GetPointerProperty(SDL.SDL_GetWindowProperties(window), SDL.SDL_PROP_WINDOW_WIN32_HWND_POINTER, IntPtr.Zero);
+				return Engine.IsXna ? window : IsaClient.Fna.FnaBridge.WindowHwnd(window);
 			}
 			catch
 			{
@@ -186,7 +177,7 @@ public static class Desktop
 		{
 			try
 			{
-				return SDL.SDL_HasClipboardText() ? (SDL.SDL_GetClipboardText() ?? "") : "";
+				return Engine.IsXna ? WindowsClipboard.Text() : IsaClient.Fna.FnaBridge.ClipboardText;
 			}
 			catch
 			{
@@ -197,7 +188,14 @@ public static class Desktop
 		{
 			try
 			{
-				SDL.SDL_SetClipboardText(value ?? "");
+				if (Engine.IsXna)
+				{
+					WindowsClipboard.SetText(value ?? "");
+				}
+				else
+				{
+					IsaClient.Fna.FnaBridge.ClipboardText = value ?? "";
+				}
 			}
 			catch (Exception ex)
 			{
@@ -212,7 +210,7 @@ public static class Desktop
 		{
 			try
 			{
-				return SDL.SDL_HasClipboardText();
+				return Engine.IsXna ? WindowsClipboard.HasText() : IsaClient.Fna.FnaBridge.HasClipboardText;
 			}
 			catch
 			{
@@ -231,7 +229,7 @@ public static class Desktop
 				{
 					return WindowsClipboard.HasImage();
 				}
-				return SDL.SDL_HasClipboardData("image/png") || SDL.SDL_HasClipboardData("image/jpeg") || SDL.SDL_HasClipboardData("image/bmp");
+				return IsaClient.Fna.FnaBridge.HasClipboardData("image/png") || IsaClient.Fna.FnaBridge.HasClipboardData("image/jpeg") || IsaClient.Fna.FnaBridge.HasClipboardData("image/bmp");
 			}
 			catch
 			{
@@ -273,7 +271,7 @@ public static class Desktop
 		return ClipboardImage()?.ToPng();
 	}
 
-	public unsafe static void SetClipboardImage(Pixels pixels)
+	public static void SetClipboardImage(Pixels pixels)
 	{
 		try
 		{
@@ -282,45 +280,12 @@ public static class Desktop
 				WindowsClipboard.SetImage(pixels);
 				return;
 			}
-			_clipboardPng = pixels.ToPng();
-			_clipboardData ??= ProvideClipboard;
-			_clipboardCleanup ??= delegate
-			{
-			};
-			if (_clipboardMime == IntPtr.Zero)
-			{
-				byte[] mime = Encoding.ASCII.GetBytes("image/png\0");
-				IntPtr text = Marshal.AllocHGlobal(mime.Length);
-				Marshal.Copy(mime, 0, text, mime.Length);
-				_clipboardMime = Marshal.AllocHGlobal(IntPtr.Size);
-				Marshal.WriteIntPtr(_clipboardMime, text);
-			}
-			SDL.SDL_SetClipboardData(_clipboardData, _clipboardCleanup, IntPtr.Zero, _clipboardMime, (UIntPtr)1u);
+			IsaClient.Fna.FnaBridge.SetClipboardPng(pixels.ToPng());
 		}
 		catch (Exception ex)
 		{
 			ClientLog.LogException(ex);
 		}
-	}
-
-	private static IntPtr _clipboardBuffer;
-
-	private unsafe static IntPtr ProvideClipboard(IntPtr userdata, byte* mimeType, IntPtr size)
-	{
-		byte[] png = _clipboardPng;
-		if (png == null)
-		{
-			Marshal.WriteIntPtr(size, IntPtr.Zero);
-			return IntPtr.Zero;
-		}
-		if (_clipboardBuffer != IntPtr.Zero)
-		{
-			Marshal.FreeHGlobal(_clipboardBuffer);
-		}
-		_clipboardBuffer = Marshal.AllocHGlobal(png.Length);
-		Marshal.Copy(png, 0, _clipboardBuffer, png.Length);
-		Marshal.WriteIntPtr(size, (IntPtr)png.Length);
-		return _clipboardBuffer;
 	}
 
 	public static string[] ClipboardFiles()
@@ -365,25 +330,7 @@ public static class Desktop
 
 	private static byte[] ClipboardData(string mime)
 	{
-		if (!SDL.SDL_HasClipboardData(mime))
-		{
-			return null;
-		}
-		IntPtr data = SDL.SDL_GetClipboardData(mime, out UIntPtr size);
-		if (data == IntPtr.Zero)
-		{
-			return null;
-		}
-		try
-		{
-			byte[] bytes = new byte[(int)(ulong)size];
-			Marshal.Copy(data, bytes, 0, bytes.Length);
-			return bytes;
-		}
-		finally
-		{
-			SDL.SDL_free(data);
-		}
+		return IsaClient.Fna.FnaBridge.ClipboardData(mime);
 	}
 }
 
@@ -465,6 +412,32 @@ internal static class WindowsClipboard
 			throw error;
 		}
 		return result;
+	}
+
+	public static string Text()
+	{
+		return Sta(() => System.Windows.Forms.Clipboard.ContainsText() ? System.Windows.Forms.Clipboard.GetText() : "");
+	}
+
+	public static bool HasText()
+	{
+		return Sta(() => System.Windows.Forms.Clipboard.ContainsText());
+	}
+
+	public static void SetText(string text)
+	{
+		Sta(delegate
+		{
+			if (text.Length == 0)
+			{
+				System.Windows.Forms.Clipboard.Clear();
+			}
+			else
+			{
+				System.Windows.Forms.Clipboard.SetText(text);
+			}
+			return true;
+		});
 	}
 
 	public static bool HasImage()

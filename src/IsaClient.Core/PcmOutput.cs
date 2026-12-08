@@ -49,6 +49,7 @@ public sealed class PcmOutput : IDisposable
 			{
 				return (long)(samples - _samplesAtReset);
 			}
+			Refresh();
 			return _playedBase;
 		}
 	}
@@ -63,6 +64,10 @@ public sealed class PcmOutput : IDisposable
 		Buffer.BlockCopy(samples, 0, bytes, 0, bytes.Length);
 		_instance.SubmitBuffer(bytes);
 		_submittedFrames += count / Channels;
+		lock (_frames)
+		{
+			_frames.Enqueue(count / Channels);
+		}
 		_queued++;
 		if (_instance.State == SoundState.Stopped)
 		{
@@ -92,6 +97,10 @@ public sealed class PcmOutput : IDisposable
 		_submittedFrames = 0;
 		_playedBase = 0;
 		_queued = 0;
+		lock (_frames)
+		{
+			_frames.Clear();
+		}
 		_samplesAtReset = TryState(out ulong samples, out _) ? samples : 0;
 	}
 
@@ -101,9 +110,17 @@ public sealed class PcmOutput : IDisposable
 		{
 			_queued = buffers;
 		}
-		else if (_instance.State != SoundState.Playing)
+		else
 		{
-			_queued = _instance.PendingBufferCount;
+			int pending = _instance.PendingBufferCount;
+			lock (_frames)
+			{
+				while (_frames.Count > pending)
+				{
+					_playedBase += _frames.Dequeue();
+				}
+			}
+			_queued = pending;
 		}
 	}
 
@@ -113,15 +130,16 @@ public sealed class PcmOutput : IDisposable
 		buffers = 0;
 		try
 		{
+			if (Engine.IsXna || HandleField == null)
+			{
+				return false;
+			}
 			IntPtr handle = (IntPtr)HandleField.GetValue(_instance);
 			if (handle == IntPtr.Zero)
 			{
 				return false;
 			}
-			FAudio.FAudioSourceVoice_GetState(handle, out FAudio.FAudioVoiceState state, 0u);
-			samples = state.SamplesPlayed;
-			buffers = (int)state.BuffersQueued;
-			return true;
+			return IsaClient.Fna.FnaBridge.VoiceState(handle, out samples, out buffers);
 		}
 		catch
 		{

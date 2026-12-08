@@ -487,7 +487,7 @@ public static class PluginLoader
 		{
 			if (bytes != null)
 			{
-				bytes = IsaClient.Core.XnaRetarget.Patch(bytes);
+				bytes = IsaClient.Core.Engine.IsXna ? bytes : IsaClient.Core.XnaRetarget.Patch(bytes);
 			}
 			Assembly assembly = (bytes == null) ? entry.Assembly : ((symbols != null) ? Assembly.Load(bytes, symbols) : Assembly.Load(bytes));
 			// Set now: plugins that need this one find it while its types are read.
@@ -652,7 +652,7 @@ public static class PluginLoader
 					string path = Path.Combine(folder, name + ".dll");
 					if (File.Exists(path))
 					{
-						Assembly assembly = Assembly.Load(IsaClient.Core.XnaRetarget.Patch(File.ReadAllBytes(path)));
+						Assembly assembly = Assembly.Load(IsaClient.Core.Engine.IsXna ? File.ReadAllBytes(path) : IsaClient.Core.XnaRetarget.Patch(File.ReadAllBytes(path)));
 						loaded[name] = assembly;
 						return assembly;
 					}

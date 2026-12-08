@@ -114,16 +114,17 @@
  		if (monoArgs)
  		{
  			args = Utils.ConvertMonoArgsToDotNet(args);
-@@ -186,6 +220,8 @@
+@@ -186,6 +220,9 @@
  		LogFNANativeLibVersions();
  		LaunchParameters = Utils.ParseArguements(args);
  		SavePath = (LaunchParameters.ContainsKey("-savedirectory") ? LaunchParameters["-savedirectory"] : Platform.Get<IPathService>().GetStoragePath("Terraria"));
 +		// IsaClient: "Sharp Display" must be set before the window exists.
 +		IsaClient.Core.DisplayScaling.ApplyAtStart(SavePath);
++		IsaClient.Core.GraphicsBackend.ApplyAtStart(SavePath);
  		ThreadPool.SetMinThreads(8, 8);
  		InitializeConsoleOutput();
  		SetupLogging();
-@@ -237,6 +273,10 @@
+@@ -237,7 +274,15 @@
  		}
  		catch (Exception e)
  		{
@@ -132,9 +133,14 @@
 +				IsaClient.Feedback.FeedbackReports.OnCrash(e, "Main Thread");
 +			}
  			DisplayException(e);
++		}
++		finally
++		{
++			IsaClient.Rendering.DrawRecovery.UnbindForExit();
  		}
  	}
-@@ -270,7 +310,13 @@
+ 
+@@ -270,7 +315,13 @@
  			{
  				Console.WriteLine(Language.GetTextValue("Error.ServerCrash"), DateTime.Now, text);
  			}

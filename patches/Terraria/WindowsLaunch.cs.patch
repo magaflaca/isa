@@ -1,11 +1,12 @@
 --- a/Terraria/WindowsLaunch.cs
 +++ b/Terraria/WindowsLaunch.cs
-@@ -57,43 +57,113 @@
+@@ -57,43 +57,128 @@
  	[STAThread]
  	private static void Main(string[] args)
  	{
 +		// Each embedded library is loaded once: plugins asking for ImGui.NET (or Newtonsoft...) get the same copy as the
 +		// client, so their types match. Plugins built against Terraria get this executable whatever its file name.
++		IsaClient.Core.Engine.Decide(args);
 +		var loaded = new System.Collections.Generic.Dictionary<string, Assembly>(StringComparer.OrdinalIgnoreCase);
  		AppDomain.CurrentDomain.AssemblyResolve += delegate(object sender, ResolveEventArgs sargs)
  		{
@@ -23,6 +24,11 @@
 -			byte[] array = new byte[stream.Length];
 -			stream.Read(array, 0, array.Length);
 -			return Assembly.Load(array);
++			if (IsaClient.Core.Engine.IsXna && name.StartsWith("Microsoft.Xna.Framework", StringComparison.OrdinalIgnoreCase) && !name.EndsWith(".resources", StringComparison.OrdinalIgnoreCase))
++			{
++				byte[] token = requested.GetPublicKeyToken();
++				return (token != null && token.Length != 0) ? null : Assembly.Load(name + IsaClient.Core.Engine.XnaAssemblySuffix);
++			}
 +			if (name.StartsWith("Microsoft.Xna.Framework", StringComparison.OrdinalIgnoreCase) && !name.EndsWith(".resources", StringComparison.OrdinalIgnoreCase))
 +			{
 +				name = "FNA";
@@ -40,7 +46,7 @@
 +					}
 +					return cached;
 +				}
-+				string text = FindLibrary(name + ".dll");
++				string text = FindLibrary(name + (IsaClient.Core.Engine.IsXna && (string.Equals(name, "FNA", StringComparison.OrdinalIgnoreCase) || string.Equals(name, "ReLogic", StringComparison.OrdinalIgnoreCase)) ? "Xna.dll" : ".dll"));
 +				if (text == null)
 +				{
 +					return (Assembly)null;
@@ -90,6 +96,15 @@
 +
 +	private static void Start(string[] args)
 +	{
++		if (IsaClient.Core.Engine.IsXna)
++		{
++			Program.IsXna = true;
++			Program.IsFna = false;
++			IsaClient.Core.NativeLibs.Load("SDL3", "SDL3.dll");
++			IsaClient.Core.NativeLibs.Load("FNA3D", "FNA3D.dll");
++			Program.LaunchGame(args, monoArgs: false);
++			return;
++		}
 +		IsaClient.Core.ClientPlatform.Install();
 +		if (IsaClient.Core.HostOS.IsWindows)
 +		{

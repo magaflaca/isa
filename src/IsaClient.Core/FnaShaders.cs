@@ -19,6 +19,10 @@ public sealed class FnaShaders : IContentSource
 
 	public bool HasAsset(string assetName)
 	{
+		if (Engine.IsXna)
+		{
+			return false;
+		}
 		string name = Clean(assetName);
 		return !_rejected.Contains(name) && Array.IndexOf(Names, name) >= 0;
 	}
@@ -26,6 +30,10 @@ public sealed class FnaShaders : IContentSource
 	public List<string> GetAllAssetsStartingWith(string assetNameStart)
 	{
 		List<string> list = new List<string>();
+		if (Engine.IsXna)
+		{
+			return list;
+		}
 		string start = Clean(assetNameStart);
 		foreach (string name in Names)
 		{

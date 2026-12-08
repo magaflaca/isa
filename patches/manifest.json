@@ -5,6 +5,7 @@
   "decompiler_version": "10.1.1.8388",
   "added": [
     "NuGet.offline.config",
+    "Terraria.Libraries.ReLogic.ReLogicXna.dll",
     "Terraria.Libraries.Steamworks.NET.Linux.Steamworks.NET.dll",
     "Terraria.Libraries.Steamworks.NET.OSX.Steamworks.NET.dll"
   ],

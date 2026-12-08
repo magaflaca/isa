@@ -15,9 +15,9 @@ public static class DrawRecovery
 
 	private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
-	private static readonly FieldInfo SpriteBatchBegun = typeof(SpriteBatch).GetField("inBeginEndPair", Private);
+	private static readonly FieldInfo SpriteBatchBegun = typeof(SpriteBatch).GetField("inBeginEndPair", Private) ?? typeof(SpriteBatch).GetField("beginCalled", Private);
 
-	private static readonly FieldInfo SpriteBatchQueued = typeof(SpriteBatch).GetField("spriteQueueCount", Private);
+	private static readonly FieldInfo SpriteBatchQueued = typeof(SpriteBatch).GetField("spriteQueueCount", Private) ?? typeof(SpriteBatch).GetField("numSprites", Private);
 
 	private static readonly MethodInfo ReleaseTargets = typeof(Main).GetMethod("ReleaseTargets", Private);
 
@@ -31,7 +31,7 @@ public static class DrawRecovery
 
 	public static bool Recover(Exception ex)
 	{
-		if (!IsReleasedResource(ex))
+		if (IsFatal(ex))
 		{
 			return false;
 		}
@@ -43,7 +43,12 @@ public static class DrawRecovery
 		{
 			return false;
 		}
-		if ((DateTime.Now - _lastLogged).TotalSeconds > 30.0)
+		if (!IsReleasedResource(ex))
+		{
+			ClientLog.LogOnce(ex);
+			GraphicsBackend.NoteFailure(ex);
+		}
+		else if ((DateTime.Now - _lastLogged).TotalSeconds > 30.0)
 		{
 			_lastLogged = DateTime.Now;
 			ClientLog.LogException(ex);
@@ -68,12 +73,28 @@ public static class DrawRecovery
 		return true;
 	}
 
+	public static void UnbindForExit()
+	{
+		try
+		{
+			Main.instance?.GraphicsDevice?.SetRenderTarget(null);
+		}
+		catch (Exception)
+		{
+		}
+	}
+
 	public static void FrameDrawn()
 	{
 		if (Failing.IsRunning)
 		{
 			Failing.Reset();
 		}
+	}
+
+	private static bool IsFatal(Exception ex)
+	{
+		return ex is OutOfMemoryException || ex is StackOverflowException || ex is System.Threading.ThreadAbortException || ex is AccessViolationException;
 	}
 
 	private static bool IsReleasedResource(Exception ex)

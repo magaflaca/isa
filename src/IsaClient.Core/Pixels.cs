@@ -86,7 +86,7 @@ public sealed class Pixels
 
 	private static Pixels Load(Stream stream)
 	{
-		IntPtr native = FNA3D.ReadImageStream(stream, out int width, out int height, out int len);
+		IntPtr native = ImageCodec.Read(stream, out int width, out int height, out int len);
 		if (native == IntPtr.Zero || width <= 0 || height <= 0)
 		{
 			throw new InvalidDataException("Not a picture");
@@ -99,7 +99,7 @@ public sealed class Pixels
 		}
 		finally
 		{
-			FNA3D.FNA3D_Image_Free(native);
+			ImageCodec.FNA3D_Image_Free(native);
 		}
 	}
 
@@ -221,7 +221,7 @@ public sealed class Pixels
 		GCHandle handle = GCHandle.Alloc(Data, GCHandleType.Pinned);
 		try
 		{
-			FNA3D.WritePNGStream(stream, Width, Height, Width, Height, handle.AddrOfPinnedObject());
+			ImageCodec.WritePng(stream, Width, Height, handle.AddrOfPinnedObject());
 		}
 		finally
 		{
@@ -247,7 +247,7 @@ public sealed class Pixels
 		GCHandle handle = GCHandle.Alloc(flat.Data, GCHandleType.Pinned);
 		try
 		{
-			FNA3D.WriteJPGStream(stream, Width, Height, Width, Height, handle.AddrOfPinnedObject(), Math.Max(1, Math.Min(100, quality)));
+			ImageCodec.WriteJpg(stream, Width, Height, handle.AddrOfPinnedObject(), Math.Max(1, Math.Min(100, quality)));
 		}
 		finally
 		{

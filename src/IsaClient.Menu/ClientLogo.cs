@@ -74,26 +74,42 @@ public static class ClientLogo
 				stream.CopyTo(memory);
 				ico = memory.ToArray();
 			}
-			Pixels icon = Pixels.FromIcon(ico, HostOS.IsMac ? 256 : 64);
-			GCHandle pinned = GCHandle.Alloc(icon.Data, GCHandleType.Pinned);
-			try
+			if (Engine.IsXna)
 			{
-				IntPtr surface = SDL3.SDL.SDL_CreateSurfaceFrom(icon.Width, icon.Height, SDL3.SDL.SDL_PixelFormat.SDL_PIXELFORMAT_ABGR8888, pinned.AddrOfPinnedObject(), icon.Width * 4);
-				if (surface != IntPtr.Zero)
-				{
-					SDL3.SDL.SDL_SetWindowIcon(window, surface);
-					SDL3.SDL.SDL_DestroySurface(surface);
-				}
+				XnaWindowIcon(window, ico);
+				return;
 			}
-			finally
-			{
-				pinned.Free();
-			}
+			IsaClient.Fna.FnaBridge.SetWindowIcon(window, Pixels.FromIcon(ico, HostOS.IsMac ? 256 : 64));
 		}
 		catch (Exception ex)
 		{
 			ClientLog.LogException(ex);
 		}
+	}
+
+	private static System.Drawing.Icon _iconBig;
+
+	private static System.Drawing.Icon _iconSmall;
+
+	[DllImport("user32.dll", CharSet = CharSet.Auto)]
+	private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+	private static void XnaWindowIcon(IntPtr window, byte[] ico)
+	{
+		System.Drawing.Icon big;
+		System.Drawing.Icon small;
+		using (MemoryStream stream = new MemoryStream(ico))
+		using (System.Drawing.Icon all = new System.Drawing.Icon(stream))
+		{
+			big = new System.Drawing.Icon(all, 48, 48);
+			small = new System.Drawing.Icon(all, 16, 16);
+		}
+		SendMessage(window, 128, (IntPtr)1, big.Handle);
+		SendMessage(window, 128, IntPtr.Zero, small.Handle);
+		_iconBig?.Dispose();
+		_iconSmall?.Dispose();
+		_iconBig = big;
+		_iconSmall = small;
 	}
 
 	private static bool EnsureLoaded()

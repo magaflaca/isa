@@ -196,7 +196,7 @@ public static class DevToolsInstaller
 				{
 					return null;
 				}
-				Assembly assembly = Assembly.LoadFrom(path);
+				Assembly assembly = Assembly.Load(File.ReadAllBytes(path));
 				loaded[name.Name] = assembly;
 				return assembly;
 			}

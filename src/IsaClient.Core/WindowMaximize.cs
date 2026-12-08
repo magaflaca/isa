@@ -26,7 +26,7 @@ public static class WindowMaximize
 		}
 		try
 		{
-			SDL3.SDL.SDL_MaximizeWindow(Main.instance.Window.Handle);
+			IsaClient.Fna.FnaBridge.Maximize(Main.instance.Window.Handle);
 		}
 		catch (Exception ex)
 		{

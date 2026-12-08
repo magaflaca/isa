@@ -24,11 +24,31 @@ public static class FileDrop
 			return;
 		}
 		_dropTargetRegistered = true;
+		if (Engine.IsXna)
+		{
+			XnaDropTarget();
+		}
+	}
+
+	private static void XnaDropTarget()
+	{
 		try
 		{
-			_watch = Watch();
-			SDL3.SDL.SDL_SetEventEnabled((uint)SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_FILE, true);
-			SDL3.SDL.SDL_AddEventWatch(_watch, IntPtr.Zero);
+			if (System.Windows.Forms.Control.FromHandle(Main.instance.Window.Handle) is System.Windows.Forms.Form form)
+			{
+				form.AllowDrop = true;
+				form.DragEnter += delegate(object sender, System.Windows.Forms.DragEventArgs e)
+				{
+					e.Effect = e.Data.GetDataPresent(System.Windows.Forms.DataFormats.FileDrop) ? System.Windows.Forms.DragDropEffects.Copy : System.Windows.Forms.DragDropEffects.None;
+				};
+				form.DragDrop += delegate(object sender, System.Windows.Forms.DragEventArgs e)
+				{
+					if (e.Data.GetData(System.Windows.Forms.DataFormats.FileDrop) is string[] files && files.Length != 0)
+					{
+						Dropped(files);
+					}
+				};
+			}
 		}
 		catch (Exception ex)
 		{
@@ -36,69 +56,15 @@ public static class FileDrop
 		}
 	}
 
-	private static SDL3.SDL.SDL_EventFilter _watch;
-
-	private unsafe static SDL3.SDL.SDL_EventFilter Watch()
+	public static void Dropped(string[] files)
 	{
-		return OnSdlEvent;
+		Main.QueueMainThreadAction(delegate
+		{
+			Open(files);
+		});
 	}
 
-	private static readonly System.Collections.Generic.List<string> _dropped = new System.Collections.Generic.List<string>();
-
-	private unsafe static bool OnSdlEvent(IntPtr userdata, SDL3.SDL.SDL_Event* evt)
-	{
-		try
-		{
-			SDL3.SDL.SDL_EventType type = (SDL3.SDL.SDL_EventType)evt->type;
-			if (type == SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_BEGIN)
-			{
-				lock (_dropped)
-				{
-					_dropped.Clear();
-				}
-			}
-			else if (type == SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_FILE && evt->drop.data != null)
-			{
-				string path = Utf8(evt->drop.data);
-				lock (_dropped)
-				{
-					_dropped.Add(path);
-				}
-			}
-			else if (type == SDL3.SDL.SDL_EventType.SDL_EVENT_DROP_COMPLETE)
-			{
-				string[] files;
-				lock (_dropped)
-				{
-					files = _dropped.ToArray();
-					_dropped.Clear();
-				}
-				if (files.Length != 0)
-				{
-					Main.QueueMainThreadAction(delegate
-					{
-						Dropped(files);
-					});
-				}
-			}
-		}
-		catch
-		{
-		}
-		return true;
-	}
-
-	private unsafe static string Utf8(byte* text)
-	{
-		int length = 0;
-		while (text[length] != 0)
-		{
-			length++;
-		}
-		return System.Text.Encoding.UTF8.GetString(text, length);
-	}
-
-	private static void Dropped(string[] files)
+	private static void Open(string[] files)
 	{
 		string file = files[0];
 		string[] psp = files.Where(IsPspFile).ToArray();

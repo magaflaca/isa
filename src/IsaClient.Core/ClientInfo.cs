@@ -11,7 +11,7 @@ public static class ClientInfo
 	public const string Version = "1.6.5";
 
 	/// <summary>Bug-fix builds of the same version: 1 publishes "1.3.9+hotfix.1". 0 = the release itself.</summary>
-	public const int Hotfix = 0;
+	public const int Hotfix = 1;
 
 	public static string FullVersion => FormatVersion(Version, Hotfix);
 

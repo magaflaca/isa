@@ -1158,12 +1158,15 @@ public static class BreakoutArt
 			{
 				return;
 			}
-			foreach (Ball b in _balls)
+			if (_fire > 0.0)
 			{
-				Vector2 c = new Vector2((float)((_field.X + b.X) * 16.0), (float)((_field.Y + b.Y) * 16.0)) - Main.screenPosition;
-				Color glow = (_fire > 0.0) ? new Color(255, 140, 60) : new Color(200, 230, 255);
-				GameArt.Disc(sb, c, 54f, 54f, glow * 0.22f);
-				GameArt.Disc(sb, c, 26f, 26f, glow * 0.35f);
+				foreach (Ball b in _balls)
+				{
+					Vector2 c = new Vector2((float)((_field.X + b.X) * 16.0), (float)((_field.Y + b.Y) * 16.0)) - Main.screenPosition;
+					Color glow = new Color(255, 140, 60);
+					GameArt.Disc(sb, c, 54f, 54f, glow * 0.22f);
+					GameArt.Disc(sb, c, 26f, 26f, glow * 0.35f);
+				}
 			}
 			foreach (Prize p in _prizes)
 			{
