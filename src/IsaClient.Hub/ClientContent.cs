@@ -311,6 +311,8 @@ internal static class ClientContent
 		b.Section("multiplayer", "Multiplayer", "Players, chat, servers and anti-lag", HubIcon.Texture("Images/UI/PVP_0", new Rectangle(40, 2, 32, 32)), new Color(120, 230, 210));
 		b.Page("Players", HubIcon.Texture("Images/UI/PVP_0", new Rectangle(40, 40, 32, 32))).Custom = HubPlayers.Draw;
 		b.Find("Players", "Everyone on the server: look, inventory, teleport to them.", "players list inventory teleport spectate");
+		b.Page("Mentions", HubIcon.Item(I.Bell)).Custom = HubMentions.Draw;
+		b.Find("Mentions", "A sound, a banner and a blinking taskbar when someone writes your name in the chat, even with the game minimized or muted.", "mention ping name notify notification alert sound tone ding mencion aviso nombre");
 		b.Page("Online", HubIcon.Item(I.Megaphone));
 		b.Group("Awareness", HubIcon.Item(I.Radar), "Know who is around and what the server does");
 		b.Row("Player List", "Player List Overlay", "A list of connected players on screen (I = IsaClient, Z = zMod).", I.Radar, "players list overlay", ".playerlist", cheat: false);
@@ -677,6 +679,7 @@ internal static class ClientContent
 		report.Keywords = "bug report suggest suggestion idea feedback crash problem error";
 		report.Command = ".report";
 		report.Cheat = false;
+		Flag(b, "devmail", "Messages from the Developers", "Answers to your bug reports and ideas, shown once when the game opens, sometimes with pictures. Off: the game never asks for them.", I.Sign, () => IsaClient.Feedback.Mailbox.Enabled, IsaClient.Feedback.Mailbox.Set);
 		Flag(b, "welcome", "Welcome Message", "The IsaClient message when you join a world.", I.Sign, () => !ClientLifecycle.HideWelcomeMessage, v => ClientLifecycle.HideWelcomeMessage = !v, saveClient: true);
 		HubFeature color = b.Native("textcolor", "Client Text Color", "The color of IsaClient's messages in the chat.", HubIcon.Item(I.RainbowDye), FeatureKind.Color);
 		color.GetValue = () => (ClientChat.TextColor ?? "").Length == 0 ? "[c/" + Hex(ClientChat.AccentColor) + ":Default]" : ColorName(ClientChat.AccentColor);

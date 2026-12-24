@@ -15,19 +15,23 @@
  			NetPacket packet = NetTextModule.SerializeClientMessage(message);
  			NetManager.Instance.SendToServer(packet);
  		}
-@@ -80,7 +85,10 @@
+@@ -80,7 +85,14 @@
  
  	public static void DisplayMessage(NetworkText text, Color color, byte messageAuthor)
  	{
 -		string text2 = text.ToString();
 +		string text2 = IsaClient.Core.ChatText.Plain(text.ToString());
 +		IsaClient.Assistant.AiAssistant.OnChatMessage(text2, messageAuthor);
++		if (IsaClient.Community.MentionAlerts.Check(text2, messageAuthor))
++		{
++			color = IsaClient.Community.MentionAlerts.HighlightColor;
++		}
 +		IsaClient.MultiClient.MultiClientManager.NoteGameChat(text2);
 +		string received = text2;
  		if (messageAuthor < byte.MaxValue)
  		{
  			Main.player[messageAuthor].chatOverhead.NewMessage(text2, Main.PlayerOverheadChatMessageDisplayTime);
-@@ -93,7 +101,15 @@
+@@ -93,7 +105,15 @@
  		}
  		else
  		{

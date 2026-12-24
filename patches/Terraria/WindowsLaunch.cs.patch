@@ -1,11 +1,12 @@
 --- a/Terraria/WindowsLaunch.cs
 +++ b/Terraria/WindowsLaunch.cs
-@@ -57,43 +57,128 @@
+@@ -57,43 +57,129 @@
  	[STAThread]
  	private static void Main(string[] args)
  	{
 +		// Each embedded library is loaded once: plugins asking for ImGui.NET (or Newtonsoft...) get the same copy as the
 +		// client, so their types match. Plugins built against Terraria get this executable whatever its file name.
++		IsaClient.Core.StaleLibraries.MoveAside();
 +		IsaClient.Core.Engine.Decide(args);
 +		var loaded = new System.Collections.Generic.Dictionary<string, Assembly>(StringComparer.OrdinalIgnoreCase);
  		AppDomain.CurrentDomain.AssemblyResolve += delegate(object sender, ResolveEventArgs sargs)

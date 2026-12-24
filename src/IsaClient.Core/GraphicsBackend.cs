@@ -129,7 +129,7 @@ public static class GraphicsBackend
 		IsaClient.Fna.FnaBridge.HookLogger(Remember);
 	}
 
-	private static void Remember(string level, string msg)
+	public static void Remember(string level, string msg)
 	{
 		if (string.IsNullOrEmpty(msg))
 		{

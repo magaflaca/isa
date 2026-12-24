@@ -1,0 +1,10 @@
+--- a/Terraria.Map/WorldMap.cs
++++ b/Terraria.Map/WorldMap.cs
+@@ -208,7 +208,6 @@
+ 				{
+ 					MapHelper.LoadMapVersion2(binaryReader, num);
+ 				}
+-				ClearEdges();
+ 				Main.clearMap = true;
+ 				Main.loadMap = true;
+ 				Main.loadMapLock = true;

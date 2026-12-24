@@ -20,6 +20,11 @@ public static class FnaBridge
 		return SDL.SDL_GetPointerProperty(SDL.SDL_GetWindowProperties(window), SDL.SDL_PROP_WINDOW_WIN32_HWND_POINTER, IntPtr.Zero);
 	}
 
+	public static void Flash(IntPtr window)
+	{
+		SDL.SDL_FlashWindow(window, SDL.SDL_FlashOperation.SDL_FLASH_UNTIL_FOCUSED);
+	}
+
 	public static void Maximize(IntPtr window)
 	{
 		SDL.SDL_MaximizeWindow(window);

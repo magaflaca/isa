@@ -1,0 +1,17 @@
+--- a/Terraria.GameContent.Creative/SortingSteps.cs
++++ b/Terraria.GameContent.Creative/SortingSteps.cs
+@@ -124,8 +124,12 @@
+ 
+ 		public override int Compare(Item x, Item y)
+ 		{
+-			ContentSamples.CreativeHelper.ItemGroupAndOrderInGroup itemGroupAndOrderInGroup = ContentSamples.ItemCreativeSortingId[x.type];
+-			ContentSamples.CreativeHelper.ItemGroupAndOrderInGroup itemGroupAndOrderInGroup2 = ContentSamples.ItemCreativeSortingId[y.type];
++			bool hasX = ContentSamples.ItemCreativeSortingId.TryGetValue(x.type, out ContentSamples.CreativeHelper.ItemGroupAndOrderInGroup itemGroupAndOrderInGroup);
++			bool hasY = ContentSamples.ItemCreativeSortingId.TryGetValue(y.type, out ContentSamples.CreativeHelper.ItemGroupAndOrderInGroup itemGroupAndOrderInGroup2);
++			if (!hasX || !hasY)
++			{
++				return (hasX == hasY) ? x.type.CompareTo(y.type) : (hasX ? -1 : 1);
++			}
+ 			int num = itemGroupAndOrderInGroup.Group.CompareTo(itemGroupAndOrderInGroup2.Group);
+ 			if (num == 0)
+ 			{

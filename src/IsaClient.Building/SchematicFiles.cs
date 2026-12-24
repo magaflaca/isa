@@ -477,9 +477,30 @@ public static class SchematicFiles
 		return legacyTile;
 	}
 
+	public const long MaxSchematicTiles = 4000000L;
+
 	public static List<TileCopy> LoadAllTileData(BinaryReader r, int maxX, int maxY, string schematicName, int schematicVersion = 279)
 	{
-		List<TileCopy> list = new List<TileCopy>();
+		long total = (long)maxX * maxY;
+		if (maxX <= 0 || maxY <= 0 || total > MaxSchematicTiles)
+		{
+			ClientChat.Error($"{schematicName} is too big to open ({maxX} x {maxY} tiles). The most this client can hold is about {MaxSchematicTiles / 1000000} million tiles, like 2000 x 2000.");
+			Selection.SchematicSizeX = 0;
+			Selection.SchematicSizeY = 0;
+			return new List<TileCopy>();
+		}
+		List<TileCopy> list;
+		try
+		{
+			list = new List<TileCopy>((int)total);
+		}
+		catch (OutOfMemoryException)
+		{
+			ClientChat.Error($"Not enough memory to open {schematicName} ({maxX} x {maxY} tiles). Close other things or use a smaller schematic.");
+			Selection.SchematicSizeX = 0;
+			Selection.SchematicSizeY = 0;
+			return new List<TileCopy>();
+		}
 		int compression = 0;
 		Selection.SchematicSizeX = maxX;
 		Selection.SchematicSizeY = maxY;
@@ -502,6 +523,15 @@ public static class SchematicFiles
 						}
 						break;
 					}
+				}
+				catch (OutOfMemoryException)
+				{
+					list.Clear();
+					list.TrimExcess();
+					Selection.SchematicSizeX = 0;
+					Selection.SchematicSizeY = 0;
+					ClientChat.Error($"Not enough memory to open {schematicName} ({maxX} x {maxY} tiles). Close other things or use a smaller schematic.");
+					return list;
 				}
 				catch (Exception ex)
 				{

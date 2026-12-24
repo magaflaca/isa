@@ -24,6 +24,20 @@ public static class StartupHelp
 				return false;
 			}
 			string folder = AppDomain.CurrentDomain.BaseDirectory;
+			string[] args = Environment.GetCommandLineArgs();
+			string[] rest = new string[Math.Max(0, args.Length - 1)];
+			Array.Copy(args, 1, rest, 0, rest.Length);
+			try
+			{
+				if (SteamPoster.Show(GameFolder.HasSteamApi(folder), rest))
+				{
+					return true;
+				}
+			}
+			catch (Exception ex)
+			{
+				ClientLog.LogException(ex);
+			}
 			Terraria.Utilities.MessageBox.Show(SteamText(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) + Environment.NewLine + Environment.NewLine + folder, "IsaClient", Terraria.Utilities.MessageBoxButtons.OK, Terraria.Utilities.MessageBoxIcon.Warning);
 			return true;
 		}
@@ -33,12 +47,12 @@ public static class StartupHelp
 		}
 	}
 
-	public static bool RelocateIfOutside(string[] args)
+	public static bool RelocateIfOutside(string[] args, bool force = false)
 	{
 		try
 		{
 			string here = AppDomain.CurrentDomain.BaseDirectory;
-			if (!HostOS.IsWindows || IsTerrariaFolder(here) || GameFolder.HasGame(here) || HasArg(args, "-server") || HasArg(args, "-isahere"))
+			if (!HostOS.IsWindows || (!force && (IsTerrariaFolder(here) || GameFolder.HasGame(here) || HasArg(args, "-isahere"))) || HasArg(args, "-server"))
 			{
 				return false;
 			}

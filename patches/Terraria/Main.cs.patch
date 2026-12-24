@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68235 @@
+@@ -1,67846 +1,68246 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -74541,7 +74541,14 @@
 +			{
 +				_cachedTitle = Lang.GetRandomGameTitle();
 +			}
-+			Platform.Get<IWindowService>().SetUnicodeTitle(base.Window, _cachedTitle);
++			try
++			{
++				Platform.Get<IWindowService>().SetUnicodeTitle(base.Window, _cachedTitle);
++			}
++			catch (Exception ex) when (ex is MissingMethodException || ex is TypeLoadException || ex is NotSupportedException)
++			{
++				base.Window.Title = _cachedTitle;
++			}
 +			if (rand.Next(200) == 0)
 +			{
 +				boulderLogo = true;
@@ -113926,6 +113933,7 @@
 +				new LegacyGameInterfaceLayer("IsaClient: Session Switch", delegate
 +				{
 +					IsaClient.MultiClient.Possession.Draw(spriteBatch);
++					IsaClient.Community.MentionAlerts.Draw(spriteBatch);
 +					IsaClient.Menu.HudButtons.DrawInGame(spriteBatch);
 +					IsaClient.Music.MusicPlayerWindow.Draw(spriteBatch);
 +					IsaClient.Menu.PlayerFileDropDialog.Draw(spriteBatch);
@@ -117333,6 +117341,7 @@
 +		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Rasterizer, null, UIScaleMatrix);
 +		Updater.BeginMenuFrame();
 +		IsaClient.Feedback.Polls.BeginMenuFrame();
++		IsaClient.Feedback.Mailbox.BeginMenuFrame();
 +		IsaClient.Music.MusicPlayerWindow.BeforeInterface();
 +		IsaClient.Menu.PlayerFileDropDialog.BeforeInterface();
 +		if (!IsEngineLoaded)
@@ -121069,6 +121078,7 @@
 +		MainMenuOverlay.Draw(spriteBatch);
 +		Updater.Draw(spriteBatch);
 +		IsaClient.Feedback.Polls.Draw(spriteBatch);
++		IsaClient.Feedback.Mailbox.Draw(spriteBatch);
 +		IsaClient.Menu.ProxyMenu.Draw(spriteBatch);
 +		IsaClient.Menu.BotsMenu.Draw(spriteBatch);
 +		IsaClient.Music.MusicPlayerWindow.Draw(spriteBatch);
@@ -131079,6 +131089,7 @@
 +		{
 +			_isDrawingOrUpdating = true;
 +			DetailedFPS.Begin(DetailedFPS.OperationCategory.Draw);
++			IsaClient.Rendering.GraphicsRebuild.BeforeDraw();
 +			EnsureRenderTargetContent();
 +			IsaClient.Plugins.PluginHost.BeforeGameDraw();
 +			try

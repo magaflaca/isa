@@ -48,7 +48,11 @@ public static class DrawRecovery
 			ClientLog.LogOnce(ex);
 			GraphicsBackend.NoteFailure(ex);
 		}
-		else if ((DateTime.Now - _lastLogged).TotalSeconds > 30.0)
+		else
+		{
+			GraphicsRebuild.ResourceWasReleased();
+		}
+		if (IsReleasedResource(ex) && (DateTime.Now - _lastLogged).TotalSeconds > 30.0)
 		{
 			_lastLogged = DateTime.Now;
 			ClientLog.LogException(ex);

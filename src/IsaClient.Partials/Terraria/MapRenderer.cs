@@ -21,6 +21,44 @@ public partial class MapRenderer
 
 	private static int LastTargetHeight => IsVanillaGrid ? 600 : Math.Max(600, Math.Min(textureMaxHeight, Main.maxTilesY - (numTargetsY - 1) * textureMaxHeight));
 
+	public static void ForgetReleasedTargets()
+	{
+		if (mapSectionTexture != null && mapSectionTexture.IsDisposed)
+		{
+			mapSectionTexture = null;
+		}
+		if (mapTarget == null)
+		{
+			return;
+		}
+		bool any = false;
+		for (int i = 0; i < mapTarget.GetLength(0); i++)
+		{
+			for (int j = 0; j < mapTarget.GetLength(1); j++)
+			{
+				RenderTarget2D target = mapTarget[i, j];
+				if (target != null && (target.IsDisposed || !ReferenceEquals(target.GraphicsDevice, Main.instance.GraphicsDevice)))
+				{
+					try
+					{
+						target.Dispose();
+					}
+					catch (Exception)
+					{
+					}
+					mapTarget[i, j] = null;
+					initMap[i, j] = false;
+					any = true;
+				}
+			}
+		}
+		if (any)
+		{
+			Main.refreshMap = true;
+			Main.clearMap = true;
+		}
+	}
+
 	private static void FitTargetsToWorld()
 	{
 		int tilesX = Main.maxTilesX;

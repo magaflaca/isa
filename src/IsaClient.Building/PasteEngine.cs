@@ -173,7 +173,7 @@ public class PasteEngine
 					{
 						int schematicSizeX = sourceSizeX;
 						int schematicSizeY = sourceSizeY;
-						List<TileCopy> list = new List<TileCopy>();
+						List<TileCopy> list = new List<TileCopy>(sourceTiles.Count);
 						for (int i = 0; i < sourceTiles.Count; i++)
 						{
 							TileCopy legacyTile = new TileCopy();
@@ -672,6 +672,13 @@ public class PasteEngine
 					PasteJob.Error("Cannot have more than 6 pastes running at once!");
 					Selection.PasteMode = false;
 				}
+			}
+			catch (OutOfMemoryException)
+			{
+				Selection.ConcurrentPastes--;
+				Selection.PasteMode = false;
+				PasteJob.Error("Not enough memory to paste this. Paste a smaller piece, or close other things first.");
+				GC.Collect();
 			}
 			catch (Exception ex)
 			{

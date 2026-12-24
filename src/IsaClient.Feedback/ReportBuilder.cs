@@ -23,7 +23,7 @@ internal static class ReportBuilder
 			("IsaClient ID", Safe(() => IsaClient.Identity.ClientIdentity.Text)),
 			("Where", Safe(Where)),
 			("System", Safe(SystemLine)),
-			("Graphics", Safe(() => GraphicsBackend.Summary)),
+			("Graphics", Safe(() => GraphicsBackend.Summary + (IsaClient.Rendering.GraphicsRebuild.Rebuilds > 0 ? " · device recreated " + IsaClient.Rendering.GraphicsRebuild.Rebuilds + "x" : "") + (IsaClient.Core.StaleLibraries.Summary.Length > 0 ? " · " + IsaClient.Core.StaleLibraries.Summary : ""))),
 			("Memory", Safe(() => (Process.GetCurrentProcess().WorkingSet64 >> 20) + " MB used")),
 			("Plugins", Safe(Plugins))
 		};

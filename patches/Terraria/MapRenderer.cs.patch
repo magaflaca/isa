@@ -69,7 +69,12 @@
  			List<Point16> list = changeQueues[num, num2];
  			if (list.Count >= ChangeRefreshThreshold)
  			{
-@@ -321,6 +327,7 @@
+@@ -317,10 +323,11 @@
+ 
+ 	public static void DrawToMap_Section(int secX, int secY)
+ 	{
+-		if (mapSectionTexture == null)
++		if (mapSectionTexture == null || mapSectionTexture.IsDisposed)
  		{
  			mapSectionTexture = new RenderTarget2D(GraphicsDevice, 200, 150);
  		}
