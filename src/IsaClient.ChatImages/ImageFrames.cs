@@ -22,6 +22,9 @@ internal sealed class ImageFrames : IDisposable
 
 	private Pixels _still;
 
+	/// <summary>The colors of a picture that doesn't move, to make its texture again if the graphics device changes.</summary>
+	private XnaColor[] _stillColors;
+
 	private int[] _delays;
 
 	private Texture2D _texture;
@@ -94,6 +97,7 @@ internal sealed class ImageFrames : IDisposable
 			frames._readyIndex = 0;
 			if (count <= 1)
 			{
+				frames._stillColors = frames._ready;
 				frames.ReleaseImage();
 			}
 			return frames;
@@ -128,6 +132,16 @@ internal sealed class ImageFrames : IDisposable
 		}
 		lock (_sync)
 		{
+			if (_texture != null && _texture.IsDisposed)
+			{
+				_texture = null;
+				if (!Animated && _ready == null)
+				{
+					_ready = _stillColors;
+					_readyIndex = 0;
+					_shown = -1;
+				}
+			}
 			if (_ready != null)
 			{
 				bool due = _shown < 0 || !_clock.IsRunning || _clock.ElapsedMilliseconds - _frameStart >= _delays[_shown];
@@ -211,6 +225,7 @@ internal sealed class ImageFrames : IDisposable
 		lock (_sync)
 		{
 			_ready = null;
+			_stillColors = null;
 		}
 		Texture2D texture = _texture;
 		_texture = null;

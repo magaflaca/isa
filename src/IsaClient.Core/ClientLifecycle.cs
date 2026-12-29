@@ -534,7 +534,7 @@ public static class ClientLifecycle
 		{
 			ServerDetection.OnTshockServer = true;
 		}
-		if (!Main.ServerSideCharacter && !ServerDetection.OnTshockServer && Main.netMode == 1 && ServerDetection.Probe)
+		if (!Main.ServerSideCharacter && !ServerDetection.OnTshockServer && Main.netMode == 1 && ServerDetection.Probe && !ServerDetection.SkipsThisServer())
 		{
 			ServerDetection.SendProbe();
 		}

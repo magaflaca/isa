@@ -110,8 +110,8 @@ public static class MentionAlerts
 		new Tone("menu", "Menu", "Menu_Open", I.FallenStar)
 	};
 
-	[Setting("MentionAlerts")]
-	public static bool Enabled = true;
+	[Setting("MentionAlertsOn")]
+	public static bool Enabled;
 
 	[Setting("MentionMyName")]
 	public static bool MyName = true;
@@ -131,8 +131,8 @@ public static class MentionAlerts
 	[Setting("MentionBanner")]
 	public static bool Banner = true;
 
-	[Setting("MentionHighlight")]
-	public static bool Highlight = true;
+	[Setting("MentionChatHighlight")]
+	public static bool Highlight;
 
 	[Setting("MentionOnlyAway")]
 	public static bool OnlyWhenAway;

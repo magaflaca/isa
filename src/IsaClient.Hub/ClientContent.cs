@@ -313,6 +313,8 @@ internal static class ClientContent
 		b.Find("Players", "Everyone on the server: look, inventory, teleport to them.", "players list inventory teleport spectate");
 		b.Page("Mentions", HubIcon.Item(I.Bell)).Custom = HubMentions.Draw;
 		b.Find("Mentions", "A sound, a banner and a blinking taskbar when someone writes your name in the chat, even with the game minimized or muted.", "mention ping name notify notification alert sound tone ding mencion aviso nombre");
+		b.Page("Server Check", HubIcon.Item(I.Wire)).Custom = HubServerCheck.Draw;
+		b.Find("Server Check", "The TShock check on join, and the servers where it is never done (their anti-cheat takes it as a cheat).", "tshock check probe detect server skip exclude list anticheat ignore");
 		b.Page("Online", HubIcon.Item(I.Megaphone));
 		b.Group("Awareness", HubIcon.Item(I.Radar), "Know who is around and what the server does");
 		b.Row("Player List", "Player List Overlay", "A list of connected players on screen (I = IsaClient, Z = zMod).", I.Radar, "players list overlay", ".playerlist", cheat: false);
@@ -324,7 +326,7 @@ internal static class ClientContent
 		b.Row("Notify When Server Modifies You", "Server Change Alerts", "A chat message when the server changes your player.", I.Megaphone, "server notify", cheat: false);
 		b.Row("Notify When Players Connect", "Tell Me When Players Join", "Also reveals vanished players that still send data.", I.Megaphone, "join connect vanish", cheat: false);
 		Flag(b, "join-details", "Join Details", "With Tell Me When Players Join: also what they sync (life, buffs, items, mana) and how long they took. Off: only \"is joining\".", I.Megaphone, () => IsaClient.Networking.VanishDetection.Detailed, v => IsaClient.Networking.VanishDetection.Detailed = v, saveClient: true);
-		Flag(b, "tshock-probe", "TShock Check on Join", "When you join, a test packet tells if the server runs TShock. Some anti-cheats take it as a cheat and stop taking your movement: turn it off there.", I.Megaphone, () => IsaClient.Networking.ServerDetection.Probe, v => IsaClient.Networking.ServerDetection.Probe = v, saveClient: true);
+		Flag(b, "tshock-probe", "TShock Check on Join", "When you join, a test packet tells if the server runs TShock. Some anti-cheats take it as a cheat and stop taking your movement: add those servers in Online > Server Check and they are never checked.", I.Megaphone, () => IsaClient.Networking.ServerDetection.Probe, v => IsaClient.Networking.ServerDetection.Probe = v, saveClient: true);
 
 		b.Group("Chat", HubIcon.Item(I.Sign), "A better chat box and colored messages").Preferences = true;
 		b.Row("Enhanced Chat Box", "Better Chat Box", "Multi-line chat with selection, copy and paste.", I.Sign, "chat multiline paste");

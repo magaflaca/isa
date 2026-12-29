@@ -4264,7 +4264,7 @@
 +				writer.Write((short)number2);
 +				break;
 +			case 68:
-+				writer.Write(NetDebug.RandomUUID ? Guid.NewGuid().ToString() : Main.clientUUID);
++				writer.Write(NetDebug.RandomUUID ? Guid.NewGuid().ToString() : IsaClient.MultiClient.Possession.CurrentUuid);
 +				break;
 +			case 69:
 +				Netplay.GetSectionX((int)number2);

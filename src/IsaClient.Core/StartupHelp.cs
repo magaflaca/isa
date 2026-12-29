@@ -10,7 +10,7 @@ namespace IsaClient.Core;
 
 /// <summary>
 /// Startup errors with a known cause, explained to the player in their own language (Windows' language: the game's
-/// isn't loaded yet) instead of a stack trace. The crash log and report still happen as for any crash.
+/// isn't loaded yet) instead of a stack trace. It is reported on its own (SteamMissingReport), not as a crash.
 /// </summary>
 public static class StartupHelp
 {
@@ -149,7 +149,17 @@ public static class StartupHelp
 		}
 	}
 
-	private static string FindTerrariaFolder()
+	/// <summary>Where Steam is installed (Windows' registry), null when it isn't.</summary>
+	internal static string SteamFolder()
+	{
+		List<string> steams = new List<string>();
+		AddRegistry(steams, Registry.CurrentUser, @"Software\Valve\Steam", "SteamPath");
+		AddRegistry(steams, Registry.LocalMachine, @"SOFTWARE\Valve\Steam", "InstallPath");
+		AddRegistry(steams, Registry.LocalMachine, @"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath");
+		return steams.Find(Directory.Exists);
+	}
+
+	internal static string FindTerrariaFolder()
 	{
 		List<string> steams = new List<string>();
 		AddRegistry(steams, Registry.CurrentUser, @"Software\Valve\Steam", "SteamPath");

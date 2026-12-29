@@ -242,7 +242,7 @@ internal static class HubPictureArt
 		}
 		Textures(last);
 		Texture2D shown = _showBefore ? _before : _after;
-		if (shown != null)
+		if (shown != null && !shown.IsDisposed)
 		{
 			float scale = Math.Min((float)(stage.Width - 8) / shown.Width, (float)(stage.Height - 8) / shown.Height);
 			if (scale >= 1f)

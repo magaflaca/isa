@@ -9,7 +9,29 @@
  
  	private INatureRenderer _natureRenderer = new NextNatureRenderer();
  
-@@ -7009,7 +7009,7 @@
+@@ -156,6 +156,12 @@
+ 	private TilePaintSystemV2.TileVariationkey _lastPaintLookupKey;
+ 
+ 	private Texture2D _lastPaintLookupTexture;
++
++	/// <summary>IsaClient: the graphics device was replaced and that texture went with it.</summary>
++	public void ForgetLastTexture()
++	{
++		_lastPaintLookupTexture = null;
++	}
+ 
+ 	private Vector3[] _glowPaintColorSlices = new Vector3[9]
+ 	{
+@@ -1488,7 +1494,7 @@
+ 
+ 	public Texture2D GetTileDrawTexture(TilePaintSystemV2.TileVariationkey key)
+ 	{
+-		if (_lastPaintLookupKey == key)
++		if (_lastPaintLookupKey == key && _lastPaintLookupTexture != null)
+ 		{
+ 			return _lastPaintLookupTexture;
+ 		}
+@@ -7009,7 +7015,7 @@
  				bool flag2 = _rand.Next(600) == 0;
  				if (!flag2)
  				{

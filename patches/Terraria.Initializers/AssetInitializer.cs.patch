@@ -8,3 +8,17 @@
  		AsyncAssetLoader val2 = new AsyncAssetLoader(val, 20);
  		val2.RequireTypeCreationOnTransfer(typeof(Texture2D));
  		val2.RequireTypeCreationOnTransfer(typeof(DynamicSpriteFont));
+@@ -48,6 +47,13 @@
+ 		val3.AssetValueUpdatedHandler = (AssetValueUpdated)Delegate.Combine((Delegate)(object)val3.AssetValueUpdatedHandler, (Delegate)new AssetValueUpdated(TagAsset));
+ 		services.AddService(typeof(AssetReaderCollection), val);
+ 		services.AddService(typeof(IAssetRepository), val3);
++	}
++
++	/// <summary>IsaClient: the PNG reader keeps the device it was made with; loading with the old one kills the process.</summary>
++	public static void UseNewDevice(GameServiceContainer services)
++	{
++		AssetReaderCollection readers = XnaExtensions.Get<AssetReaderCollection>((IServiceProvider)services);
++		readers?.RegisterReader((IAssetReader)new PngReader(XnaExtensions.Get<IGraphicsDeviceService>((IServiceProvider)services).GraphicsDevice), new string[1] { ".png" });
+ 	}
+ 
+ 	private static void TagAsset(IAsset asset, object value)

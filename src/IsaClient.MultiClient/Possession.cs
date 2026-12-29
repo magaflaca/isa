@@ -44,6 +44,12 @@ public static class Possession
 
 	public static string OriginalName => _originalPlayer?.name ?? Main.LocalPlayer.name;
 
+	/// <summary>The player the game speaks for: the session's while playing as it, never your own character.</summary>
+	public static Player SlotOwner => Active ? Main.player[Main.myPlayer] : Main.ActivePlayerFileData.Player;
+
+	/// <summary>The UUID that belongs to the connection the game is driving.</summary>
+	public static string CurrentUuid => (Active && !string.IsNullOrEmpty(Current.Uuid)) ? Current.Uuid : Main.clientUUID;
+
 	/// <summary>Bumped whenever the game world is rebuilt for another server; journal cursors from older epochs are void.</summary>
 	public static int WorldEpoch;
 
@@ -113,6 +119,43 @@ public static class Possession
 			return;
 		}
 		GameJournal?.Record(type, buffer, start + 1, length - 1);
+	}
+
+	/// <summary>
+	/// The server gave us a slot. While already in game that is a portal of a server network: another world behind the
+	/// same address, so what was recorded of the old one is void and the session lives in its new slot.
+	/// </summary>
+	public static void OnSlotAssigned(int slot)
+	{
+		RemoveCopies(Main.player[slot], slot);
+		if (Netplay.Connection.State < 10)
+		{
+			return;
+		}
+		GameJournal?.Clear();
+		WorldEpoch++;
+		if (Active)
+		{
+			Current.MyIndex = slot;
+		}
+	}
+
+	/// <summary>
+	/// A player object must sit in one slot only: left in two, the server's packets for the other player there (its name,
+	/// or that it left) would land on it.
+	/// </summary>
+	private static void RemoveCopies(Player player, int slot)
+	{
+		for (int i = 0; i < Main.player.Length; i++)
+		{
+			if (i != slot && ReferenceEquals(Main.player[i], player))
+			{
+				Main.player[i] = new Player
+				{
+					whoAmI = i
+				};
+			}
+		}
 	}
 
 	#endregion
@@ -206,7 +249,14 @@ public static class Possession
 		{
 			return false;
 		}
-		return port == session.Port && SameHost(host, session.Host);
+		if (port != session.Port || !SameHost(host, session.Host))
+		{
+			return false;
+		}
+		// Behind one address there can be several worlds (portals).
+		long? mine = GameJournal?.WorldKey;
+		long? theirs = session.Journal?.WorldKey;
+		return !mine.HasValue || !theirs.HasValue || mine.Value == theirs.Value;
 	}
 
 	private static readonly Dictionary<string, IPAddress[]> _dnsCache = new Dictionary<string, IPAddress[]>(StringComparer.OrdinalIgnoreCase);
@@ -316,7 +366,17 @@ public static class Possession
 				_lostReason = null;
 				_phase = Phase.None;
 				bool sameWorld = IsOnMyServer(MainSession);
-				if (MainSession != null && Swap(MainSession, currentIsDead: true))
+				bool canReturn = MainSession != null && (sameWorld || MainSession.Journal?.WorldInfo() != null);
+				if (!canReturn || !Swap(MainSession, currentIsDead: true))
+				{
+					// Not switched but still there: tried again. Nothing left to go back to: out to the menu.
+					if (!canReturn || MainSession == null || MainSession.Possessed)
+					{
+						Main.statusText = name + " " + reason;
+						Netplay.Disconnect = true;
+					}
+				}
+				else
 				{
 					if (!sameWorld)
 					{
@@ -581,6 +641,7 @@ public static class Possession
 			Main.player[newIndex] = target.CreateLocalPlayer();
 		}
 		Player me = Main.player[newIndex];
+		RemoveCopies(me, newIndex);
 		int mount = MountFor(me, target);
 		PlaceLocalPlayer(me, target, newIndex);
 		ReplayOwnState(journal, newIndex);

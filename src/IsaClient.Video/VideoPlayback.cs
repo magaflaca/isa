@@ -439,7 +439,7 @@ internal sealed partial class VideoPlayback : IDisposable
 		{
 			if (_newFrame && _front != null)
 			{
-				if (_texture == null || _texture.Width != _frontWidth || _texture.Height != _frontHeight)
+				if (_texture == null || _texture.IsDisposed || _texture.Width != _frontWidth || _texture.Height != _frontHeight)
 				{
 					_texture?.Dispose();
 					_texture = new Texture2D(device, _frontWidth, _frontHeight, mipMap: false, SurfaceFormat.Color);
@@ -448,7 +448,7 @@ internal sealed partial class VideoPlayback : IDisposable
 				_newFrame = false;
 			}
 		}
-		return _texture;
+		return (_texture == null || _texture.IsDisposed) ? null : _texture;
 	}
 
 	private void RunVideo()

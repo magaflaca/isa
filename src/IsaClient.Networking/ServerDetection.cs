@@ -50,6 +50,103 @@ public static class ServerDetection
 
 	private static readonly string[] KnownTShockServers = { "159.195.58.51" };
 
+	public static System.Collections.Generic.IEnumerable<string> BuiltInSkips => KnownTShockServers;
+
+	[Setting("TShockProbeSkip")]
+	public static string SkipServers = "";
+
+	public static System.Collections.Generic.List<string> SkipList()
+	{
+		System.Collections.Generic.List<string> list = new System.Collections.Generic.List<string>();
+		foreach (string part in (SkipServers ?? "").Split(new char[3] { '\n', ',', ';' }, StringSplitOptions.RemoveEmptyEntries))
+		{
+			string entry = NormalizeServer(part);
+			if (entry.Length > 0 && !list.Exists(e => string.Equals(e, entry, StringComparison.OrdinalIgnoreCase)))
+			{
+				list.Add(entry);
+			}
+		}
+		return list;
+	}
+
+	public static string NormalizeServer(string text)
+	{
+		string entry = (text ?? "").Trim().ToLowerInvariant();
+		if (entry.EndsWith(":7777"))
+		{
+			entry = entry.Substring(0, entry.Length - 5);
+		}
+		return entry;
+	}
+
+	public static string CurrentServer
+	{
+		get
+		{
+			if (Main.netMode != 1)
+			{
+				return "";
+			}
+			string host = string.IsNullOrWhiteSpace(Netplay.ServerIPText) ? Netplay.ServerIP?.ToString() : Netplay.ServerIPText;
+			if (string.IsNullOrWhiteSpace(host))
+			{
+				return "";
+			}
+			return NormalizeServer(host + ":" + Netplay.ListenPort);
+		}
+	}
+
+	public static bool Matches(string entry)
+	{
+		if (Main.netMode != 1)
+		{
+			return false;
+		}
+		int colon = entry.LastIndexOf(':');
+		string host = (colon > 0) ? entry.Substring(0, colon) : entry;
+		int port = 7777;
+		if (colon > 0 && !int.TryParse(entry.Substring(colon + 1), out port))
+		{
+			return false;
+		}
+		if (Netplay.ListenPort != port)
+		{
+			return false;
+		}
+		return string.Equals(host, (Netplay.ServerIPText ?? "").Trim(), StringComparison.OrdinalIgnoreCase) || string.Equals(host, Netplay.ServerIP?.ToString(), StringComparison.OrdinalIgnoreCase);
+	}
+
+	public static bool SkipsThisServer()
+	{
+		return SkipList().Exists(Matches);
+	}
+
+	public static bool AddSkip(string text)
+	{
+		string entry = NormalizeServer(text);
+		if (entry.Length == 0 || entry.IndexOf(' ') >= 0)
+		{
+			return false;
+		}
+		System.Collections.Generic.List<string> list = SkipList();
+		if (list.Exists(e => string.Equals(e, entry, StringComparison.OrdinalIgnoreCase)))
+		{
+			return false;
+		}
+		list.Add(entry);
+		SkipServers = string.Join("\n", list);
+		ClientSettings.Save();
+		return true;
+	}
+
+	public static void RemoveSkip(string entry)
+	{
+		System.Collections.Generic.List<string> list = SkipList();
+		list.RemoveAll(e => string.Equals(e, entry, StringComparison.OrdinalIgnoreCase));
+		SkipServers = string.Join("\n", list);
+		ClientSettings.Save();
+	}
+
 	public static bool KnownTShock()
 	{
 		string address = Netplay.ServerIP?.ToString();
@@ -204,6 +301,11 @@ public static class ServerDetection
 			return;
 		}
 		bool force = command.ArgumentCount > 0 && command.Parts[1].Equals("force", StringComparison.OrdinalIgnoreCase);
+		if (SkipsThisServer() && !force)
+		{
+			ClientChat.Info(IsaClient.Languages.L10n.T("This server is on your list of servers not to check (Online > Server Check). Use .detectserver force to check anyway."));
+			return;
+		}
 		if (KnownTShock() && !force)
 		{
 			ClientChat.Info(IsaClient.Languages.L10n.T("This server is known to run TShock, and its anti-cheat stops taking your movement after the check. Use .detectserver force to check anyway."));

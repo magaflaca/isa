@@ -2396,6 +2396,12 @@ public sealed class ClientSession
 	{
 		MyIndex = r.ReadByte();
 		r.ReadBoolean(); // server cheat checks
+		if (State == ClientSessionState.InGame)
+		{
+			// Moved to another world of the network (a portal): its world is asked for again.
+			Journal.Clear();
+			_worldRequested = false;
+		}
 		StatusText = "sending player data (slot " + MyIndex + ")";
 		Notify();
 		if (Template != null)
@@ -2438,7 +2444,7 @@ public sealed class ClientSession
 		{
 			_worldRequested = true;
 			Send(PktRequestWorld());
-			StatusText = "requesting world";
+			StatusText = (State == ClientSessionState.InGame) ? "in game" : "requesting world";
 			Notify();
 		}
 	}

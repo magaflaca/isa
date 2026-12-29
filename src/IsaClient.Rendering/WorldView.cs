@@ -104,13 +104,9 @@ public static class WorldView
 		return WorldBorderSize * 16 + 16;
 	}
 
-	/// <summary>
-	/// Tiles at the world's edges the map leaves out (vanilla: 40). A smaller border lets you reach and build there, so the
-	/// map follows it.
-	/// </summary>
 	public static int MapEdgeTiles()
 	{
-		return System.Math.Max(1, System.Math.Min(40, WorldBorderSize));
+		return 1;
 	}
 
 	[Setting("InvisibleEnemies", Remembered = true)]

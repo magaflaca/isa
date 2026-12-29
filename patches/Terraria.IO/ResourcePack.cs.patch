@@ -1,0 +1,11 @@
+--- a/Terraria.IO/ResourcePack.cs
++++ b/Terraria.IO/ResourcePack.cs
+@@ -43,7 +43,7 @@
+ 	{
+ 		get
+ 		{
+-			if (_icon == null)
++			if (_icon == null || _icon.IsDisposed)
+ 			{
+ 				_icon = CreateIcon();
+ 			}

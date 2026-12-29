@@ -106,6 +106,7 @@ public static class FeedbackReports
 	/// <summary>Called once the client settings are loaded: watches other threads for crashes and sends crashes left from last time.</summary>
 	public static void Initialize()
 	{
+		_settingsLoaded = true;
 		AppDomain.CurrentDomain.UnhandledException += delegate(object sender, UnhandledExceptionEventArgs args)
 		{
 			if (args.ExceptionObject is Exception ex)
@@ -239,6 +240,7 @@ public static class FeedbackReports
 	{
 		try
 		{
+			ReadEarlySettings();
 			GraphicsBackend.NoteFailure(ex);
 			string signature = Signature(ex);
 			lock (_lock)
@@ -280,23 +282,7 @@ public static class FeedbackReports
 			report.AttachmentName = "crash-" + report.Id + ".txt";
 			string details = "**" + ReportBuilder.Cut(ex.Message, 300) + "**\n```\n" + ReportBuilder.Cut(ShortTrace(ex), 2200) + "\n```";
 			report.Payload = ReportBuilder.Payload(report, details, new[] { ("Thread", where) }, withInfo: true, errors);
-			bool send;
-			lock (_lock)
-			{
-				bool repeat = _history.Any(r => r.Kind == ReportKind.Crash && r.Signature == signature && r.Status == ReportStatus.Sent && r.Time > DateTime.Now.AddDays(-1));
-				int today = _history.Count(r => r.Kind == ReportKind.Crash && r.Status == ReportStatus.Sent && r.Time > DateTime.Now.AddDays(-1));
-				send = AutoCrashReports && !repeat && today < CrashesPerDay;
-				if (repeat)
-				{
-					report.Error = "The same crash was already reported today.";
-				}
-				// On disk before trying: if the game dies while sending, the next start sends it.
-				report.Status = send ? ReportStatus.Failed : ReportStatus.Saved;
-				_history.Add(report);
-				Trim();
-				Save();
-			}
-			if (send)
+			if (Keep(report))
 			{
 				SendNow(report, 7000);
 			}
@@ -304,6 +290,106 @@ public static class FeedbackReports
 		catch
 		{
 		}
+	}
+
+	/// <summary>Steam or Terraria isn't there: reported on the side while the player reads the screen that explains it.</summary>
+	public static void OnSteamMissing(Exception ex)
+	{
+		try
+		{
+			ReadEarlySettings();
+			string reason = SteamMissingReport.Reason();
+			lock (_lock)
+			{
+				EnsureLoaded();
+			}
+			FeedbackReport report = new FeedbackReport
+			{
+				Id = NewId(),
+				Kind = ReportKind.Crash,
+				Title = "Couldn't start: Steam or Terraria is missing",
+				Text = reason,
+				Time = DateTime.Now,
+				Signature = "steam-missing|" + reason,
+				Status = ReportStatus.Saved
+			};
+			List<(string Name, string Value)> facts = SteamMissingReport.Facts();
+			StringBuilder log = new StringBuilder();
+			log.AppendLine(report.Title + ", " + report.Time.ToString("yyyy-MM-dd HH:mm:ss")).AppendLine(reason);
+			foreach ((string name, string value) in facts)
+			{
+				log.AppendLine(name + ": " + value);
+			}
+			log.AppendLine().AppendLine(ex.ToString());
+			report.Attachment = log.ToString();
+			report.AttachmentName = "steam-missing-" + report.Id + ".txt";
+			report.Payload = SteamMissingReport.Payload(report, facts);
+			if (Keep(report))
+			{
+				_sending = new Thread(() => SendNow(report, 7000))
+				{
+					IsBackground = true
+				};
+				_sending.Start();
+			}
+		}
+		catch
+		{
+		}
+	}
+
+	private static Thread _sending;
+
+	/// <summary>The game is about to close: waits a moment for a report still on its way.</summary>
+	public static void FinishSending()
+	{
+		_sending?.Join(7000);
+	}
+
+	private static bool _settingsLoaded;
+
+	/// <summary>The game failed before its settings were loaded: the ones a report needs are read here.</summary>
+	private static void ReadEarlySettings()
+	{
+		if (_settingsLoaded)
+		{
+			return;
+		}
+		_settingsLoaded = true;
+		try
+		{
+			if (ClientSettings.Store.Load())
+			{
+				AutoCrashReports = ClientSettings.Store.Get("AutoCrashReports", true);
+				InstallId = ClientSettings.Store.Get("FeedbackInstallId", InstallId);
+			}
+		}
+		catch
+		{
+		}
+	}
+
+	/// <summary>Keeps the report on this PC; true when it is to be sent now.</summary>
+	private static bool Keep(FeedbackReport report)
+	{
+		bool send;
+		string signature = report.Signature;
+		lock (_lock)
+		{
+			bool repeat = _history.Any(r => r.Kind == ReportKind.Crash && r.Signature == signature && r.Status == ReportStatus.Sent && r.Time > DateTime.Now.AddDays(-1));
+			int today = _history.Count(r => r.Kind == ReportKind.Crash && r.Status == ReportStatus.Sent && r.Time > DateTime.Now.AddDays(-1));
+			send = AutoCrashReports && !repeat && today < CrashesPerDay;
+			if (repeat)
+			{
+				report.Error = "The same crash was already reported today.";
+			}
+			// On disk before trying: if the game dies while sending, the next start sends it.
+			report.Status = send ? ReportStatus.Failed : ReportStatus.Saved;
+			_history.Add(report);
+			Trim();
+			Save();
+		}
+		return send;
 	}
 
 	/// <summary>"A crash report was sent..." for the crash window, or null when nothing was sent.</summary>

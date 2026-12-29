@@ -208,7 +208,7 @@ public static class TagArt
 	/// <summary>The yellow wire's knot in grays, to tint (made once).</summary>
 	private static Texture2D Gray()
 	{
-		if (_gray != null)
+		if (_gray != null && !_gray.IsDisposed)
 		{
 			return _gray;
 		}

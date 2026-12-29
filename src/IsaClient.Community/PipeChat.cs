@@ -79,7 +79,7 @@ public static class PipeChat
 	{
 		if (!PipeNet.Enabled || !PipeNet.Ready)
 		{
-			ClientChat.Error("The IsaClient chat needs a server and the pipe on (.pipe on).");
+			ClientChat.Error(PipeNet.BlockedHere ? "The pipe is off on this server (.pipe on turns it on again)." : "The IsaClient chat needs a server and the pipe on (.pipe on).");
 			return false;
 		}
 		return true;

@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68246 @@
+@@ -1,67846 +1,68253 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -78951,6 +78951,10 @@
 +		{
 +			AssetInitializer.CreateAssetServices(base.Services);
 +		}
++		else
++		{
++			AssetInitializer.UseNewDevice(base.Services);
++		}
 +		Assets = XnaExtensions.Get<IAssetRepository>((IServiceProvider)base.Services);
 +		Assets.AssetLoadFailHandler = new FailedToLoadAssetCustomAction(OnceFailedLoadingAnAsset);
 +		IAssetRepository assets = Assets;
@@ -113934,6 +113938,7 @@
 +				{
 +					IsaClient.MultiClient.Possession.Draw(spriteBatch);
 +					IsaClient.Community.MentionAlerts.Draw(spriteBatch);
++					IsaClient.Community.PipeNotice.Draw(spriteBatch);
 +					IsaClient.Menu.HudButtons.DrawInGame(spriteBatch);
 +					IsaClient.Music.MusicPlayerWindow.Draw(spriteBatch);
 +					IsaClient.Menu.PlayerFileDropDialog.Draw(spriteBatch);
@@ -113982,6 +113987,7 @@
 +		}
 +		IsaClient.Music.MusicPlayerWindow.BeforeInterface();
 +		IsaClient.Menu.PlayerFileDropDialog.BeforeInterface();
++		IsaClient.Community.PipeNotice.BeforeInterface();
 +		using (List<GameInterfaceLayer>.Enumerator enumerator = _gameInterfaceLayers.GetEnumerator())
 +		{
 +			while (enumerator.MoveNext() && enumerator.Current.Draw())
@@ -125892,6 +125898,7 @@
 +			Pings.Add(position);
 +			if (netMode == 1)
 +			{
++				IsaClient.Net.Pipe.PipeNet.OnRealPing();
 +				NetManager.Instance.SendToServer(NetPingModule.Serialize(position));
 +			}
 +		}

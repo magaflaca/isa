@@ -31,6 +31,8 @@ public sealed class WorldJournal
 
 	private readonly Dictionary<long, byte[]> _playerState = new Dictionary<long, byte[]>();
 
+	private long? _worldKey;
+
 	private long _bytes;
 
 	private readonly long _cap;
@@ -57,6 +59,18 @@ public sealed class WorldJournal
 			result[t] = true;
 		}
 		return result;
+	}
+
+	/// <summary>Which world this is (its id and size), null until the server told.</summary>
+	public long? WorldKey
+	{
+		get
+		{
+			lock (_lock)
+			{
+				return _worldKey;
+			}
+		}
 	}
 
 	public long Bytes
@@ -119,6 +133,10 @@ public sealed class WorldJournal
 			{
 				long key = ((long)((type == 90) ? 21 : type) << 32) | (uint)WorldStateIndex(type, frame);
 				_worldState[key] = frame;
+				if (type == 7 && count >= 22)
+				{
+					_worldKey = ((long)BitConverter.ToInt32(frame, 21) << 32) | ((uint)BitConverter.ToUInt16(frame, 9) << 16) | BitConverter.ToUInt16(frame, 11);
+				}
 				return;
 			}
 			int player = (count > 0) ? payload[offset] : 0;
@@ -248,6 +266,7 @@ public sealed class WorldJournal
 			_ordered.Clear();
 			_worldState.Clear();
 			_playerState.Clear();
+			_worldKey = null;
 			_bytes = 0;
 			Overflowed = false;
 			Cursor = 0;

@@ -137,7 +137,7 @@ public static class MapTools
 			{
 				for (int j = 0; j < Main.maxTilesY; j++)
 				{
-					if (WorldGen.InWorld(i, j, 5))
+					if (WorldGen.InWorld(i, j, IsaClient.Rendering.WorldView.MapEdgeTiles()))
 					{
 						Main.Map.Update(i, j, byte.MaxValue);
 					}

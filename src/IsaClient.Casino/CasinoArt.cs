@@ -28,7 +28,7 @@ public static class CasinoArt
 	{
 		get
 		{
-			if (_atlas == null && !_failed)
+			if ((_atlas == null || _atlas.IsDisposed) && !_failed)
 			{
 				try
 				{

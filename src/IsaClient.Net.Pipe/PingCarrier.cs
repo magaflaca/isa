@@ -46,6 +46,9 @@ public sealed class PingCarrier : ITerraChannel
 	/// <summary>The one carrier the ping hook feeds. Set while a <see cref="PipeNet"/> owns this carrier.</summary>
 	internal static PingCarrier? Active;
 
+	/// <summary>When data last went out.</summary>
+	internal static DateTime LastSent = DateTime.MinValue;
+
 	public int FrameSize => FrameBytes;
 
 	public string Name => "ping";
@@ -67,7 +70,7 @@ public sealed class PingCarrier : ITerraChannel
 		{
 			throw new ArgumentException($"frame too large ({frame.Length} > {FrameBytes})", nameof(frame));
 		}
-		if (!PipeNet.Enabled)
+		if (!PipeNet.Enabled || PipeNet.BlockedHere)
 		{
 			// Off: nothing goes out (the session still listens; acknowledgements are dropped here too).
 			return;
@@ -100,9 +103,9 @@ public sealed class PingCarrier : ITerraChannel
 	/// <summary>Called on the main thread each tick: sends the queued pings to the server.</summary>
 	public void Pump()
 	{
-		if (Main.netMode != 1 || Netplay.Connection == null || Netplay.Connection.Socket == null)
+		if (Main.netMode != 1 || Netplay.Connection == null || Netplay.Connection.Socket == null || PipeNet.BlockedHere)
 		{
-			// Not connected: drop anything queued so it does not burst out on reconnect.
+			// Not connected, or turned off on this server: drop anything queued so it does not burst out on reconnect.
 			while (_outbox.TryDequeue(out Vector2 _))
 			{
 			}
@@ -119,6 +122,10 @@ public sealed class PingCarrier : ITerraChannel
 			{
 			}
 			sent++;
+		}
+		if (sent > 0)
+		{
+			LastSent = DateTime.UtcNow;
 		}
 	}
 

@@ -74,10 +74,10 @@ internal static class CountryFlags
 	}
 
 	/// <summary>A white disc with a soft edge (tint it), 128 px.</summary>
-	public static Texture2D Disc => _disc ??= Round(128, 0f);
+	public static Texture2D Disc => (_disc == null || _disc.IsDisposed) ? (_disc = Round(128, 0f)) : _disc;
 
 	/// <summary>A white ring, 128 px, about 7 px thick.</summary>
-	public static Texture2D Ring => _ring ??= Round(128, 0.89f);
+	public static Texture2D Ring => (_ring == null || _ring.IsDisposed) ? (_ring = Round(128, 0.89f)) : _ring;
 
 	private static Texture2D Round(int size, float hole)
 	{

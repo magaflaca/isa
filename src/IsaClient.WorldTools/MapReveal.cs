@@ -1109,7 +1109,7 @@ public static class MapReveal
 		{
 			for (int y = Math.Max(0, yStart); y < yEnd; y++)
 			{
-				if (WorldGen.InWorld(x, y, 40))
+				if (WorldGen.InWorld(x, y, IsaClient.Rendering.WorldView.MapEdgeTiles()))
 				{
 					Main.Map.Update(x, y, byte.MaxValue);
 				}
@@ -1582,7 +1582,7 @@ public static class MapReveal
 					{
 						for (int y = 0; y < Main.maxTilesY; y++)
 						{
-							if (WorldGen.InWorld(x, y, 40))
+							if (WorldGen.InWorld(x, y, IsaClient.Rendering.WorldView.MapEdgeTiles()))
 							{
 								Main.Map.Update(x, y, byte.MaxValue);
 							}

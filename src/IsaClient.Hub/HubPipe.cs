@@ -46,7 +46,14 @@ public static class HubPipe
 		HubKit.Chip(sb, on ? "ON" : "OFF", textX + (int)HubKit.Measure(IsaClient.Languages.L10n.T("IsaClient Pipe"), 0.85f) + 10, card.Y + 11, on ? Green : Red, Color.White, 0.66f);
 		HubKit.Text(sb, Status(on), textX, card.Y + 38, Theme.Muted, 0.68f, card.Right - 150 - textX);
 		Rectangle button = new Rectangle(card.Right - 132, card.Center.Y - 16, 120, 32);
-		if (on)
+		if (on && PipeNet.BlockedHere)
+		{
+			if (HubKit.Button(sb, "pipe:here", button, "Turn on here", Green, "The pipe works on this server again."))
+			{
+				IsaClient.Net.Pipe.PipeCommands.SetEnabled(true);
+			}
+		}
+		else if (on)
 		{
 			if (HubKit.Button(sb, "pipe:off", button, "Turn off...", Red, "Stops everything that goes between IsaClient players (it asks first).", !_asking))
 			{
@@ -71,6 +78,10 @@ public static class HubPipe
 		if (!on)
 		{
 			return (Main.netMode == 1 && PipeNet.Ready) ? "Off: listening only, nothing goes out." : "Off: nothing goes out (it still listens on a server).";
+		}
+		if (PipeNet.BlockedHere)
+		{
+			return "Off on this server: you turned it off here.";
 		}
 		if (Main.netMode != 1 || !PipeNet.Ready)
 		{

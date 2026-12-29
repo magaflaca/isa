@@ -51,7 +51,18 @@ public static class Mailbox
 	{
 		public Texture2D Texture;
 
+		public Pixels Source;
+
 		public bool Failed;
+
+		/// <summary>Made again when the graphics device was replaced.</summary>
+		public void Restore()
+		{
+			if (Texture != null && Texture.IsDisposed && Source != null)
+			{
+				Texture = Source.ToTexture(Main.instance.GraphicsDevice);
+			}
+		}
 	}
 
 	private sealed class Inbox
@@ -195,6 +206,7 @@ public static class Mailbox
 			{
 				try
 				{
+					picture.Source = pixels;
 					picture.Texture = pixels.ToTexture(Main.instance.GraphicsDevice);
 				}
 				catch (Exception ex)
@@ -491,6 +503,7 @@ public static class Mailbox
 		{
 			y += 14f;
 			Picture picture = letter.Pictures[i];
+			picture.Restore();
 			if (picture.Texture == null)
 			{
 				Rectangle box = new Rectangle(view.X, (int)y, view.Width, 120);
@@ -542,6 +555,7 @@ public static class Mailbox
 
 	private static void DrawZoomed(SpriteBatch sb, DynamicSpriteFont font)
 	{
+		_zoomed.Restore();
 		Texture2D tex = _zoomed.Texture;
 		int sw = Main.screenWidth;
 		int sh = Main.screenHeight;

@@ -246,6 +246,25 @@ public static class TestHarness
 			_fakeRight = parts.Length > 2 && parts[2].Contains("R");
 			break;
 		}
+		case "preview":
+			// preview <itemId>...: one use of each item on the item editor's stage, and how many projectiles it made
+			foreach (string id in arg.Split(' '))
+			{
+				Item item = new Item();
+				item.SetDefaults(int.Parse(id));
+				bool started = IsaClient.Items.ShotPreview.Start(item);
+				Log($"preview {id} {item.Name} started={started} projectiles={IsaClient.Items.ShotPreview.Count} anim={Main.LocalPlayer.itemAnimation} time={Main.LocalPlayer.itemTime}");
+				IsaClient.Items.ShotPreview.Clear();
+			}
+			break;
+		case "newdevice":
+		{
+			// newdevice: the graphics device is thrown away and made again, as when a monitor or the driver changes
+			object manager = Main.graphics;
+			manager.GetType().GetMethod("ChangeDevice", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(manager, new object[] { true });
+			Log("new device");
+			break;
+		}
 		case "mouseoff":
 			_fakeMouse = null;
 			_fakeLeft = false;

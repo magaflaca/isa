@@ -30,6 +30,7 @@ public static class ClientSettings
 	/// <summary>Loads everything. Cheat toggles are only restored with "Remember Enabled Cheats" (and not <paramref name="noCheats"/>).</summary>
 	public static void Load(bool noCheats = false)
 	{
+		_loaded = true;
 		if (!Store.Load())
 		{
 			Save();
@@ -47,8 +48,15 @@ public static class ClientSettings
 		ItemModPresets.RefreshAllPresets();
 	}
 
+	private static bool _loaded;
+
+	/// <summary>Nothing is saved before the settings are loaded: it would write the defaults over the player's.</summary>
 	public static void Save()
 	{
+		if (!_loaded)
+		{
+			return;
+		}
 		Store.Clear();
 		SettingFields.Write(Store);
 		Store.Put("NetworkProtocol", NetworkVersion.Name);

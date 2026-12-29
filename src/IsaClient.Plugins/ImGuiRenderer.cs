@@ -33,9 +33,9 @@ public sealed class ImGuiRenderer
 		VertexDeclaration IVertexType.VertexDeclaration => Declaration;
 	}
 
-	private readonly GraphicsDevice _device;
+	private GraphicsDevice _device;
 
-	private readonly BasicEffect _effect;
+	private BasicEffect _effect;
 
 	private readonly RasterizerState _rasterizer = new RasterizerState
 	{
@@ -67,15 +67,31 @@ public sealed class ImGuiRenderer
 		ImGuiIOPtr io = ImGui.GetIO();
 		SetIniFile(io, iniPath);
 		io.BackendFlags |= ImGuiBackendFlags.HasMouseCursors;
-		_effect = new BasicEffect(device)
+		_effect = MakeEffect(device);
+		LoadFonts(io);
+		ImGuiTheme.Apply();
+	}
+
+	private static BasicEffect MakeEffect(GraphicsDevice device)
+	{
+		return new BasicEffect(device)
 		{
 			TextureEnabled = true,
 			VertexColorEnabled = true,
 			World = Matrix.Identity,
 			View = Matrix.Identity
 		};
-		LoadFonts(io);
-		ImGuiTheme.Apply();
+	}
+
+	/// <summary>The game got a new graphics device (another monitor, a driver reset): what was on the old one is made again.</summary>
+	private void ChangeDevice(GraphicsDevice device)
+	{
+		_device = device;
+		_effect = MakeEffect(device);
+		_vertexBuffer = null;
+		_indexBuffer = null;
+		RebuildFontAtlas();
+		ImGuiExt.ForgetItemImages();
 	}
 
 	private unsafe void SetIniFile(ImGuiIOPtr io, string path)
@@ -150,6 +166,10 @@ public sealed class ImGuiRenderer
 
 	public void BeginFrame(float deltaSeconds)
 	{
+		if (!ReferenceEquals(_device, Terraria.Main.instance.GraphicsDevice))
+		{
+			ChangeDevice(Terraria.Main.instance.GraphicsDevice);
+		}
 		ImGuiIOPtr io = ImGui.GetIO();
 		PresentationParameters pp = _device.PresentationParameters;
 		io.DisplaySize = new NVector2(pp.BackBufferWidth, pp.BackBufferHeight);

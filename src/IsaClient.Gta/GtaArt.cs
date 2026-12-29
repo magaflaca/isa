@@ -40,7 +40,7 @@ internal static class GtaArt
 
 	private static Texture2D Load(string name, string extension = ".png")
 	{
-		if (_textures.TryGetValue(name, out Texture2D tex))
+		if (_textures.TryGetValue(name, out Texture2D tex) && (tex == null || !tex.IsDisposed))
 		{
 			return tex;
 		}

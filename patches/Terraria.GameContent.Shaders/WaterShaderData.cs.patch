@@ -9,3 +9,15 @@
  		{
  			LiquidRenderer.Instance.SetWaveMaskData(ref _viscosityMaskChain[_activeViscosityMask]);
  			tileBatch.Begin();
+@@ -389,6 +389,11 @@
+ 		{
+ 			InitRenderTargets(backBufferWidth, backBufferHeight);
+ 		}
++		else if (_usingRenderTargets && (_distortionTarget.IsDisposed || _distortionTargetSwap.IsDisposed || _noDistortionTexture.IsDisposed))
++		{
++			ReleaseRenderTargets();
++			InitRenderTargets(backBufferWidth, backBufferHeight);
++		}
+ 		else if (_usingRenderTargets && flag && (_distortionTarget.IsContentLost || _distortionTargetSwap.IsContentLost))
+ 		{
+ 			_clearNextFrame = true;

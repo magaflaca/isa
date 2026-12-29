@@ -1,0 +1,24 @@
+--- a/Terraria.GameContent.Drawing/WallDrawing.cs
++++ b/Terraria.GameContent.Drawing/WallDrawing.cs
+@@ -24,6 +24,12 @@
+ 	private TilePaintSystemV2.WallVariationKey _lastPaintLookupKey;
+ 
+ 	private Texture2D _lastPaintLookupTexture;
++
++	/// <summary>IsaClient: the graphics device was replaced and that texture went with it.</summary>
++	public void ForgetLastTexture()
++	{
++		_lastPaintLookupTexture = null;
++	}
+ 
+ 	public void LerpVertexColorsWithColor(ref VertexColors colors, Color lerpColor, float percent)
+ 	{
+@@ -219,7 +225,7 @@
+ 			WallType = wallType,
+ 			PaintColor = paintColor
+ 		};
+-		if (_lastPaintLookupKey == wallVariationKey)
++		if (_lastPaintLookupKey == wallVariationKey && _lastPaintLookupTexture != null)
+ 		{
+ 			return _lastPaintLookupTexture;
+ 		}

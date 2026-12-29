@@ -41,6 +41,10 @@ public static class PipeCommands
 	public static void SetEnabled(bool on)
 	{
 		PipeNet.Enabled = on;
+		if (on)
+		{
+			PipeNet.Unblock();
+		}
 		ClientSettings.Save();
 		ClientChat.Info(on ? "Pipe on: data goes between IsaClient players again." : "Pipe off: nothing goes out through it (it still listens). Pictures, GIFs and shared things go in the chat as short codes.");
 	}
@@ -74,7 +78,7 @@ public static class PipeCommands
 		string sub = (parts.Length > 1) ? parts[1].ToLowerInvariant() : "";
 		if (sub == "")
 		{
-			ClientChat.Info("Pipe is " + (PipeNet.Enabled ? "on" : "off") + ", " + (PipeNet.Ready ? "connected" : "not connected") + ", trace " + (PipeNet.Trace ? "on" : "off") + ". Usage: .pipe <player> <text> | all <text> | on | off | trace");
+			ClientChat.Info("Pipe is " + (PipeNet.Enabled ? "on" : "off") + ", " + (PipeNet.BlockedHere ? "off on this server (.pipe on turns it on again)" : (PipeNet.Ready ? "connected" : "not connected")) + ", trace " + (PipeNet.Trace ? "on" : "off") + ". Usage: .pipe <player> <text> | all <text> | on | off | trace");
 			return;
 		}
 		if (sub == "on")
@@ -113,6 +117,11 @@ public static class PipeCommands
 		if (Main.netMode != 1)
 		{
 			ClientChat.Error("Join a server first: the pipe needs other players.");
+			return;
+		}
+		if (!PipeNet.Enabled || PipeNet.BlockedHere)
+		{
+			ClientChat.Error(PipeNet.Enabled ? "The pipe is off on this server (.pipe on turns it on again)." : "The pipe is off: turn it on with .pipe on.");
 			return;
 		}
 		if (sub == "all")

@@ -66,6 +66,13 @@ public static class DrawRecovery
 		}
 		Close(Main.spriteBatch);
 		Close(Main.tileBatch);
+		ReleaseGameTargets();
+		return true;
+	}
+
+	/// <summary>The game's render targets go; it makes them again before the next frame.</summary>
+	internal static void ReleaseGameTargets()
+	{
 		try
 		{
 			Main.instance.TilePaintSystem?.Reset();
@@ -74,7 +81,6 @@ public static class DrawRecovery
 		catch (Exception)
 		{
 		}
-		return true;
 	}
 
 	public static void UnbindForExit()

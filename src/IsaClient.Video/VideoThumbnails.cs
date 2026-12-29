@@ -40,7 +40,7 @@ internal static class VideoThumbnails
 		Thumbnail thumbnail;
 		lock (_thumbnails)
 		{
-			if (!_thumbnails.TryGetValue(url, out thumbnail))
+			if (!_thumbnails.TryGetValue(url, out thumbnail) || (thumbnail.Texture != null && thumbnail.Texture.IsDisposed))
 			{
 				thumbnail = new Thumbnail();
 				_thumbnails[url] = thumbnail;

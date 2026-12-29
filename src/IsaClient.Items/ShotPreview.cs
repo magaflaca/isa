@@ -239,6 +239,8 @@ public static class ShotPreview
 		{
 			Pose(p);
 			Item copy = item.Clone();
+			p.itemAnimation = p.itemAnimationMax = Math.Max(1, copy.useAnimation);
+			p.itemTime = p.itemTimeMax = Math.Max(1, copy.useTime);
 			// "Shots per use": the game shoots that many times in one use.
 			int times = Math.Max(1, Math.Min(200, (int)copy.timesToShoot));
 			WithDust(() =>

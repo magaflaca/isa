@@ -144,6 +144,15 @@ public sealed class UpdateMedia
 	/// <summary>Main thread, every frame the popup is drawn: advances the animation and returns the texture to draw.</summary>
 	public Texture2D Update()
 	{
+		if (_texture != null && _texture.IsDisposed)
+		{
+			_texture = null;
+			if (!Animated)
+			{
+				_shown = -1;
+				RequestDecode(0);
+			}
+		}
 		if (_texture == null)
 		{
 			_texture = new Texture2D(Main.instance.GraphicsDevice, Width, Height);

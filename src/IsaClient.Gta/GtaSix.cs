@@ -569,7 +569,7 @@ public static class GtaSix
 			GtaArt.CoverFit(sb, GtaArt.KeyArt ?? GtaArt.Cover, screen, Color.White, _titleZoom);
 			GtaArt.Fill(sb, screen, Color.Black * 0.25f);
 		}
-		if (_blurred != null)
+		if (_blurred != null && !_blurred.IsDisposed)
 		{
 			GtaArt.CoverFit(sb, _blurred, screen, Color.White * blur, _titleZoom + 0.03f);
 		}

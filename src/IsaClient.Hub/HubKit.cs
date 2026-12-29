@@ -85,7 +85,7 @@ internal static class HubKit
 		return ChatManager.GetStringSize(Font, text ?? "", new Vector2(scale));
 	}
 
-	private static float RawMeasure(string text, float scale)
+	public static float RawMeasure(string text, float scale)
 	{
 		return RawSize(text, scale).X;
 	}

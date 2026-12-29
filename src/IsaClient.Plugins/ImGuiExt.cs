@@ -99,6 +99,11 @@ public static class ImGuiExt
 		ImGui.SetCursorScreenPos(cursor);
 	}
 
+	internal static void ForgetItemImages()
+	{
+		Array.Clear(_itemImages, 0, _itemImages.Length);
+	}
+
 	/// <summary>The ImGui texture of an item's sprite (loaded the first time).</summary>
 	public static IntPtr ItemImage(int id)
 	{

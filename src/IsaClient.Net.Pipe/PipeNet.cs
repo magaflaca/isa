@@ -1,9 +1,12 @@
 #nullable enable
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using IsaClient.Core;
+using Microsoft.Xna.Framework;
 using Terraria;
 
 namespace IsaClient.Net.Pipe;
@@ -55,6 +58,88 @@ public static class PipeNet
 
 	[Setting("PipeEnabled")]
 	public static bool Enabled = true;
+
+	/// <summary>Servers where the player turned the pipe off (from the notice of the ones that teleport to map pings).</summary>
+	[Setting("PipeOffServers")]
+	public static string OffServers = "";
+
+	/// <summary>Servers that teleport to map pings where the player already answered the notice.</summary>
+	[Setting("PipeNoticeServers")]
+	public static string NoticeServers = "";
+
+	private static bool _noticeDone;
+
+	private static DateTime _realPing = DateTime.MinValue;
+
+	/// <summary>The player turned the pipe off on this server: nothing goes out here.</summary>
+	public static bool BlockedHere { get; private set; }
+
+	/// <summary>The player pinged the map: a teleport after it is wanted.</summary>
+	public static void OnRealPing()
+	{
+		_realPing = DateTime.UtcNow;
+	}
+
+	/// <summary>
+	/// The server is moving us: true when that is its answer to the pipe's pings (it follows map pings), which the game then
+	/// ignores, so the pipe works there too. A carrier ping has X at 0: servers send us outside the world, or to the 992 px
+	/// their teleport is limited to. The first time on a server, a notice tells the player.
+	/// </summary>
+	public static bool IsPingTeleport(Vector2 to)
+	{
+		bool corner = to.X < 600f || Math.Abs(to.X - 992f) < 1f;
+		DateTime now = DateTime.UtcNow;
+		if (!corner || (now - PingCarrier.LastSent).TotalSeconds > 4.0 || (now - _realPing).TotalSeconds < 2.0)
+		{
+			return false;
+		}
+		if (!_noticeDone && !BlockedHere)
+		{
+			_noticeDone = true;
+			IsaClient.Community.PipeNotice.Show();
+		}
+		return true;
+	}
+
+	/// <summary>The notice was answered: it doesn't come again on this server, and the pipe is off here if asked.</summary>
+	public static void AnswerNotice(bool keepOn)
+	{
+		NoticeServers = WithThisServer(NoticeServers);
+		if (!keepOn)
+		{
+			BlockedHere = true;
+			OffServers = WithThisServer(OffServers);
+		}
+		ClientSettings.Save();
+	}
+
+	/// <summary>Uses the pipe on this server again.</summary>
+	public static void Unblock()
+	{
+		if (!BlockedHere)
+		{
+			return;
+		}
+		BlockedHere = false;
+		OffServers = string.Join("\n", Servers(OffServers).Where(s => !IsaClient.Networking.ServerDetection.Matches(s)));
+		ClientSettings.Save();
+	}
+
+	private static string WithThisServer(string list)
+	{
+		string server = IsaClient.Networking.ServerDetection.CurrentServer;
+		List<string> servers = Servers(list);
+		if (server.Length > 0 && !servers.Contains(server))
+		{
+			servers.Add(server);
+		}
+		return string.Join("\n", servers);
+	}
+
+	private static List<string> Servers(string list)
+	{
+		return (list ?? "").Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+	}
 
 	/// <summary>When on, the engine's log lines are shown to you in the chat (for trying the pipe out).</summary>
 	[Setting("PipeTrace")]
@@ -156,14 +241,14 @@ public static class PipeNet
 	}
 
 	/// <summary>True when the pipe is connected: it hears others (with it off too, it only listens).</summary>
-	public static bool Ready => _session != null && Main.netMode == 1;
+	public static bool Ready => _session != null && Main.netMode == 1 && !BlockedHere;
 
 	/// <summary>True when messages can go out: connected and on.</summary>
 	public static bool CanSend => Enabled && Ready;
 
 	private static bool Enqueue(int toPlayer, byte channel, byte[] data, int ms, Action<bool>? done = null)
 	{
-		if (!Enabled || Main.netMode != 1)
+		if (!Enabled || BlockedHere || Main.netMode != 1)
 		{
 			return false;
 		}
@@ -193,6 +278,8 @@ public static class PipeNet
 	private static void Rebuild(int me)
 	{
 		Teardown();
+		_noticeDone = Servers(NoticeServers).Exists(IsaClient.Networking.ServerDetection.Matches);
+		BlockedHere = Servers(OffServers).Exists(IsaClient.Networking.ServerDetection.Matches);
 		_carrier = new PingCarrier();
 		PingCarrier.Active = _carrier;
 		PipeOptions opt = new PipeOptions
@@ -225,6 +312,7 @@ public static class PipeNet
 		}
 		_carrier = null;
 		_sessionPlayer = -1;
+		BlockedHere = false;
 	}
 
 	private static async Task SendWorker()

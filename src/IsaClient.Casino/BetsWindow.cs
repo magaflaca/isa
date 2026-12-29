@@ -83,7 +83,7 @@ public static class BetsWindow
 	{
 		get
 		{
-			if (_atlas == null && !_failed)
+			if ((_atlas == null || _atlas.IsDisposed) && !_failed)
 			{
 				try
 				{
@@ -1313,7 +1313,7 @@ public static class BetsWindow
 
 	private static Texture2D HorseSheet(int kind)
 	{
-		if (_horses[kind] == null)
+		if (_horses[kind] == null || _horses[kind].IsDisposed)
 		{
 			_horses[kind] = Main.Assets.Request<Texture2D>("Images/Extra_" + (161 + kind), ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
 		}

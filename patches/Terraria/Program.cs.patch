@@ -124,15 +124,31 @@
  		ThreadPool.SetMinThreads(8, 8);
  		InitializeConsoleOutput();
  		SetupLogging();
-@@ -237,7 +274,15 @@
+@@ -221,6 +258,10 @@
+ 				}
+ 			};
+ 		}
++		if (!Main.dedServ)
++		{
++			IsaClient.Core.GameThread.Install();
++		}
+ 		using Main main = new Main();
+ 		try
+ 		{
+@@ -237,7 +278,20 @@
  		}
  		catch (Exception e)
  		{
-+			if (!Main.dedServ)
++			if (!Main.dedServ && IsaClient.Core.StartupHelp.IsSteamMissing(e))
++			{
++				IsaClient.Feedback.FeedbackReports.OnSteamMissing(e);
++			}
++			else if (!Main.dedServ)
 +			{
 +				IsaClient.Feedback.FeedbackReports.OnCrash(e, "Main Thread");
 +			}
  			DisplayException(e);
++			IsaClient.Feedback.FeedbackReports.FinishSending();
 +		}
 +		finally
 +		{
@@ -140,7 +156,7 @@
  		}
  	}
  
-@@ -270,7 +315,13 @@
+@@ -270,7 +324,13 @@
  			{
  				Console.WriteLine(Language.GetTextValue("Error.ServerCrash"), DateTime.Now, text);
  			}
