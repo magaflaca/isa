@@ -80,6 +80,7 @@ public static class ServerModes
 		"IsaClient.Movement.CarpetBroom:Enabled",
 		"IsaClient.Building.Placement:PlaceAnywhere,ForceProtectedWalls,BuilderMenu",
 		"IsaClient.Building.Bombs:BombFiller",
+		"IsaClient.Building.PaintWheel:Enabled",
 		"IsaClient.Building.BrushState:TileBrush,WallBrush,EraseBrush,LiquidBrush,TileExploitBrush,TilePaintBrush",
 		"IsaClient.Building.Selection:CopyMode,PasteMode,SelectionMode",
 		"IsaClient.Networking.PacketPacing:BypassPacketProtections",

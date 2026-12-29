@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68253 @@
+@@ -1,67846 +1,68254 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -115284,6 +115284,7 @@
 +		{
 +			DrawInterface_Resources_GolfPower();
 +			DrawInterface_GolfBallIndicator();
++			IsaClient.Building.PaintWheel.Draw(spriteBatch);
 +		}
 +		WiresUI.HandleWiresUI(spriteBatch);
 +	}

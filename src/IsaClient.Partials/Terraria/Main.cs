@@ -40,7 +40,7 @@ public partial class Main
 	/// <summary>Set while the Item Editor's preview draws projectiles (their batch keeps the stage's transform).</summary>
 	public static Matrix? IsaTransform;
 
-	public static bool hasFocus => instance != null && instance.IsActive;
+	public static bool hasFocus => instance != null && (instance.IsActive || IsaClient.Core.TestHarness.HasFakeMouse);
 
 	public static int textureMaxWidth = 2000;
 

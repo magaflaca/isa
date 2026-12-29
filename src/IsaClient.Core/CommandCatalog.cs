@@ -452,6 +452,8 @@ public static class CommandCatalog
 			.Help(CommandSection.Building, "", "Shows how many pastes, fills and conversions are running.");
 		CommandRegistry.Register(BrushState.TileBrushCommand, "tilebrush", "tb")
 			.Help(CommandSection.Building, "[size]", "Tile brush: places the held block in a brush of that size. Without a size it turns on or off.");
+		CommandRegistry.Register(PaintWheel.Command, "paintwheel", "pwheel")
+			.Help(CommandSection.Building, "", "Paint wheel on or off: right click with a paintbrush or roller to pick any paint, free.");
 		CommandRegistry.Register(BrushState.PaintBrushCommand, "paintbrush", "pb")
 			.Help(CommandSection.Building, "[size]", "Super paint brush of that size. Without a size it turns on or off.");
 		CommandRegistry.Register(Placement.PaintOnlyTileCommand, "paintonlytile", "onlypainttile", "opt")

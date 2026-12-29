@@ -508,6 +508,7 @@ public static class ClientLifecycle
 	{
 		IsaClient.Plugins.PluginHost.OnEnterWorld();
 		IsaClient.Networking.PeekJoin.OnEnterWorld();
+		IsaClient.Building.PaintWheel.Reset();
 		IsaClient.Networking.VanishDetection.ResetJoins();
 		if (ShowWelcomeMessage)
 		{

@@ -31,6 +31,9 @@ public static class TestHarness
 
 	private static Point? _fakeMouse;
 
+	/// <summary>A scripted mouse works with the window in the background too.</summary>
+	public static bool HasFakeMouse => _fakeMouse.HasValue;
+
 	private static bool _fakeLeft;
 
 	private static bool _fakeRight;

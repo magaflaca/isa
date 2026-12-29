@@ -79,6 +79,7 @@ internal static class WorldContent
 		b.Row("Liquid Brush Size", "Liquid Brush Size", null, I.WaterBucket, "brush size", wide: true);
 
 		b.Group("Paint", HubIcon.Item(I.PaintSprayer), "Hold a paintbrush, roller or scraper");
+		ClientContent.Flag(b, "paintwheel", "Paint Wheel", "Right click with a paintbrush or roller to pick any paint or coating, without having it or using it up. The middle goes back to your own paint. Also .paintwheel", I.PaintSprayer, () => IsaClient.Building.PaintWheel.Enabled, v => IsaClient.Building.PaintWheel.Enabled = v, saveClient: true);
 		b.Row("Super Paint Brush", "Paint Brush", "Paint blocks or walls over a big area.", I.PaintRoller, "paint brush", wide: true);
 		b.Row("Super Paint Brush Size", "Paint Brush Size", null, I.PaintRoller, "paint size", wide: true);
 		b.Row("Special Paint Pattern", "Rainbow Patterns", "Paint with rainbows, rings, diamonds... based on the position.", I.RainbowBrick, "rainbow paint pattern", wide: true);

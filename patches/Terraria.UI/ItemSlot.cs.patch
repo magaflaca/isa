@@ -7364,7 +7364,7 @@
 +				if ((uint)(type - 1071) <= 1u || (uint)(type - 1543) <= 1u)
 +				{
 +					Item item2 = player.FindPaintOrCoating();
-+					if (item2 != null)
++					if (item2 != null && !IsaClient.Building.PaintWheel.IsPicked(item2))
 +					{
 +						num22 = item2.stack;
 +					}
