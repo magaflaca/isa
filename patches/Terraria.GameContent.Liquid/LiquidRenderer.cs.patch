@@ -1,6 +1,53 @@
 --- a/Terraria.GameContent.Liquid/LiquidRenderer.cs
 +++ b/Terraria.GameContent.Liquid/LiquidRenderer.cs
-@@ -849,6 +849,10 @@
+@@ -158,25 +158,32 @@
+ 		}
+ 	}
+ 
++	private bool MakeRoom(int cells, int drawn)
++	{
++		try
++		{
++			IsaClient.Rendering.GrowingBuffer.Fit(ref _cache, cells);
++			IsaClient.Rendering.GrowingBuffer.Fit(ref _drawCache, drawn);
++			IsaClient.Rendering.GrowingBuffer.Fit(ref _drawCacheForShimmer, drawn);
++			IsaClient.Rendering.GrowingBuffer.Fit(ref _waveMask, drawn);
++			return true;
++		}
++		catch (OutOfMemoryException ex)
++		{
++			IsaClient.Core.ClientLog.LogOnce(ex);
++			_drawCacheForShimmer[0].IsVisible = false;
++			return false;
++		}
++	}
++
+ 	private unsafe void InternalPrepareDraw(Rectangle drawArea)
+ 	{
+ 		Rectangle rectangle = new Rectangle(drawArea.X - 2, drawArea.Y - 2, drawArea.Width + 4, drawArea.Height + 4);
+ 		_drawArea = drawArea;
+-		if (_cache.Length < rectangle.Width * rectangle.Height + 1)
++		if (!MakeRoom(rectangle.Width * rectangle.Height + 1, drawArea.Width * drawArea.Height + 1))
+ 		{
+-			_cache = new LiquidCache[rectangle.Width * rectangle.Height + 1];
+-		}
+-		if (_drawCache.Length < drawArea.Width * drawArea.Height + 1)
+-		{
+-			_drawCache = new LiquidDrawCache[drawArea.Width * drawArea.Height + 1];
+-		}
+-		if (_drawCacheForShimmer.Length < drawArea.Width * drawArea.Height + 1)
+-		{
+-			_drawCacheForShimmer = new SpecialLiquidDrawCache[drawArea.Width * drawArea.Height + 1];
+-		}
+-		if (_waveMask.Length < drawArea.Width * drawArea.Height)
+-		{
+-			_waveMask = new Color[drawArea.Width * drawArea.Height];
++			_drawArea = new Rectangle(drawArea.X, drawArea.Y, 0, 0);
++			return;
+ 		}
+ 		Tile tile = null;
+ 		fixed (LiquidCache* ptr = &_cache[1])
+@@ -849,6 +856,10 @@
  
  	public void SetWaveMaskData(ref Texture2D texture)
  	{

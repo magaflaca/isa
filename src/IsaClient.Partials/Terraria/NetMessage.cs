@@ -6,6 +6,10 @@ public partial class NetMessage
 {
 	private static bool SendBlocked(int msgType, int number, float number2, float number3, float number4)
 	{
+		if (IsaClient.Networking.Vanish.Blocks(msgType, number))
+		{
+			return true;
+		}
 		if (IsaClient.Items.ShotPreview.Busy)
 		{
 			return true;

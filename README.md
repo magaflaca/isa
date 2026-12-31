@@ -1,6 +1,20 @@
 <p align="center"><img src=".github/logo.gif" alt="IsaClient"></p>
 
-Source of IsaClient, a Terraria 1.4.6.1 client for Windows.
+<p align="center"><b>A Terraria client for Windows, Linux and macOS.</b></p>
+
+<p align="center">
+  <a href="https://github.com/magaflaca/isa/releases/latest"><img src="https://img.shields.io/github/v/release/magaflaca/isa?style=flat-square&label=release&labelColor=3a1a4e&color=ff5fb8" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Terraria-1.4.6.2-7ed957?style=flat-square&labelColor=3a1a4e" alt="Terraria 1.4.6.2">
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-58b8ff?style=flat-square&labelColor=3a1a4e" alt="Windows, Linux and macOS">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-PolyForm%20NC-ffc23d?style=flat-square&labelColor=3a1a4e" alt="PolyForm Noncommercial"></a>
+</p>
+
+<p align="center">
+  <a href="https://client.hacks.win"><b>Download</b></a> &middot;
+  <a href="https://github.com/magaflaca/isa/releases">Releases</a> &middot;
+  <a href="#build">Build</a> &middot;
+  <a href="CREDITS.md">Credits</a>
+</p>
 
 This repo is a mirror. Development happens in a private repo and this one is updated on every release, so the
 history here is one commit per version. Looking for the client itself? Get it at https://client.hacks.win.
@@ -25,7 +39,7 @@ applies our changes on top.
 
 You need:
 
-- Terraria 1.4.6.1 from Steam (Windows)
+- Terraria 1.4.6.2 from Steam (Windows)
 - .NET 10 SDK
 - Python 3.10+
 

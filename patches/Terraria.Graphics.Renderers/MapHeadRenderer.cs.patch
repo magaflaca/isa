@@ -1,0 +1,11 @@
+--- a/Terraria.Graphics.Renderers/MapHeadRenderer.cs
++++ b/Terraria.Graphics.Renderers/MapHeadRenderer.cs
+@@ -47,7 +47,7 @@
+ 		if (playerHeadDrawRenderTargetContent.IsReady)
+ 		{
+ 			RenderTarget2D target = playerHeadDrawRenderTargetContent.GetTarget();
+-			_drawData.Add(new DrawData(target, position, null, Color.White, 0f, ((Texture2D)target).Size() / 2f, scale, SpriteEffects.None));
++			_drawData.Add(new DrawData(target, position, null, Color.White * IsaClient.Rendering.HiddenPlayers.MapOpacity(drawPlayer), 0f, ((Texture2D)target).Size() / 2f, scale, SpriteEffects.None));
+ 			RenderDrawData(drawPlayer);
+ 		}
+ 	}

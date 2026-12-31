@@ -1,0 +1,11 @@
+--- a/Terraria.GameContent.UI.States/UIWorldSelect.cs
++++ b/Terraria.GameContent.UI.States/UIWorldSelect.cs
+@@ -176,7 +176,7 @@
+ 
+ 	private static bool CanWorldBeJoinedByActivePlayer(WorldFileData file)
+ 	{
+-		bool num = Main.ActivePlayerFileData.Player.difficulty == 3;
++		bool num = Main.ActivePlayerFileData.Player?.difficulty == 3;
+ 		bool flag = file.GameMode == 3;
+ 		return num == flag;
+ 	}

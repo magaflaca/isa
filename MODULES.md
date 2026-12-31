@@ -222,7 +222,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `RainbowFont` | RainbowFont.cs | The letters .rainbow writes with: the built-in ones (A-Z, 0-9) and yours (IsaClient/RainbowFont.xml), which replace or add to them (any character: symbols, lowercase, accents). |
 | `RainbowText` | RainbowText.cs | Writes text in the world with rainbow projectiles (.rainbow). |
 | `RemoteMenus` | RemoteMenus.cs | Opens storage and NPC menus from anywhere: piggy bank, safe, forge, void vault, dresser, stylist, guide, reforge. |
-| `SelfCommands` | SelfCommands.cs | Commands about yourself: forced death, difficulty, invisibility, forced buff immunity, achievements. |
+| `SelfCommands` | SelfCommands.cs | Commands about yourself: forced death, difficulty, forced buff immunity, achievements. |
 | `ShootBehaviors` | ShootBehaviors.cs | Held Item "Shoot Style" (numbers match the older presets, so they keep working). |
 | `SmartAim` | SmartAim.cs | Smarter aim for Lock-On, both optional:  Smart Aim leads the target: it follows where it really moves (a fit over its last steps, so the jumps of a laggy server don't throw it off), plays its motion forward with gravity and walls, and aims where your shot and the target meet. |
 
@@ -324,6 +324,7 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `HubKit` | HubKit.cs | The new panel's drawing kit: Terraria's own panel, slot, slider and scrollbar textures put together as immediate mode controls (each returns true on click). |
 | `HubLucy` | HubLucy.cs | Your own Lucy lines: write one and add it, try one, take one out. |
 | `HubMultiPaste` | HubMultiPaste.cs | Experimental > Multi Paste, under its switch: how it's going, which bots paste (a default set, or the ones here), whether you paste too, the plumber outfit, and each bot's packet rate. |
+| `HubIceRod` | HubIceRod.cs | The Crazy IceRod page: tiles, styles, favorites and options |
 | `HubMyItems` | HubMyItems.cs | Items > My Items: your IsaClient items (what used to be item presets): each with its name, tag color, text and maker. |
 | `HubNpcBrain` | HubNpcBrain.cs | Experimental > NPC Brain, under its options: pick any NPC from a grid of their pictures (type to narrow it: name or id), see it move in a card with what it's like, and become it (NpcBrain, also .npcai). |
 | `HubPictureArt` | HubPictureArt.cs | Building > Picture to Blocks: every option of .drawpic in one place (what it is made of, size, color matching, dithering, filters), with the picture and the result side by side. |
@@ -539,7 +540,8 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `PopupStyle` | ServerPopups.cs | How a server card looks (its accent color and default icon). |
 | `ServerPopups` | ServerPopups.cs | Cards from the server: what its IsaClient mode means for you (ServerModes), and messages the server's plugins send with the IsaClientModes API. |
 | `SscSync` | SscSync.cs | Keep SSC Character: on servers with server-side characters the game never writes your .plr. |
-| `VanishDetection` | VanishDetection.cs | Finds players hidden by vanish on the server. |
+| `Vanish` | Vanish.cs | .vanish: the others have you as dead (spawn packets with a respawn time, or a death the client doesn't have on servers with server-side characters), or with the Invisibility buff (.vanish buff). |
+| `VanishDetection` | VanishDetection.cs | Finds players hidden by vanish on the server, and follows them. |
 
 ## IsaClient.Plugins
 
@@ -590,6 +592,8 @@ first sentence of its `<summary>`. Regenerate it after adding or moving classes.
 | `BiomeSpoofers` | BiomeSpoofers.cs | Applies the biome spoofers to the local player. |
 | `Cosmetics` | Cosmetics.cs | Cosmetics: walking and death particles, death effects and sounds, Lucy messages, RGB map icons. |
 | `FullbrightLighting` | FullbrightLighting.cs | Fullbright / Global Brightness (Cheats → Render): every tile gets at least this much light. |
+| `GrowingBuffer` | GrowingBuffer.cs | Arrays that grow with room to spare instead of being made again on every zoom step |
+| `HiddenPlayers` | HiddenPlayers.cs | Draws the players the game hides: invisible ones, dead ones (.seedead) and the ones a server has in vanish. |
 | `Hitboxes` | Hitboxes.cs | Draws player, NPC, projectile and item hitboxes. |
 | `InfoOverlays` | InfoOverlays.cs | Extra information: IDs, item/NPC/tile data and the owner of dropped items. |
 | `LucyChorus` | LucyChorus.cs | Lucy the Axe talking over someone: one line, or many a second until stopped, like a chorus. |

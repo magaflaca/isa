@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68254 @@
+@@ -1,67846 +1,68280 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -111982,7 +111982,7 @@
 +				value = Utils.CenteredRectangle(nPC.Bottom - new Vector2(nPC.direction * -10, 20f), new Vector2(60f, 40f));
 +			}
 +			bool flag = mouseRectangle.Intersects(value);
-+			bool flag2 = flag || (SmartInteractShowingGenuine && SmartInteractNPC == i);
++			bool flag2 = flag || (SmartInteractShowingGenuine && SmartInteractNPC == i && !IsaClient.Building.PaintWheel.ClaimsRightClick(LocalPlayer));
 +			if (flag2 && ((nPC.type != 85 && nPC.type != 341 && nPC.type != 629 && nPC.aiStyle != 87) || nPC.ai[0] != 0f) && (nPC.type != 694 || nPC.ai[3] != 3f) && nPC.type != 690 && nPC.type != 488)
 +			{
 +				if (nPC.type == 685)
@@ -115284,6 +115284,7 @@
 +		{
 +			DrawInterface_Resources_GolfPower();
 +			DrawInterface_GolfBallIndicator();
++			IsaClient.Building.CrazyIceRod.Draw(spriteBatch);
 +			IsaClient.Building.PaintWheel.Draw(spriteBatch);
 +		}
 +		WiresUI.HandleWiresUI(spriteBatch);
@@ -117317,6 +117318,10 @@
 +			OpenMPLobbyUI();
 +			return;
 +		}
++		if (PickCharacterFirst(null))
++		{
++			return;
++		}
 +		menuMode = 888;
 +		MenuUI.SetState(_worldSelectMenu);
 +	}
@@ -117346,6 +117351,7 @@
 +	{
 +		Action action = null;
 +		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, Rasterizer, null, UIScaleMatrix);
++		IsaClient.Core.MenuMouse.BeginFrame();
 +		Updater.BeginMenuFrame();
 +		IsaClient.Feedback.Polls.BeginMenuFrame();
 +		IsaClient.Feedback.Mailbox.BeginMenuFrame();
@@ -121587,8 +121593,25 @@
 +		_multiplayerLobby.SetCategory(UIMultiplayerLobby.CatergorySelection.Join);
 +	}
 +
++	private static bool PickCharacterFirst(Action next)
++	{
++		if (ActivePlayerFileData?.Player != null)
++		{
++			return false;
++		}
++		LoadPlayers();
++		_pendingCharacterSelect = next;
++		menuMode = 1;
++		return true;
++	}
++
 +	public static void OpenMPLobbyUI()
 +	{
++		if (PickCharacterFirst(OpenMPLobbyUI_SetJoinPage))
++		{
++			menuMultiplayer = true;
++			return;
++		}
 +		menuMode = 888;
 +		MenuUI.SetState(_multiplayerLobby);
 +	}
@@ -121640,6 +121663,10 @@
 +		if (menuMultiplayer)
 +		{
 +			OpenMPLobbyUI();
++			return;
++		}
++		if (PickCharacterFirst(null))
++		{
 +			return;
 +		}
 +		menuMode = 888;
@@ -124974,7 +125001,7 @@
 +					{
 +						continue;
 +					}
-+					if (!player[i].dead && i != myPlayer)
++					if (!IsaClient.Rendering.HiddenPlayers.HidesDead(player[i]) && i != myPlayer)
 +					{
 +						float num40 = (player[i].position.X + (float)(player[i].width / 2)) / 16f * num5;
 +						float num41 = player[i].position.Y / 16f * num5;
@@ -125044,7 +125071,7 @@
 +					num50 -= 2f - num5 / 5f * 2f;
 +					num49 += num10;
 +					num50 += num11;
-+					if (!player[j].dead && num49 > (float)(miniMapX + 6) && num49 < (float)(miniMapX + miniMapWidth - 16) && num50 > (float)(miniMapY + 6) && num50 < (float)(miniMapY + miniMapHeight - 14))
++					if (!IsaClient.Rendering.HiddenPlayers.HidesDead(player[j]) && num49 > (float)(miniMapX + 6) && num49 < (float)(miniMapX + miniMapWidth - 16) && num50 > (float)(miniMapY + 6) && num50 < (float)(miniMapY + miniMapHeight - 14))
 +					{
 +						Microsoft.Xna.Framework.Color playerHeadBordersColor2 = GetPlayerHeadBordersColor(player[j]);
 +						MapPlayerRenderer.DrawPlayerHead(Camera, player[j], new Vector2(num49, num50), (float)(int)b / 255f, num48, playerHeadBordersColor2);
@@ -125253,7 +125280,7 @@
 +			int num80 = -1;
 +			for (int k = 0; k < 255; k++)
 +			{
-+				if (!DrawPlayerMapIcon_CanBeSeen(k) || player[k].dead)
++				if (!DrawPlayerMapIcon_CanBeSeen(k) || IsaClient.Rendering.HiddenPlayers.HidesDead(player[k]))
 +				{
 +					continue;
 +				}
@@ -125261,16 +125288,15 @@
 +				float num82 = ((player[k].position.Y + player[k].gfxOffY + (float)(player[k].height / 2)) / 16f - num13) * num5;
 +				num81 += num;
 +				num82 += num2;
-+				num81 -= 6f;
-+				num82 -= 2f;
-+				num82 -= 2f - num5 / 5f * 2f;
++				num81 -= 6f * num79;
++				num82 -= 6.5f * num79;
 +				num81 -= 10f * num5;
 +				num82 -= 10f * num5;
 +				float num83 = num81 + 4f - 14f * num79;
 +				float num84 = num82 + 2f - 14f * num79;
 +				float num85 = num83 + 28f * num79;
 +				float num86 = num84 + 28f * num79;
-+				if (player[k].dead)
++				if (IsaClient.Rendering.HiddenPlayers.HidesDead(player[k]))
 +				{
 +					continue;
 +				}
@@ -131448,7 +131474,7 @@
 +			JungleBiomeInfluence = (float)SceneMetrics.JungleTileCount / (float)SceneMetrics.JungleTileMax,
 +			MushroomBiomeInfluence = SmoothedMushroomLightInfluence,
 +			GraveyardInfluence = GraveyardVisualIntensity,
-+			BloodMoonActive = ((bloodMoon && !WorldView.NoBloodMoonShader) || SceneMetrics.BloodMoonMonolith || LocalPlayer.bloodMoonMonolithShader),
++			BloodMoonActive = ((bloodMoon && !WorldView.NoBloodMoonShader) || (!WorldView.NoMonoliths && (SceneMetrics.BloodMoonMonolith || LocalPlayer.bloodMoonMonolithShader))),
 +			LanternNightActive = LanternNight.LanternsUp
 +		}, out sunColor, out moonColor);
 +		ApplyColorOfTheSkiesToTiles();

@@ -80,6 +80,8 @@ internal static class ClientContent
 		Flag(b, "thor-storm", "Storm Lightning", "The weather's bolt: longer, stops at blocks, shakes the screen and flashes the sky for everyone near. Off: the lightning weapon's bolt.", I.Cloud, () => IsaClient.Rendering.Thor.Storm, v => IsaClient.Rendering.Thor.Storm = v, saveClient: true);
 		b.Page("Songs", HubIcon.Item(508)).Custom = HubSongs.Draw;
 		b.Find("Songs", "Play, write, convert and share songs with the Terraria instruments.", "songs music harp bell midi convert studio piano roll perform");
+		b.Page("Crazy IceRod", HubIcon.Item(I.IceRod)).Custom = HubIceRod.Draw;
+		b.Find("Crazy IceRod", "Your Ice Rod places any tile of the game: blocks, furniture and the ones no item places.", "crazy ice rod icerod place any tile block furniture replace swap build");
 		Lucy(b);
 		Rainbow(b);
 		Brain(b);
@@ -241,6 +243,7 @@ internal static class ClientContent
 		b.Row("Force Dangersense", "Dangersense", "Traps glow.", I.TrapsightPotion, "traps");
 		b.Row("Force Biome Sight", "Biome Sight", "Evil and hallowed blocks glow.", I.BiomeSightPotion, "biome evil");
 		b.Row("Always Render Invisible Tiles/Walls", "See Echo Blocks", "Echo blocks and echo-coated blocks are always visible.", I.EchoBlock, "echo invisible");
+		Flag(b, "see-dead", "See Dead Players", "Dead players are drawn see-through where they are, and on the map. Players using .vanish show up too.", I.Tombstone, () => IsaClient.Rendering.HiddenPlayers.SeeDead, v => IsaClient.Rendering.HiddenPlayers.SeeDead = v, saveClient: true);
 		b.Row("Render Other Player's Wire Kites", "See Others' Wires", "Shows the wires of other players' Grand Design.", I.WireKite, "wire grand design");
 
 		b.Group("Hitboxes", HubIcon.Item(I.Ruler), "Draw the boxes the game uses for hits");
@@ -255,6 +258,7 @@ internal static class ClientContent
 		b.Row("Use GameBoy Shader", "Game Boy Colors", "An unused green handheld look.", I.RainbowDye, "shader gameboy");
 		b.Row("Disable Blood Moon Shader", "No Blood Moon Tint", null, I.BloodMoonStarter, "shader blood moon red");
 		b.Row("Disable Moon Lord Shader", "No Moon Lord Tint", null, I.CelestialSigil, "shader moon lord");
+		b.Row("Disable Monoliths", "No Monolith Effects", "Monoliths no longer change the sky, colors or screen, for you only.", I.VortexMonolith, "monolith shader sky blood moon shimmer noir crt retro party radio pillar");
 		b.Row("Invisible Enemies", "Hide Enemies", "Enemies are not drawn (bosses and town NPCs still are).", I.GhostMask, "hide enemies invisible");
 		b.Row("Dust Level", "Dust Amount", "0% removes dust, 100% is normal.", I.Bottle, "dust particles", wide: true);
 		b.Row("Particle Limiter", "Particle Limit", "How many dust particles can exist at once.", I.Bottle, "particles limit", ".particlelimit", wide: true);
@@ -321,7 +325,10 @@ internal static class ClientContent
 		b.Row("Inform Other Clients", "Show Me to IsaClient Users", "Other IsaClient users see you in their player list. Off = hidden.", I.Megaphone, "share info hidden", ".shareinfo", cheat: false);
 		b.Row("Player Vitals", "Player Health Bars", "Health, mana and defense under every player.", I.LifeformAnalyzer, "hp mana defense", cheat: false);
 		b.Row("Track Players", "Track Players", "See everyone on the map, whatever their team or PvP.", I.Radar, "map players track");
-		b.Row("Disable Invisibility on Players", "See Invisible Players", "Players can never look invisible (unless dead).", I.GhostMask, "invisible");
+		Flag(b, "vanish", "Vanish", "Other players can't see you in the world or on the map, vanilla ones too: they have you as dead (with server-side characters the server says once that you died, and building may not work meanwhile). They still see your projectiles, pets and chat.", I.InvisibilityPotion, () => IsaClient.Networking.Vanish.Enabled, v => IsaClient.Networking.Vanish.Enabled = v);
+		Flag(b, "vanish-buff", "Vanish With the Buff", "Vanish uses the Invisibility buff instead of having you as dead: you can build, but your name can still show.", I.InvisibilityPotion, () => IsaClient.Networking.Vanish.UseBuff, v => IsaClient.Networking.Vanish.UseBuff = v);
+		Flag(b, "follow-vanished", "Follow Vanished Players", "Shows the players a server hides, see-through, from what it still lets through (moves, teleports, projectiles, pets) and by asking for them every few seconds. Some servers hide them completely.", I.GhostMask, () => IsaClient.Networking.VanishDetection.Follow, v => IsaClient.Networking.VanishDetection.Follow = v, saveClient: true);
+		b.Row("Disable Invisibility on Players", "See Invisible Players", "Players can never look invisible, in the world or on the map.", I.GhostMask, "invisible");
 		b.Row("Show Netplay Text", "Connection Info", "Network details at the top of the screen.", I.CellPhone, "netplay network", cheat: false);
 		b.Row("Notify When Server Modifies You", "Server Change Alerts", "A chat message when the server changes your player.", I.Megaphone, "server notify", cheat: false);
 		b.Row("Notify When Players Connect", "Tell Me When Players Join", "Also reveals vanished players that still send data.", I.Megaphone, "join connect vanish", cheat: false);
@@ -584,6 +591,14 @@ internal static class ClientContent
 	{
 		b.Section("settings", "Settings", "How this panel looks and works", HubIcon.Texture("Images/UI/Settings_Inputs_2", new Rectangle(0, 0, 32, 32)), new Color(200, 210, 230));
 		b.Page("Interface", HubIcon.Texture("Images/UI/Settings_Inputs_2", new Rectangle(0, 0, 32, 32)));
+		b.Group("Fair Play", HubIcon.Item(I.ChestLock), "Play like everyone else for a while");
+		HubFeature fair = b.Native("withoutcheats", "Play Without Cheats", "Every cheat off. Visuals, Style, Music, Report a Bug and Settings stay open.", HubIcon.Item(I.ChestLock), FeatureKind.Toggle);
+		fair.GetOn = () => IsaClient.Networking.ServerModes.WithoutCheats;
+		fair.SetOn = IsaClient.Networking.ServerModes.SetWithoutCheats;
+		fair.Details = "Turn it off here, or with the Konami code, and everything comes back as you had it.";
+		fair.Keywords = "legit fair play no cheats vanilla konami disable all";
+		fair.Cheat = false;
+		fair.Wide = true;
 		b.Group("Look", HubIcon.Item(I.RainbowDye), "Make the panel yours");
 		HubFeature theme = b.Native("theme", "Theme", "Colors named after places of the world. Right click goes back.", HubIcon.Item(I.RainbowDye), FeatureKind.Choice);
 		theme.GetValue = () => HubTheme.Current.Name;

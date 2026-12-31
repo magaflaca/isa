@@ -306,27 +306,6 @@ public static class GeneralCommands
 		}
 	}
 
-	/// <summary>.icerod</summary>
-	internal static void IceRodCommand(CommandContext command)
-	{
-		if (command.Player.HeldItem.type == 496)
-		{
-			bool placesIce = command.Player.HeldItem.createTile == 127;
-			command.Player.HeldItem.createTile = (placesIce ? (-1) : 127);
-			command.Player.HeldItem.shoot = (placesIce ? 80 : 0);
-			command.Player.HeldItem.mana = (placesIce ? 6 : 0);
-			if (command.Player.selectedItem == 58)
-			{
-				Main.mouseItem = command.Player.HeldItem.Clone();
-			}
-			ClientChat.Info((!placesIce) ? "Your Ice Rod now places Magical Ice directly." : "Your Ice Rod no longer places Magical Ice directly.");
-		}
-		else
-		{
-			ClientChat.Error("You need to hold an Ice Rod to use this.");
-		}
-	}
-
 	/// <summary>.dd2film</summary>
 	internal static void Dd2FilmCommand(CommandContext command)
 	{

@@ -185,6 +185,11 @@ public static class ClientHub
 				_section = HubPrefs.OpenOnHome ? HubCatalog.Home : (last ?? HubCatalog.Home);
 				_page = (_section == last) ? Utils.Clamp(HubPrefs.LastPage, 0, Math.Max(0, _section.Pages.Count - 1)) : 0;
 			}
+			if (IsaClient.Networking.ServerModes.HidesHubSection(_section.Id))
+			{
+				_section = HubCatalog.FindSection("visuals") ?? _section;
+				_page = 0;
+			}
 		}
 		_wasShown = true;
 		Point raw = new Point(PlayerInput.MouseX, PlayerInput.MouseY);
@@ -460,10 +465,13 @@ public static class ClientHub
 
 	private static IEnumerable<HubSection> VisibleSections()
 	{
-		yield return HubCatalog.Home;
+		if (!IsaClient.Networking.ServerModes.HidesHubSection(HubCatalog.Home.Id))
+		{
+			yield return HubCatalog.Home;
+		}
 		foreach (HubSection section in HubCatalog.Sections)
 		{
-			if (!section.Special && !HubPrefs.HiddenSections.Contains(section.Id))
+			if (!section.Special && !HubPrefs.HiddenSections.Contains(section.Id) && !IsaClient.Networking.ServerModes.HidesHubSection(section.Id))
 			{
 				yield return section;
 			}
@@ -686,7 +694,7 @@ public static class ClientHub
 		{
 			HubKit.Text(sb, hint, fav.Right + 12, r.Y + 7, Theme.Muted * 0.8f, 0.66f);
 		}
-		if (HubKit.Button(sb, "footer:flashthor", flash, "Flash Thor", Theme.Card, "A burst of colored lightning around you, all at once (everyone sees it). Also .thor flash"))
+		if (!IsaClient.Networking.ServerModes.WithoutCheats && HubKit.Button(sb, "footer:flashthor", flash, "Flash Thor", Theme.Card, "A burst of colored lightning around you, all at once (everyone sees it). Also .thor flash"))
 		{
 			IsaClient.Rendering.Thor.Flash();
 		}
@@ -720,6 +728,11 @@ public static class ClientHub
 	private static void DrawBody(SpriteBatch sb, Rectangle body, GameTime time, bool mouseAllowed)
 	{
 		bool searching = !string.IsNullOrWhiteSpace(_search);
+		if (!searching && IsaClient.Networking.ServerModes.HidesHubSection(_section.Id))
+		{
+			EmptyNote(sb, body.X + 4, body.Y + 8, body.Width - 24, HubIcon.Item(Terraria.ID.ItemID.ChestLock), "You are playing without cheats", "To get everything back: Settings > Play Without Cheats.");
+			return;
+		}
 		if (!searching && _section != HubCatalog.Home && IsaClient.Networking.ServerModes.BlocksHubPage(_section.Id, (_section.Pages.Count > 0) ? _section.Pages[Utils.Clamp(_page, 0, _section.Pages.Count - 1)].Title : null))
 		{
 			EmptyNote(sb, body.X + 4, body.Y + 8, body.Width - 24, HubIcon.Item(Terraria.ID.ItemID.ChestLock), "Not on this server", "This server turned off IsaClient's cheats while you play here. Everything comes back when you leave.");

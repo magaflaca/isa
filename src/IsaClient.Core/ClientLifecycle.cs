@@ -115,17 +115,9 @@ public static class ClientLifecycle
 		}
 		try
 		{
-			if (TeleportTools.MapTeleportation && PlayerInput.Triggers.Current.KeyStatusHandler("Map TP") && Main.mapFullscreen && TeleportTools.TryGetMapCoordinates(PlayerInput.UnscaledMouseX, PlayerInput.UnscaledMouseY, out var result) && Main.hasFocus && !MenuState.CustomUIMousedOver)
+			if (TeleportTools.MapTeleportation && PlayerInput.Triggers.Current.KeyStatusHandler("Map TP") && Main.mapFullscreen && TeleportTools.TryGetMapCoordinates(PlayerInput.UnscaledMouseX, PlayerInput.UnscaledMouseY, out _) && Main.hasFocus && !MenuState.CustomUIMousedOver)
 			{
-				Vector2 val = new Vector2((float)result.X * 16f, (float)result.Y * 16f);
-				Main.LocalPlayer.position = val + (Main.LocalPlayer.velocity = Vector2.Zero);
-				Main.LocalPlayer.oldPosition = Main.LocalPlayer.position;
-				Main.LocalPlayer.fallStart = (int)val.X / 16;
-				Main.LocalPlayer.noFallDmg = true;
-				if (Main.netMode != 0)
-				{
-					NetMessage.SendData(13, -1, -1, null, Main.myPlayer);
-				}
+				TeleportTools.TeleportOnMap(PlayerInput.UnscaledMouseX, PlayerInput.UnscaledMouseY);
 			}
 			if (Selection.PasteMode && !Main.gameMenu && Main.hasFocus && Main.mapFullscreen && (PlayerInput.Triggers.JustPressed.MouseRight || (PlayerInput.Triggers.JustPressed.MouseLeft && PlayerInput.Triggers.Current.KeyStatusHandler("Hold for Activator (Map)"))) && !MenuState.CustomUIMousedOver)
 			{
@@ -422,6 +414,7 @@ public static class ClientLifecycle
 		IsaClient.Movement.TeleportTools.UpdateTour();
 		IsaClient.WorldTools.TileSearch.Update();
 		IsaClient.Networking.PeekJoin.Update();
+		IsaClient.Networking.Vanish.Update();
 		IsaClient.Networking.PeekMap.Update();
 		if (Bombs.BombFiller && Selection.SelectionMode && ServerDetection.TShockDisableTime <= 0)
 		{
@@ -509,6 +502,7 @@ public static class ClientLifecycle
 		IsaClient.Plugins.PluginHost.OnEnterWorld();
 		IsaClient.Networking.PeekJoin.OnEnterWorld();
 		IsaClient.Building.PaintWheel.Reset();
+		IsaClient.Building.CrazyIceRod.Reset();
 		IsaClient.Networking.VanishDetection.ResetJoins();
 		if (ShowWelcomeMessage)
 		{

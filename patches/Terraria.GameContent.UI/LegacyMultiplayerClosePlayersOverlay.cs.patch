@@ -13,7 +13,7 @@
  		for (int i = 0; i < 255; i++)
  		{
 -			if (!player[i].active || myPlayer == i || (player[i].dead && !player[i].ghost) || player[myPlayer].team <= 0 || player[myPlayer].team != player[i].team)
-+			if (!player[i].active || myPlayer == i || (player[i].dead && !player[i].ghost) || ((player[myPlayer].team <= 0 || player[myPlayer].team != player[i].team) && !PlayerListPanel.PlayerTracker))
++			if (!player[i].active || myPlayer == i || (IsaClient.Rendering.HiddenPlayers.HidesDead(player[i]) && !player[i].ghost) || ((player[myPlayer].team <= 0 || player[myPlayer].team != player[i].team) && !PlayerListPanel.PlayerTracker))
  			{
  				continue;
  			}

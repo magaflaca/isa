@@ -1,6 +1,6 @@
 --- a/Terraria/NetMessage.cs
 +++ b/Terraria/NetMessage.cs
-@@ -1,3071 +1,3154 @@
+@@ -1,3071 +1,3155 @@
 -using System;
 -using System.IO;
 -using System.Net;
@@ -3549,7 +3549,7 @@
 +				bitsByte26[3] = player8.controlRight;
 +				// IsaClient: riding the carpet like a broom, jump is held for the others (that's when the game shows a carpet).
 +				bitsByte26[4] = player8.controlJump || (number == Main.myPlayer && IsaClient.Movement.CarpetBroom.Riding);
-+				bitsByte26[5] = player8.controlUseItem;
++				bitsByte26[5] = player8.controlUseItem && !IsaClient.Networking.Vanish.HidesItemUse(number);
 +				bitsByte26[6] = player8.direction == 1;
 +				bitsByte26[7] = player8.controlDash;
 +				writer.Write(bitsByte26);
@@ -3614,8 +3614,8 @@
 +				break;
 +			case 16:
 +				writer.Write((byte)number);
-+				writer.Write((short)((number == Main.myPlayer && SelfCommands.Invisibility) ? 0 : Main.player[number].statLife));
-+				writer.Write((short)((number == Main.myPlayer && SelfCommands.Invisibility) ? 0 : Main.player[number].statLifeMax));
++				writer.Write((short)(IsaClient.Networking.Vanish.SendsNoLife(number) ? 0 : Main.player[number].statLife));
++				writer.Write((short)Main.player[number].statLifeMax);
 +				break;
 +			case 17:
 +				writer.Write((byte)number);
@@ -4148,7 +4148,8 @@
 +			{
 +				writer.Write((byte)number);
 +				Player player5 = Main.player[number];
-+				for (int n = 0; n < Player.maxBuffs; n++)
++				int vanishBuffs = IsaClient.Networking.Vanish.WriteBuff(writer, number);
++				for (int n = 0; n < Player.maxBuffs - vanishBuffs; n++)
 +				{
 +					if (player5.buffType[n] > 0 && IsaClient.Networking.Compat1456.KnownBuff(player5.buffType[n]))
 +					{
@@ -5901,7 +5902,7 @@
 +
 +	public static void SendPlayerDeath(int playerTargetIndex, PlayerDeathReason reason, int damage, int direction, bool pvp, int remoteClient = -1, int ignoreClient = -1)
 +	{
-+		if (PlayerCheats.InstantRespawn && Main.netMode == 1)
++		if (PlayerCheats.InstantRespawn && Main.netMode == 1 && !IsaClient.Networking.Vanish.Faking)
 +		{
 +			ChatHelper.SendChatMessageFromClient(Terraria.UI.Chat.ChatManager.Commands.CreateOutgoingMessage("/me " + reason.GetDeathText("").ToString().Trim()));
 +			return;

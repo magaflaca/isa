@@ -1,0 +1,26 @@
+--- a/Terraria.Graphics.Light/LightMap.cs
++++ b/Terraria.Graphics.Light/LightMap.cs
+@@ -69,7 +69,8 @@
+ 
+ 	public void Clear()
+ 	{
+-		for (int i = 0; i < _colors.Length; i++)
++		int cells = System.Math.Min(_colors.Length, _mask.Length);
++		for (int i = 0; i < cells; i++)
+ 		{
+ 			_colors[i].X = 0f;
+ 			_colors[i].Y = 0f;
+@@ -260,10 +261,10 @@
+ 
+ 	public void SetSize(int width, int height)
+ 	{
+-		if (width * height > _colors.Length)
++		if (width * height > _colors.Length || width * height > _mask.Length)
+ 		{
+-			_colors = new Vector3[width * height];
+-			_mask = new LightMaskMode[width * height];
++			IsaClient.Rendering.GrowingBuffer.Fit(ref _colors, width * height);
++			IsaClient.Rendering.GrowingBuffer.Fit(ref _mask, width * height);
+ 		}
+ 		Width = width;
+ 		Height = height;

@@ -49,6 +49,12 @@ public static class NpcControl
 		ClientChat.Info((type == 0) ? "No longer controlling an NPC." : ("Controlled NPC type set to " + NPCID.Search.GetName(type) + " (ID: " + type + "). Spawn one (.spawnmob) and it will follow you."));
 	}
 
+	public static void Release()
+	{
+		ReleaseControlledNpc();
+		ControlledNpcType = 0;
+	}
+
 	private static void ReleaseControlledNpc()
 	{
 		NPC npc = ControlledNpc;

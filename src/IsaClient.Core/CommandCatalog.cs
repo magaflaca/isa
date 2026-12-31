@@ -195,7 +195,7 @@ public static class CommandCatalog
 		CommandRegistry.Register(Combat.KillProjectilesCommand, "killprojectiles", "killproj", "kpj")
 			.Help(CommandSection.Combat, "", "Removes all your projectiles.");
 		CommandRegistry.Register(VanishDetection.FindVanishCommand, "findvanish", "detvanish")
-			.Help(CommandSection.Info, "", "Finds vanished (hidden) players.");
+			.Help(CommandSection.Info, "[follow]", "Finds the players a server hides (vanish) and shows them see-through, as far as it lets something through. follow: keeps looking and following them.");
 		CommandRegistry.Register(PlayerCheats.FreeShopsCommand, "freeshops", "freeshop")
 			.Help(CommandSection.Player, "", "Buy from NPC shops for free.");
 		CommandRegistry.Register(Combat.KillBubbleCommand, "killaura", "killbubble")
@@ -335,7 +335,9 @@ public static class CommandCatalog
 		CommandRegistry.Register(Noclip.RapidPositionCommand, "rapidpos")
 			.Help(CommandSection.Movement, "", "Sends your position more often.");
 		CommandRegistry.Register(WorldView.RevealInvisiblePlayersCommand, "noinvis")
-			.Help(CommandSection.Render, "", "Shows invisible players.");
+			.Help(CommandSection.Render, "", "Shows invisible players, in the world and on the map.");
+		CommandRegistry.Register(HiddenPlayers.SeeDeadCommand, "seedead")
+			.Help(CommandSection.Render, "", "Shows dead players see-through, in the world and on the map (players using .vanish too).");
 		CommandRegistry.Register(WorldView.CrtShaderCommand, "crt", "crtshader")
 			.Help(CommandSection.Render, "", "CRT screen shader.");
 		CommandRegistry.Register(WorldView.GameBoyCommand, "gameboy")
@@ -380,8 +382,8 @@ public static class CommandCatalog
 			.Help(CommandSection.Items, "", "Unlimited snake ropes.");
 		CommandRegistry.Register(ItemTools.InFIceCommand, "infice")
 			.Help(CommandSection.Items, "", "Unlimited Magical Ice.");
-		CommandRegistry.Register(GeneralCommands.IceRodCommand, "icerod")
-			.Help(CommandSection.Items, "", "Your Ice Rod places Magical Ice directly (hold it).");
+		CommandRegistry.Register(CrazyIceRod.Command, "icerod")
+			.Help(CommandSection.Building, "[tile id, id:style or name|on|off|replace]", "Crazy IceRod: your Ice Rod places any tile. 10:12 is style 12 of tile 10. Without a tile it turns on or off.");
 		CommandRegistry.Register(ItemTools.SnakeHCommand, "snh", "snakeh")
 			.Help(CommandSection.Items, "<height|0>", "Custom snake rope height (0 turns it off).");
 		CommandRegistry.Register(GeneralCommands.Dd2FilmCommand, "dd2film")
@@ -394,8 +396,8 @@ public static class CommandCatalog
 			.Help(CommandSection.World, "", "Unlocks every chest in the world.");
 		CommandRegistry.Register(MapTools.ExportMapCommand, "savemap", "exportmap")
 			.Help(CommandSection.World, "", "Saves the map as an image.");
-		CommandRegistry.Register(SelfCommands.TrueInvisibilityCommand, "tinvis")
-			.Help(CommandSection.Player, "", "True invisibility: other players cannot see you (not on TShock).");
+		CommandRegistry.Register(Vanish.Command, "vanish", "tinvis")
+			.Help(CommandSection.Player, "[buff | off]", "Other players cannot see you in the world or on the map, vanilla ones too: they have you as dead. buff: with the Invisibility buff instead.");
 		CommandRegistry.Register(Chests.ExtendChestNameCommand, "fuckchest", "extendchestname")
 			.Help(CommandSection.World, "", "Allows longer chest names.");
 		CommandRegistry.Register(Chests.LocalChestsCommand, "lchest")

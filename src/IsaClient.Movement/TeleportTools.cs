@@ -173,6 +173,21 @@ public static class TeleportTools
 		}
 	}
 
+	public static void TeleportOnMap(int mouseX, int mouseY)
+	{
+		Player player = Main.LocalPlayer;
+		Vector2 point = (new Vector2(mouseX - Main.screenWidth / 2, mouseY - Main.screenHeight / 2) / Main.mapFullscreenScale + Main.mapFullscreenPos) * 16f;
+		player.position = point - player.Size / 2f;
+		player.oldPosition = player.position;
+		player.velocity = Vector2.Zero;
+		player.fallStart = (int)(player.position.Y / 16f);
+		player.noFallDmg = true;
+		if (Main.netMode != 0)
+		{
+			NetMessage.SendData(13, -1, -1, null, Main.myPlayer);
+		}
+	}
+
 	internal static bool TryGetMapCoordinates(int PinX, int PinY, out Point result)
 	{
 		if (!Main.mapFullscreen)
@@ -187,14 +202,14 @@ public static class TeleportTools
 		float num3 = Main.maxTilesX - 10;
 		float num4 = Main.maxTilesY - 10;
 		float mapFullscreenScale = Main.mapFullscreenScale;
-		float num5 = (float)Main.screenWidth / (float)Main.maxTilesX * 0.8f;
+		float num5 = (float)Main.screenWidth / (float)Main.maxTilesX * 0.599f;
 		if (Main.mapFullscreenScale < num5)
 		{
 			Main.mapFullscreenScale = num5;
 		}
-		if (Main.mapFullscreenScale > 16f)
+		if (Main.mapFullscreenScale > 31.2f)
 		{
-			Main.mapFullscreenScale = 16f;
+			Main.mapFullscreenScale = 31.18f;
 		}
 		mapFullscreenScale = Main.mapFullscreenScale;
 		if (Main.mapFullscreenPos.X < num)

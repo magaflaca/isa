@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using IsaClient.Core;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
+using Terraria.GameInput;
 
 namespace IsaClient.Networking;
 
@@ -59,7 +61,14 @@ public static class ServerModes
 	/// <summary>What the server's admins wrote about it (may be empty).</summary>
 	public static string ServerNote { get; private set; } = "";
 
-	public static bool CheatsBlocked => Mode >= IsaMode.NoCheats;
+	[Setting("PlayWithoutCheats")]
+	public static bool WithoutCheats;
+
+	private static bool _withoutCheatsApplied;
+
+	public static bool ServerBlocksCheats => Mode >= IsaMode.NoCheats;
+
+	public static bool CheatsBlocked => ServerBlocksCheats || WithoutCheats;
 
 	public static bool ClientBlocked => Mode == IsaMode.Vanilla;
 
@@ -81,9 +90,13 @@ public static class ServerModes
 		"IsaClient.Building.Placement:PlaceAnywhere,ForceProtectedWalls,BuilderMenu",
 		"IsaClient.Building.Bombs:BombFiller",
 		"IsaClient.Building.PaintWheel:Enabled",
+		"IsaClient.Building.CrazyIceRod:Enabled",
 		"IsaClient.Building.BrushState:TileBrush,WallBrush,EraseBrush,LiquidBrush,TileExploitBrush,TilePaintBrush",
 		"IsaClient.Building.Selection:CopyMode,PasteMode,SelectionMode",
 		"IsaClient.Networking.PacketPacing:BypassPacketProtections",
+		"IsaClient.Networking.Vanish:Enabled",
+		"IsaClient.Networking.VanishDetection:Follow",
+		"IsaClient.Rendering.HiddenPlayers:SeeDead",
 		"IsaClient.Rendering.WorldView:ForceSpelunker,ForceHunter,ForceDangersense,ForceBiomeSight,RenderInvisibleTiles,SeeInvisPlayers,InvisibleEnemies,NoScreenClamp",
 		"IsaClient.Rendering.FullbrightLighting:Percent",
 		"IsaClient.Rendering.Hitboxes:PlayerHitboxes,NpcHitboxes,ProjectileHitboxes,ItemHitboxes",
@@ -98,6 +111,35 @@ public static class ServerModes
 		"IsaClient.Rendering.Cosmetics:ShimmerWalkParticles,DeathParticleCosmeticEnabled,DeathGoreCosmeticEnabled,DeathSoundCosmeticEnabled,DeathCosmeticsForAll,ArmorShadowCosmetic,ArmorOutlineCosmetic,RgbPlayerOutline,RgbNpcIcons,RgbBossIcons,WalkParticleType",
 		"IsaClient.Rendering.WorldView:UseCrt,UseGameBoy,NoBloodMoonShader,NoMoonLordShader,ServerSideCursor,RenderOtherWireKites",
 		"IsaClient.Net.Pipe.PipeNet:Enabled"
+	};
+
+	private static readonly string[] OwnChoiceFields =
+	{
+		"IsaClient.Rendering.Thor:On",
+		"IsaClient.Rendering.LucyChorus:On"
+	};
+
+	private static readonly HashSet<string> OwnChoiceSections = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+	{
+		"visuals", "style", "music", "feedback", "settings"
+	};
+
+	private static readonly HashSet<string> OwnChoiceRows = new HashSet<string>
+	{
+		"Fullbright", "Global Brightness", "Free Camera", "Free Camera Speed", "Force Spelunker", "Force Hunter", "Force Dangersense",
+		"Force Biome Sight", "Always Render Invisible Tiles/Walls", "See Dead Players", "Player Hitboxes", "NPC Hitboxes", "Projectile Hitboxes", "Item Hitboxes",
+		"Invisible Enemies", "Show IDs", "Extra Item Information", "Extra NPC Information", "See Tile Data", "Show Owner of Dropped Items"
+	};
+
+	private static readonly HashSet<CommandSection> OwnChoiceCommandSections = new HashSet<CommandSection>
+	{
+		CommandSection.General, CommandSection.Render, CommandSection.Chat, CommandSection.Music
+	};
+
+	private static readonly HashSet<string> OwnChoiceBlockedCommands = new HashSet<string>
+	{
+		"thor", "lucy", "anim", "tetris", "snake", "snakeart", "breakout", "tetrisart", "pingpong", "ttt", "chess", "scores", "psp", "pokemon",
+		"casino", "bets", "slots", "roulette", "horses", "pluginai", "sendfile", "getfile", "delfile"
 	};
 
 	/// <summary>Panel sections that are cheats (NoCheats hides their pages and greys their cards everywhere).</summary>
@@ -115,6 +157,8 @@ public static class ServerModes
 	private static List<FieldInfo> _cheatFields;
 
 	private static List<FieldInfo> _vanillaFields;
+
+	private static List<FieldInfo> _ownChoiceFields;
 
 	private static List<FieldInfo> Resolve(string[] spec)
 	{
@@ -179,6 +223,7 @@ public static class ServerModes
 		{
 			_cheatFields = Resolve(CheatFields);
 			_vanillaFields = Resolve(VanillaFields);
+			_ownChoiceFields = Resolve(OwnChoiceFields);
 		}
 		HashSet<FieldInfo> wanted = new HashSet<FieldInfo>();
 		if (CheatsBlocked)
@@ -188,6 +233,10 @@ public static class ServerModes
 		if (ClientBlocked)
 		{
 			wanted.UnionWith(_vanillaFields);
+		}
+		if (WithoutCheats)
+		{
+			wanted.UnionWith(_ownChoiceFields);
 		}
 		foreach (FieldInfo field in new List<FieldInfo>(_kept.Keys))
 		{
@@ -276,9 +325,97 @@ public static class ServerModes
 		}
 		if (changed && !quiet)
 		{
-			Notice("That's not allowed on this server.");
+			Notice(NotAllowed("That's not allowed on this server."));
 		}
 		return changed;
+	}
+
+	private static void Refresh()
+	{
+		if (CheatsBlocked)
+		{
+			ApplyFields();
+		}
+		else
+		{
+			ReleaseAll();
+		}
+	}
+
+	public static void SetWithoutCheats(bool on)
+	{
+		if (WithoutCheats == on)
+		{
+			return;
+		}
+		WithoutCheats = on;
+		ApplyOwnChoice();
+		ClientSettings.Save();
+		if (on)
+		{
+			ClientChat.Notice("You are playing without cheats. Turn them back on in Settings > Play Without Cheats, or with the Konami code.");
+		}
+		else
+		{
+			ClientChat.Notice(ServerBlocksCheats ? "This server keeps the cheats off. They come back when you leave it." : "The cheats are back, as you had them.");
+		}
+	}
+
+	private static void ApplyOwnChoice()
+	{
+		_withoutCheatsApplied = WithoutCheats;
+		if (WithoutCheats)
+		{
+			if (IsaClient.Gameplay.NpcControl.ControlledNpc != null || IsaClient.Gameplay.NpcControl.ControlledNpcType != 0)
+			{
+				IsaClient.Gameplay.NpcControl.Release();
+			}
+			if (IsaClient.Movement.NpcBrain.Active)
+			{
+				IsaClient.Movement.NpcBrain.Stop();
+			}
+			CloseWindows(keepVideo: true);
+		}
+		Refresh();
+	}
+
+	private static readonly Keys[] Konami = { Keys.Up, Keys.Up, Keys.Down, Keys.Down, Keys.Left, Keys.Right, Keys.Left, Keys.Right, Keys.B, Keys.A };
+
+	private static readonly List<Keys> _pressed = new List<Keys>();
+
+	private static void ReadKonami()
+	{
+		if (!WithoutCheats || !Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest || PlayerInput.WritingText)
+		{
+			_pressed.Clear();
+			return;
+		}
+		foreach (Keys key in Main.keyState.GetPressedKeys())
+		{
+			if (Main.oldKeyState.IsKeyDown(key))
+			{
+				continue;
+			}
+			_pressed.Add(key);
+			if (_pressed.Count > Konami.Length)
+			{
+				_pressed.RemoveAt(0);
+			}
+		}
+		if (_pressed.Count < Konami.Length)
+		{
+			return;
+		}
+		for (int i = 0; i < Konami.Length; i++)
+		{
+			if (_pressed[i] != Konami[i])
+			{
+				return;
+			}
+		}
+		_pressed.Clear();
+		Terraria.Audio.SoundEngine.PlaySound(Terraria.ID.SoundID.MaxMana);
+		SetWithoutCheats(false);
 	}
 
 	/// <summary>Leaving the server (or the server lifted the limits): everything back as it was.</summary>
@@ -320,7 +457,11 @@ public static class ServerModes
 			// the commands are registered on first use: a first command could be checked before
 			ChatCommands.EnsureRegistered();
 			CommandSection section = CommandRegistry.FindHelp(name ?? "")?.Section;
-			blocked = section == null || !AllowedSections.Contains(section);
+			blocked = ServerBlocksCheats && (section == null || !AllowedSections.Contains(section));
+			if (WithoutCheats && !blocked)
+			{
+				blocked = section == null || !OwnChoiceCommandSections.Contains(section) || OwnChoiceBlockedCommands.Contains(CommandRegistry.FindHelp(name)?.Names[0]);
+			}
 		}
 		if (blocked)
 		{
@@ -329,7 +470,7 @@ public static class ServerModes
 			{
 				return false;
 			}
-			Notice(ClientBlocked ? "IsaClient commands are off on this server." : "That command is not allowed on this server.");
+			Notice(ClientBlocked ? "IsaClient commands are off on this server." : NotAllowed("That command is not allowed on this server."));
 		}
 		return blocked;
 	}
@@ -348,7 +489,17 @@ public static class ServerModes
 	/// <summary>A panel section the server doesn't allow.</summary>
 	public static bool BlocksHubSection(string id)
 	{
-		return CheatsBlocked && id != null && CheatSections.Contains(id);
+		return id != null && ((ServerBlocksCheats && CheatSections.Contains(id)) || (WithoutCheats && !OwnChoiceSections.Contains(id)));
+	}
+
+	public static bool HidesHubSection(string id)
+	{
+		return WithoutCheats && BlocksHubSection(id);
+	}
+
+	public static bool BlocksHubRow(string row)
+	{
+		return WithoutCheats && row != null && OwnChoiceRows.Contains(row);
 	}
 
 	/// <summary>Pages of allowed sections that are cheats (section:page title).</summary>
@@ -373,7 +524,7 @@ public static class ServerModes
 		{
 			return false;
 		}
-		Notice("That's not allowed on this server.");
+		Notice(NotAllowed("That's not allowed on this server."));
 		return true;
 	}
 
@@ -404,8 +555,17 @@ public static class ServerModes
 
 	private static double _lastNotice = -1000.0;
 
+	private static string NotAllowed(string server)
+	{
+		return ServerBlocksCheats ? server : "You are playing without cheats: turn them back on in Settings.";
+	}
+
 	private static void Notice(string text)
 	{
+		if (Main.gameMenu)
+		{
+			return;
+		}
 		if (Main.timeForVisualEffects - _lastNotice < 240.0)
 		{
 			return;
@@ -428,9 +588,14 @@ public static class ServerModes
 			{
 				Mode = IsaMode.None;
 				ServerNote = "";
-				ReleaseAll();
+				Refresh();
 				ServerPopups.Clear();
 				return;
+			}
+			ReadKonami();
+			if (_withoutCheatsApplied != WithoutCheats)
+			{
+				ApplyOwnChoice();
 			}
 			if (CheatsBlocked)
 			{
@@ -509,14 +674,7 @@ public static class ServerModes
 		{
 			ServerNote = ServerNote.Substring(0, 200);
 		}
-		if (mode < IsaMode.NoCheats)
-		{
-			ReleaseAll();
-		}
-		else
-		{
-			ApplyFields();
-		}
+		Refresh();
 		if (closeWindows)
 		{
 			CloseWindows();
@@ -578,7 +736,7 @@ public static class ServerModes
 		ServerPopups.Show(title, body, style, icon);
 	}
 
-	private static void CloseWindows()
+	private static void CloseWindows(bool keepVideo = false)
 	{
 		void Try(Action close)
 		{
@@ -596,7 +754,7 @@ public static class ServerModes
 		Try(() => { if (IsaClient.Psp.PspWindow.IsOpen) { IsaClient.Psp.PspWindow.Close(); } });
 		Try(() => { if (IsaClient.Games.Snake.IsOpen) { IsaClient.Games.Snake.Close(); } });
 		Try(() => { if (IsaClient.Games.Tetris.IsOpen) { IsaClient.Games.Tetris.Close(); } });
-		Try(() => { if (IsaClient.Video.VideoPlayer.HasVideo) { IsaClient.Video.VideoPlayer.Close(); } });
+		Try(() => { if (!keepVideo && IsaClient.Video.VideoPlayer.HasVideo) { IsaClient.Video.VideoPlayer.Close(); } });
 	}
 
 	private static void Send(byte type, Action<BinaryWriter> body)

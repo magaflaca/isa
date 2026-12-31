@@ -425,6 +425,9 @@ public static class TestHarness
 		case "state":
 			Log($"pos={Main.LocalPlayer.Center / 16f} sel={Selection.SelectionMode} A={Selection.SelectionA} B={Selection.SelectionB} paste={Selection.PasteMode} copied={Selection.CopiedTiles.Count} tshock={ServerDetection.OnTshockServer} noclip={Noclip.Enabled} maptp={TeleportTools.MapTeleportation} panel={InputState.TildeTerminal} concurrentPastes={Selection.ConcurrentPastes} fills={Selection.ConcurrentFillOrDels} queued={PacketPacing.QueuedPackets} brushQueue={BrushOperations.TilesToBrush.Count}");
 			break;
+		case "players":
+			Log("players me=" + Main.myPlayer + " slots=" + string.Join(" | ", Main.player.Take(255).Where(p => p != null && p.active).Select(p => $"{p.whoAmI}:{p.name} dead={p.dead} life={p.statLife}/{p.statLifeMax} hidden={p.ShouldNotDraw} invis={p.invis} anim={p.itemAnimation} pos={(int)(p.position.X / 16f)},{(int)(p.position.Y / 16f)} head={p.headPosition}")));
+			break;
 		case "tile":
 		{
 			string[] parts = arg.Split(' ');

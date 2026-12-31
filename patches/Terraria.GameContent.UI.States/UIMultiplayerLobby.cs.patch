@@ -98,3 +98,12 @@
  		if (num != 0)
  		{
  			return num;
+@@ -1642,7 +1671,7 @@
+ 
+ 	private static bool CanWorldBeJoinedByActivePlayer(WorldFileData file)
+ 	{
+-		bool num = Main.ActivePlayerFileData.Player.difficulty == 3;
++		bool num = Main.ActivePlayerFileData.Player?.difficulty == 3;
+ 		bool flag = file.GameMode == 3;
+ 		return num == flag;
+ 	}

@@ -131,10 +131,20 @@ public static class PaintWheel
 		return (BrushState.HoldingPaintBrush || BrushState.HoldingPaintRoller) && !Selection.SelectionMode && !Selection.PasteMode && !Selection.CopyMode;
 	}
 
+	private static bool PointsAtSmartTile()
+	{
+		return Main.SmartInteractShowingGenuine && Main.SmartInteractNPC == -1 && Main.SmartInteractProj == -1 && Main.SmartInteractTileCoordsSelected.Contains(Main.MouseWorld.ToTileCoordinates());
+	}
+
+	public static bool ClaimsRightClick(Player player)
+	{
+		return player.whoAmI == Main.myPlayer && CanBeOpen(player) && !PointsAtSmartTile();
+	}
+
 	/// <summary>The right click is for something else: a chest, an NPC, the panel, or the client's own paint brush.</summary>
 	private static bool RightClickTaken(Player player)
 	{
-		if (player.mouseInterface || player.lastMouseInterface || player.noThrow != 0 || Main.HoveringOverAnNPC || Main.SmartInteractShowingGenuine)
+		if (player.mouseInterface || player.lastMouseInterface || player.noThrow != 0 || Main.HoveringOverAnNPC || PointsAtSmartTile())
 		{
 			return true;
 		}

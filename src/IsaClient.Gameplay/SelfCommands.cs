@@ -8,7 +8,7 @@ using IsaClient.Networking;
 
 namespace IsaClient.Gameplay;
 
-/// <summary>Commands about yourself: forced death, difficulty, invisibility, forced buff immunity, achievements.</summary>
+/// <summary>Commands about yourself: forced death, difficulty, forced buff immunity, achievements.</summary>
 public static class SelfCommands
 {
 	/// <summary>.unlockachievements: completes the achievements that are only luck or hard to trigger.</summary>
@@ -37,9 +37,6 @@ public static class SelfCommands
 		}
 		ClientChat.Info("Completed " + done + " achievement conditions.");
 	}
-
-	/// <summary>.tinvis: your HP is sent as 0 so other clients think you are dead and stop drawing you.</summary>
-	public static bool Invisibility;
 
 	public static bool[] BuffForceImmune = new bool[BuffID.Count];
 
@@ -190,18 +187,6 @@ public static class SelfCommands
 	internal static void UnlockAchievementsCommand(CommandContext command)
 	{
 		UnlockHiddenAchievements();
-	}
-
-	/// <summary>.tinvis</summary>
-	internal static void TrueInvisibilityCommand(CommandContext command)
-	{
-		Invisibility = !Invisibility;
-		ClientChat.Info(Invisibility ? "You are now invisible." : "You are no longer invisible.");
-		if (Invisibility && ServerDetection.OnTshockServer)
-		{
-			ClientChat.Notice("Doesn't work on TShock servers.");
-		}
-		NetMessage.SendData(16, -1, -1, null, Main.myPlayer);
 	}
 
 	/// <summary>.blockbuff / .bbuff</summary>

@@ -172,7 +172,7 @@ public static class Updater
 		if (IsModal)
 		{
 			_capturedLeft = Main.mouseLeft;
-			_capturedLeftRelease = Main.mouseLeftRelease;
+			_capturedLeftRelease = MenuMouse.JustPressed;
 			_capturedRight = Main.mouseRight;
 			_capturedRightRelease = Main.mouseRightRelease;
 			Main.mouseLeft = false;

@@ -24,7 +24,7 @@ public static class RenderMenu
 		"Player Hitboxes", "NPC Hitboxes", "Projectile Hitboxes", "Item Hitboxes", "Hitbox Style", "Force Spelunker",
 		"Force Hunter", "Force Dangersense", "Force Biome Sight", "Always Render Invisible Tiles/Walls",
 		"Render Other Player's Wire Kites", "Disable Invisibility on Players", "Use CRT Shader", "Use GameBoy Shader",
-		"Disable Blood Moon Shader", "Disable Moon Lord Shader", "Use Windows Cursor", "Enhanced Chat Box",
+		"Disable Blood Moon Shader", "Disable Moon Lord Shader", "Disable Monoliths", "Use Windows Cursor", "Enhanced Chat Box",
 		"Keep Chat Between Worlds", "Keep SSC Character (One-Way)", "Two-Way SSC Sync", "Mute Game Sound",
 		"View Protected Chests", "Extended Zoom Out", "Fullbright", "Minimum Zoom", "Global Brightness", "Dust Level",
 		"Disable All"
@@ -113,6 +113,11 @@ public static class RenderMenu
 			return MenuControls.MakeToggle(cheat, color, () => WorldView.NoMoonLordShader, delegate(UIMouseEvent evt)
 			{
 				MenuControls.OnToggleClicked(evt, cheat, ref WorldView.NoMoonLordShader);
+			});
+		case "Disable Monoliths":
+			return MenuControls.MakeToggle(cheat, color, () => WorldView.NoMonoliths, delegate(UIMouseEvent evt)
+			{
+				MenuControls.OnToggleClicked(evt, cheat, ref WorldView.NoMonoliths);
 			});
 		case "Dust Level":
 			return MenuControls.MakeSlider(cheat, color, () => "Dust Level: " + AntiLag.DustLevel + "%", () => (float)AntiLag.DustLevel / 100f, delegate(float f)
@@ -265,6 +270,7 @@ public static class RenderMenu
 			"Use GameBoy Shader" => "Use the unused GameBoy Shader.\nMay not be visually pleasing - please disable if your eyes hurt.",
 			"Disable Blood Moon Shader" => "Disables the shader during a Blood Moon.",
 			"Disable Moon Lord Shader" => "Disables the annoying shader when Moon Lord is alive.",
+			"Disable Monoliths" => "The screen looks normal next to a monolith, or with one worn as an accessory.",
 			"Dust Level" => "How much dust should be created overall.\n100% is normal, 0% disables dust.\nHold LeftShift to adjust this by 10%.",
 			_ => null,
 		};

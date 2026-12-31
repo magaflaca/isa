@@ -13,7 +13,7 @@
  			Player player3 = player[i];
  			bool flag = player3.spectating == myPlayer;
 -			if (!player3.active || (player3.dead && !flag && !player3.ghost) || player3.team != player2.team)
-+			if (!player3.active || (player3.dead && !flag && !player3.ghost) || (player3.team != player2.team && !PlayerListPanel.PlayerTracker))
++			if (!player3.active || (IsaClient.Rendering.HiddenPlayers.HidesDead(player3) && !flag && !player3.ghost) || (player3.team != player2.team && !PlayerListPanel.PlayerTracker))
  			{
  				continue;
  			}

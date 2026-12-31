@@ -24,7 +24,7 @@ internal static class ReportBuilder
 			("Where", Safe(Where)),
 			("System", Safe(SystemLine)),
 			("Graphics", Safe(() => GraphicsBackend.Summary + (IsaClient.Rendering.GraphicsRebuild.Rebuilds > 0 ? " · device recreated " + IsaClient.Rendering.GraphicsRebuild.Rebuilds + "x" : "") + (IsaClient.Core.StaleLibraries.Summary.Length > 0 ? " · " + IsaClient.Core.StaleLibraries.Summary : ""))),
-			("Memory", Safe(() => (Process.GetCurrentProcess().WorkingSet64 >> 20) + " MB used")),
+			("Memory", Safe(Memory)),
 			("Plugins", Safe(Plugins))
 		};
 	}
@@ -41,6 +41,13 @@ internal static class ReportBuilder
 			return "Main menu";
 		}
 		return (Main.netMode == 1) ? "Multiplayer" : ("Singleplayer (" + Main.worldName + ")");
+	}
+
+	private static string Memory()
+	{
+		using Process game = Process.GetCurrentProcess();
+		string text = (game.WorkingSet64 >> 20) + " MB used · " + (game.PrivateMemorySize64 >> 20) + " MB reserved · " + (GC.GetTotalMemory(false) >> 20) + " MB game objects";
+		return Main.gameMenu ? text : (text + " · zoom " + Math.Round(Main.GameZoomTarget * 100f) + "%");
 	}
 
 	private static string SystemLine()

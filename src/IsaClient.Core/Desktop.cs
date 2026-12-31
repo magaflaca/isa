@@ -115,8 +115,18 @@ public static class Desktop
 		thread.Start();
 	}
 
+	private static readonly Stopwatch _sinceOpened = new Stopwatch();
+
+	private static string _lastOpened;
+
 	public static void Open(string pathOrUrl)
 	{
+		if (pathOrUrl == _lastOpened && _sinceOpened.IsRunning && _sinceOpened.ElapsedMilliseconds < 1000)
+		{
+			return;
+		}
+		_lastOpened = pathOrUrl;
+		_sinceOpened.Restart();
 		try
 		{
 			switch (HostOS.Kind)

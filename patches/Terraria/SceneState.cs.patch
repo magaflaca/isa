@@ -8,31 +8,56 @@
  
  namespace Terraria;
  
-@@ -106,14 +107,14 @@
+@@ -106,14 +107,15 @@
  		ManageSpecialBiomeVisuals("Nebula", metrics.CloseEnoughToNebulaTower, metrics.ClosestNPCPosition[507] - new Vector2(0f, 10f));
  		ManageSpecialBiomeVisuals("Vortex", metrics.CloseEnoughToVortexTower, metrics.ClosestNPCPosition[422] - new Vector2(0f, 10f));
  		ManageSpecialBiomeVisuals("Solar", metrics.CloseEnoughToSolarTower, metrics.ClosestNPCPosition[517] - new Vector2(0f, 10f));
 -		ManageSpecialBiomeVisuals("MoonLord", metrics.ClosestNPCPosition[398] != Vector2.Zero);
 +		ManageSpecialBiomeVisuals("MoonLord", metrics.ClosestNPCPosition[398] != Vector2.Zero && !WorldView.NoMoonLordShader);
++		bool monoliths = !WorldView.NoMonoliths;
  		bool flag4 = metrics.CloseEnoughToSolarTower || metrics.CloseEnoughToVortexTower || metrics.CloseEnoughToNebulaTower || metrics.CloseEnoughToStardustTower;
- 		ManageSpecialBiomeVisuals("MonolithVortex", (!flag4 && metrics.ActiveMonolithType == 0) || perspectivePlayer.vortexMonolithShader);
- 		ManageSpecialBiomeVisuals("MonolithNebula", (!flag4 && metrics.ActiveMonolithType == 1) || perspectivePlayer.nebulaMonolithShader);
- 		ManageSpecialBiomeVisuals("MonolithStardust", (!flag4 && metrics.ActiveMonolithType == 2) || perspectivePlayer.stardustMonolithShader);
- 		ManageSpecialBiomeVisuals("MonolithSolar", (!flag4 && metrics.ActiveMonolithType == 3) || perspectivePlayer.solarMonolithShader);
- 		ManageSpecialBiomeVisuals("MonolithMoonLord", (!flag4 && metrics.ActiveMonolithType == 4) || perspectivePlayer.moonLordMonolithShader);
+-		ManageSpecialBiomeVisuals("MonolithVortex", (!flag4 && metrics.ActiveMonolithType == 0) || perspectivePlayer.vortexMonolithShader);
+-		ManageSpecialBiomeVisuals("MonolithNebula", (!flag4 && metrics.ActiveMonolithType == 1) || perspectivePlayer.nebulaMonolithShader);
+-		ManageSpecialBiomeVisuals("MonolithStardust", (!flag4 && metrics.ActiveMonolithType == 2) || perspectivePlayer.stardustMonolithShader);
+-		ManageSpecialBiomeVisuals("MonolithSolar", (!flag4 && metrics.ActiveMonolithType == 3) || perspectivePlayer.solarMonolithShader);
+-		ManageSpecialBiomeVisuals("MonolithMoonLord", (!flag4 && metrics.ActiveMonolithType == 4) || perspectivePlayer.moonLordMonolithShader);
 -		ManageSpecialBiomeVisuals("BloodMoon", Main.bloodMoon || metrics.BloodMoonMonolith || perspectivePlayer.bloodMoonMonolithShader);
-+		ManageSpecialBiomeVisuals("BloodMoon", (Main.bloodMoon && !WorldView.NoBloodMoonShader) || metrics.BloodMoonMonolith || perspectivePlayer.bloodMoonMonolithShader);
++		ManageSpecialBiomeVisuals("MonolithVortex", monoliths && ((!flag4 && metrics.ActiveMonolithType == 0) || perspectivePlayer.vortexMonolithShader));
++		ManageSpecialBiomeVisuals("MonolithNebula", monoliths && ((!flag4 && metrics.ActiveMonolithType == 1) || perspectivePlayer.nebulaMonolithShader));
++		ManageSpecialBiomeVisuals("MonolithStardust", monoliths && ((!flag4 && metrics.ActiveMonolithType == 2) || perspectivePlayer.stardustMonolithShader));
++		ManageSpecialBiomeVisuals("MonolithSolar", monoliths && ((!flag4 && metrics.ActiveMonolithType == 3) || perspectivePlayer.solarMonolithShader));
++		ManageSpecialBiomeVisuals("MonolithMoonLord", monoliths && ((!flag4 && metrics.ActiveMonolithType == 4) || perspectivePlayer.moonLordMonolithShader));
++		ManageSpecialBiomeVisuals("BloodMoon", (Main.bloodMoon && !WorldView.NoBloodMoonShader) || (monoliths && (metrics.BloodMoonMonolith || perspectivePlayer.bloodMoonMonolithShader)));
  		bool flag5 = Main.UseStormEffects && flag;
  		bool flag6 = !Main.dayTime && !flag5 && Main.GraveyardVisualIntensity < 0.5f;
  		ManageSpecialBiomeVisuals("Aurora", metrics.ZoneSnow && flag6);
-@@ -124,8 +125,8 @@
+@@ -122,12 +124,12 @@
+ 		bool flag7 = flag2 || flag3 || perspectivePlayer.sunScorchCounter > 0;
+ 		ManageSpecialBiomeVisuals("HeatDistortion", Main.UseHeatDistortion && flag7);
  		ManageSpecialBiomeVisuals("Graveyard", Main.GraveyardVisualIntensity > 0f);
- 		ManageSpecialBiomeVisuals("Sepia", Main.onlyDontStarveWorld ^ (perspectivePlayer.dontStarveShader || metrics.RadioThingMonolith));
- 		ManageSpecialBiomeVisuals("Noir", metrics.NoirMonolith || perspectivePlayer.noirShader);
+-		ManageSpecialBiomeVisuals("Sepia", Main.onlyDontStarveWorld ^ (perspectivePlayer.dontStarveShader || metrics.RadioThingMonolith));
+-		ManageSpecialBiomeVisuals("Noir", metrics.NoirMonolith || perspectivePlayer.noirShader);
 -		ManageSpecialBiomeVisuals("CRT", metrics.CRTMonolith || perspectivePlayer.CRTMonolithShader);
 -		ManageSpecialBiomeVisuals("Test2", metrics.RetroMonolith || perspectivePlayer.retroMonolithShader);
-+		ManageSpecialBiomeVisuals("CRT", metrics.CRTMonolith || perspectivePlayer.CRTMonolithShader || WorldView.UseCrt);
-+		ManageSpecialBiomeVisuals("Test2", metrics.RetroMonolith || perspectivePlayer.retroMonolithShader || WorldView.UseGameBoy);
++		ManageSpecialBiomeVisuals("Sepia", Main.onlyDontStarveWorld ^ (monoliths && (perspectivePlayer.dontStarveShader || metrics.RadioThingMonolith)));
++		ManageSpecialBiomeVisuals("Noir", monoliths && (metrics.NoirMonolith || perspectivePlayer.noirShader));
++		ManageSpecialBiomeVisuals("CRT", (monoliths && (metrics.CRTMonolith || perspectivePlayer.CRTMonolithShader)) || WorldView.UseCrt);
++		ManageSpecialBiomeVisuals("Test2", (monoliths && (metrics.RetroMonolith || perspectivePlayer.retroMonolithShader)) || WorldView.UseGameBoy);
  		ManageSpecialBiomeVisuals("WaterDistortion", Main.WaveQuality > 0);
- 		bool flag8 = metrics.TownNPCCount > 0 || metrics.PartyMonolithCount > 0;
+-		bool flag8 = metrics.TownNPCCount > 0 || metrics.PartyMonolithCount > 0;
++		bool flag8 = metrics.TownNPCCount > 0 || (monoliths && metrics.PartyMonolithCount > 0);
  		MoveTowards(ref SkyManager.Instance["Party"].Opacity, flag8 ? 1 : 0, 0.01f);
+ 		if (Filters.Scene["Graveyard"].IsActive())
+ 		{
+@@ -328,8 +330,9 @@
+ 
+ 	private void UpdateShimmer(SceneMetrics metrics)
+ 	{
+-		bool flag = metrics.ShimmerMonolithState == 1 || metrics.ZoneShimmer || metrics.PerspectivePlayer.shimmerMonolithShader || (metrics.PerspectivePlayer.shimmering && metrics.UndergroundForShimmering);
+-		if (metrics.ShimmerMonolithState == 2)
++		bool monoliths = !WorldView.NoMonoliths;
++		bool flag = (monoliths && (metrics.ShimmerMonolithState == 1 || metrics.PerspectivePlayer.shimmerMonolithShader)) || metrics.ZoneShimmer || (metrics.PerspectivePlayer.shimmering && metrics.UndergroundForShimmering);
++		if (monoliths && metrics.ShimmerMonolithState == 2)
+ 		{
+ 			flag = false;
+ 		}

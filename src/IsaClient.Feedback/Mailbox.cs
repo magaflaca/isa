@@ -121,7 +121,7 @@ public static class Mailbox
 		if (IsModal)
 		{
 			_left = Main.mouseLeft;
-			_leftRelease = Main.mouseLeftRelease;
+			_leftRelease = MenuMouse.JustPressed;
 			Main.mouseLeft = false;
 			Main.mouseLeftRelease = false;
 			Main.mouseRight = false;

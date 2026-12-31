@@ -131,6 +131,10 @@ internal sealed class HubFeature
 			{
 				return true;
 			}
+			if (IsaClient.Networking.ServerModes.BlocksHubRow((Row != null) ? Row.Name : Title))
+			{
+				return true;
+			}
 			if (Row != null)
 			{
 				return Row.Disabled;

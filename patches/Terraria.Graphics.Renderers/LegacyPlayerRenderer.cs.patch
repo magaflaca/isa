@@ -1,0 +1,22 @@
+--- a/Terraria.Graphics.Renderers/LegacyPlayerRenderer.cs
++++ b/Terraria.Graphics.Renderers/LegacyPlayerRenderer.cs
+@@ -35,7 +35,18 @@
+ 	{
+ 		foreach (Player player in players)
+ 		{
+-			DrawPlayerFull(camera, player);
++			bool changed = IsaClient.Rendering.HiddenPlayers.BeginDraw(player);
++			try
++			{
++				DrawPlayerFull(camera, player);
++			}
++			finally
++			{
++				if (changed)
++				{
++					IsaClient.Rendering.HiddenPlayers.EndDraw(player);
++				}
++			}
+ 		}
+ 	}
+ 

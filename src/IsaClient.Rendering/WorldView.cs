@@ -39,6 +39,9 @@ public static class WorldView
 	[Setting("DisableMoonLordShader", Remembered = true)]
 	public static bool NoMoonLordShader;
 
+	[Setting("DisableMonoliths", Remembered = true)]
+	public static bool NoMonoliths;
+
 	[Setting("ParticleCursor", Remembered = true)]
 	public static bool ServerSideCursor;
 
@@ -61,6 +64,7 @@ public static class WorldView
 		UseGameBoy = false;
 		NoBloodMoonShader = false;
 		NoMoonLordShader = false;
+		NoMonoliths = false;
 		AntiLag.DustLevel = 100;
 	}
 
