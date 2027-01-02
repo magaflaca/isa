@@ -281,6 +281,12 @@ public static class SchematicFiles
 							{
 								FileFrameImportant = null;
 							}
+							if (Selection.CopiedTiles.Count == 0)
+							{
+								Selection.PasteMode = false;
+								Selection.OpeningTEDITSchematic = false;
+								return;
+							}
 							ClientChat.Info($"Selected: {text2}  |  Size: [X: {num2}, Y: {num3}]  |  Version: {num}");
 							Selection.OpeningTEDITSchematic = false;
 						}
@@ -535,7 +541,10 @@ public static class SchematicFiles
 				}
 				catch (Exception ex)
 				{
-					ClientChat.Error($"Something broke in LoadAllTileData!\n{ex}");
+					list.Clear();
+					Selection.SchematicSizeX = 0;
+					Selection.SchematicSizeY = 0;
+					ClientChat.Error($"{schematicName} can't be opened: the file is damaged or incomplete. Download it or save it again.");
 					ClientLog.LogException(ex);
 					return list;
 				}

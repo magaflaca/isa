@@ -104,7 +104,7 @@ public static class Selection
 		}
 	}
 
-	public static bool PasteCancelEnabled => ConcurrentPastes > 0;
+	public static bool PasteCancelEnabled => ConcurrentPastes > 0 || PasteCheck.Running;
 
 	public static bool FillOrDelCancelEnabled
 	{

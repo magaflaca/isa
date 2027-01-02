@@ -33,6 +33,10 @@ internal sealed class PhotoResult
 
 	public List<TileCopy> Tiles;
 
+	public bool Remakable;
+
+	public bool OnlyPlaceable;
+
 	/// <summary>The picture after size and filters (what is matched), and how the blocks look; both PreviewWidth x PreviewHeight.</summary>
 	public Color[] Before;
 
@@ -102,6 +106,7 @@ internal static class PhotoImport
 		Saturation = 100;
 		AlphaCut = 30;
 		GemsparkOnly = false;
+		Placeable = true;
 	}
 
 	[Setting("DrawPhotoPlain", Min = 0, Max = 100)]
@@ -118,6 +123,11 @@ internal static class PhotoImport
 
 	[Setting("DrawPhotoGemsparkOnly")]
 	public static bool GemsparkOnly = false;
+
+	[Setting("DrawPhotoPlaceable")]
+	public static bool Placeable = true;
+
+	public static bool OnlyPlaceable => Placeable && Main.netMode == 1;
 
 	public static bool IsGemspark(bool wall, int type)
 	{
@@ -244,6 +254,11 @@ internal static class PhotoImport
 	public static void Arm()
 	{
 		PhotoResult last = Last;
+		if (last != null && Target != 2 && last.Remakable && last.OnlyPlaceable != OnlyPlaceable)
+		{
+			Refresh(arm: true);
+			return;
+		}
 		if (last != null && !Selection.OpeningTEDITSchematic)
 		{
 			ArmPaste(last);
@@ -338,6 +353,7 @@ internal static class PhotoImport
 		}
 		Adjust(image);
 		Status = (Target == 0 || BlockColors.IsMeasured ? "" : IsaClient.Languages.L10n.T("Measuring block colors (only the first time)...") + " ") + IsaClient.Languages.L10n.T("Matching colors...");
+		bool placeable = OnlyPlaceable;
 		PhotoPalette palette = PhotoPalette.Current();
 		int[] picks = Pick(image, palette, () => job != _job);
 		if (picks == null || job != _job)
@@ -348,6 +364,8 @@ internal static class PhotoImport
 		result.SourceWidth = sourceWidth;
 		result.SourceHeight = sourceHeight;
 		result.Fitted = fitted;
+		result.OnlyPlaceable = placeable;
+		result.Remakable = true;
 		return result;
 	}
 
@@ -651,7 +669,7 @@ internal sealed class PhotoPalette
 	public static PhotoPalette Current()
 	{
 		int mode = Math.Max(0, Math.Min(2, PixelArt.DrawPhotoType));
-		string key = mode + "|" + PhotoImport.Target + "|" + PhotoImport.Match + "|" + PhotoImport.Plain + "|" + PhotoImport.UsePaint + "|" + PhotoImport.OddPaints + "|" + PhotoImport.Glow + "|" + PhotoImport.GemsparkOnly;
+		string key = mode + "|" + PhotoImport.Target + "|" + PhotoImport.Match + "|" + PhotoImport.Plain + "|" + PhotoImport.UsePaint + "|" + PhotoImport.OddPaints + "|" + PhotoImport.Glow + "|" + PhotoImport.GemsparkOnly + "|" + PhotoImport.OnlyPlaceable;
 		PhotoPalette palette = _current;
 		if (palette != null && key == _currentKey)
 		{
@@ -665,6 +683,10 @@ internal sealed class PhotoPalette
 				continue;
 			}
 			if (PhotoImport.GemsparkOnly && !PhotoImport.IsGemspark(e.Wall, e.Type))
+			{
+				continue;
+			}
+			if (PhotoImport.OnlyPlaceable && !PlaceableBlocks.Arrives(e.Wall, e.Type))
 			{
 				continue;
 			}

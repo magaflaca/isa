@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using IsaClient.Building;
 using IsaClient.Core;
 using IsaClient.Gameplay;
 using IsaClient.Items;
@@ -633,7 +634,7 @@ internal static class HubItemEditor
 		b = Number(sb, "placestyle", "Place style", I.StoneBlock, x + half + 8, b, half, item.placeStyle, 0, 120, 10000, 0, v => item.placeStyle = (int)v);
 		y = Math.Max(a, b) + 6;
 		y = Section(sb, "What it places", "Pick an item that places something: this one will place the same.", x, y, width);
-		y = PlaceRow(sb, "tile", "Places block", (item.createTile >= 0) ? TileName(item.createTile) : null, x, y, width, Picker.PlaceTile, () => { item.createTile = -1; });
+		y = PlaceRow(sb, "tile", "Places block", (item.createTile >= 0) ? TileName(item.createTile, item.placeStyle) : null, x, y, width, Picker.PlaceTile, () => { item.createTile = -1; });
 		y = PlaceRow(sb, "wall", "Places wall", (item.createWall > 0) ? WallName(item.createWall) : null, x, y, width, Picker.PlaceWall, () => { item.createWall = -1; });
 		return y;
 	}
@@ -1393,11 +1394,25 @@ internal static class HubItemEditor
 
 		public int Icon;
 
+		public CrazyIceRod.TileKind Tile;
+
+		public string Hint => Name + ((Id > 0) ? ("  #" + Id) : "") + ((Tile != null) ? ("  (" + Tile.Internal + " " + Tile.Id + ")") : "");
+
 		public PickEntry(int id, string name, int icon)
 		{
 			Id = id;
 			Name = name;
 			Icon = icon;
+		}
+
+		public bool Matches(string text, int number)
+		{
+			return Id == number || (Tile != null && (Tile.Type == number || Tile.Id == text || Has(Tile.Internal, text))) || Has(Name, text);
+		}
+
+		private static bool Has(string name, string text)
+		{
+			return name.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0;
 		}
 	}
 
@@ -1441,11 +1456,15 @@ internal static class HubItemEditor
 					string name = Lang.GetItemNameValue(pair.Key);
 					if (!string.IsNullOrWhiteSpace(name))
 					{
-						list.Add(new PickEntry(pair.Key, name, pair.Key));
+						list.Add(new PickEntry(pair.Key, name, pair.Key) { Tile = (picker == Picker.PlaceTile) ? CrazyIceRod.KindOf(s.createTile, s.placeStyle) : null });
 					}
 				}
 			}
 			list.Sort((a, b) => a.Id.CompareTo(b.Id));
+			if (picker == Picker.PlaceTile)
+			{
+				list.InsertRange(0, CrazyIceRod.WithoutItem().Select((k, i) => new PickEntry(-1 - i, k.Name, 0) { Tile = k }));
+			}
 			break;
 		case Picker.Projectile:
 			for (int t = 1; t < ProjectileID.Count; t++)
@@ -1499,8 +1518,8 @@ internal static class HubItemEditor
 		y += 38;
 		List<PickEntry> all = PickList(_picker);
 		string q = _pickerSearch.Trim();
-		bool number = int.TryParse(q, out int qid);
-		List<PickEntry> results = (q.Length == 0) ? all : all.Where(e => (number && e.Id == qid) || e.Name.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+		int number = int.TryParse(q, out int qid) ? qid : int.MinValue;
+		List<PickEntry> results = (q.Length == 0) ? all : all.Where(e => e.Matches(q, number)).ToList();
 		Rectangle area = new Rectangle(x, y, width, Math.Max(260, ClientHub.PageViewHeight - 320));
 		HubKit.Box(sb, area, Color.Black * 0.25f);
 		Rectangle inner = new Rectangle(area.X + 6, area.Y + 6, area.Width - 22, area.Height - 12);
@@ -1544,13 +1563,18 @@ internal static class HubItemEditor
 				{
 					sb.Draw(TextureAssets.Buff[e.Id].Value, icon, Color.White);
 				}
+				else if (e.Id < 0)
+				{
+					float fit = Math.Min(1f, icon.Width / (Math.Max(e.Tile.Width, e.Tile.Height) * 16f));
+					CrazyIceRod.DrawTile(sb, e.Tile, icon.Center.ToVector2() - new Vector2(e.Tile.Width, e.Tile.Height) * 8f * fit, fit, Color.White);
+				}
 				else
 				{
 					HubIcon.Item(e.Icon).Draw(sb, icon, Color.White, 1f);
 				}
-				if (hover && HubInput.Hover("itemed:pick:" + e.Id, e.Name + "  #" + e.Id))
+				if (hover && HubInput.Hover("itemed:pick:" + e.Id, e.Hint))
 				{
-					Picked(e.Id);
+					Picked(e);
 				}
 			}
 		}
@@ -1563,8 +1587,9 @@ internal static class HubItemEditor
 		return area.Bottom + 24;
 	}
 
-	private static void Picked(int id)
+	private static void Picked(PickEntry entry)
 	{
+		int id = entry.Id;
 		Picker picker = _picker;
 		_picker = Picker.None;
 		HubInput.Sound(12);
@@ -1602,13 +1627,10 @@ internal static class HubItemEditor
 			After(item, resend: true);
 			return;
 		case Picker.PlaceTile:
-			if (ContentSamples.ItemsByType.TryGetValue(id, out Item tileItem))
-			{
-				item.createTile = tileItem.createTile;
-				item.placeStyle = tileItem.placeStyle;
-				item.useStyle = (item.useStyle == 0) ? 1 : item.useStyle;
-				item.consumable = item.consumable || tileItem.consumable;
-			}
+			item.createTile = entry.Tile.Type;
+			item.placeStyle = entry.Tile.Style;
+			item.useStyle = (item.useStyle == 0) ? 1 : item.useStyle;
+			item.consumable = item.consumable || (id > 0 && ContentSamples.ItemsByType[id].consumable);
 			break;
 		case Picker.PlaceWall:
 			if (ContentSamples.ItemsByType.TryGetValue(id, out Item wallItem))
@@ -1976,16 +1998,10 @@ internal static class HubItemEditor
 		return IsaClient.Languages.L10n.T("Snail");
 	}
 
-	private static string TileName(int tile)
+	private static string TileName(int tile, int style)
 	{
-		foreach (KeyValuePair<int, Item> pair in ContentSamples.ItemsByType)
-		{
-			if (pair.Value.createTile == tile)
-			{
-				return Lang.GetItemNameValue(pair.Key) + "  (#" + tile + ")";
-			}
-		}
-		return "#" + tile;
+		CrazyIceRod.TileKind kind = CrazyIceRod.KindOf(tile, style);
+		return kind.Name + "  (#" + kind.Id + ")";
 	}
 
 	private static string WallName(int wall)

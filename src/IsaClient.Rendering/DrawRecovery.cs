@@ -31,7 +31,7 @@ public static class DrawRecovery
 
 	public static bool Recover(Exception ex)
 	{
-		if (IsFatal(ex))
+		if (IsFatal(ex) || (ex is OutOfMemoryException && !MemoryGuard.Rescue()))
 		{
 			return false;
 		}
@@ -104,7 +104,7 @@ public static class DrawRecovery
 
 	private static bool IsFatal(Exception ex)
 	{
-		return ex is OutOfMemoryException || ex is StackOverflowException || ex is System.Threading.ThreadAbortException || ex is AccessViolationException;
+		return ex is StackOverflowException || ex is System.Threading.ThreadAbortException || ex is AccessViolationException;
 	}
 
 	private static bool IsReleasedResource(Exception ex)

@@ -560,7 +560,8 @@ public static class Updater
 			DrawMediaThumbnail(spriteBatch, font, mediaBox, mouse, ref hovered);
 			y += mediaSize.Y + 24;
 		}
-		// The notes as one block in the middle of the panel, every line starting at its left edge (bullets line up).
+		HashSet<string> headings = new HashSet<string>((_manifest?.Notes ?? "").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0 && l[0] != '-'));
+		// The list as one block in the middle of the panel (bullets line up); lines that are not bullets are centered on their own.
 		float blockWidth = 0f;
 		for (int i = 0; i < noteCount; i++)
 		{
@@ -569,7 +570,14 @@ public static class Updater
 		float left = panel.Center.X - blockWidth / 2f;
 		for (int i = 0; i < noteCount; i++)
 		{
-			ChatManager.DrawColorCodedStringWithShadow(spriteBatch, font, IsaClient.Languages.L10n.T(notes[i] ?? ""), new Vector2(left, y), new Color(200, 205, 230), 0f, Vector2.Zero, new Vector2(0.9f));
+			string line = notes[i] ?? "";
+			float x = left;
+			if (headings.Contains(line.Trim()))
+			{
+				line = line.Trim();
+				x = panel.Center.X - font.MeasureString(IsaClient.Languages.L10n.T(line)).X * 0.45f;
+			}
+			ChatManager.DrawColorCodedStringWithShadow(spriteBatch, font, IsaClient.Languages.L10n.T(line), new Vector2(x, y), new Color(200, 205, 230), 0f, Vector2.Zero, new Vector2(0.9f));
 			y += 24f;
 		}
 		if (_lightbox)

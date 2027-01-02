@@ -1,6 +1,6 @@
 --- a/Terraria.UI/ItemSlot.cs
 +++ b/Terraria.UI/ItemSlot.cs
-@@ -1,4673 +1,4717 @@
+@@ -1,4673 +1,4722 @@
 -using System;
 -using System.Collections.Generic;
 -using Microsoft.Xna.Framework;
@@ -5012,7 +5012,7 @@
 +		playerSlotPulseEffects = new PulseEffect[PlayerItemSlotID.Count];
 +		_customCurrencyForSavings = -1;
 +		forceClearGlowsOnChest = false;
-+		LoadoutSlotColors = new Color[3, 3]
++		LoadoutSlotColors = new Color[4, 3]
 +		{
 +			{
 +				new Color(50, 106, 64),
@@ -5028,6 +5028,11 @@
 +				new Color(122, 63, 83),
 +				new Color(104, 46, 85),
 +				new Color(84, 37, 87)
++			},
++			{
++				new Color(102, 58, 150),
++				new Color(86, 50, 142),
++				new Color(70, 46, 132)
 +			}
 +		};
 +		OverdrawGlowSize = 1f;
@@ -7080,7 +7085,7 @@
 +			}
 +			else if (value == TextureAssets.InventoryBack13.Value)
 +			{
-+				TryGetSlotColor(DrawingPlayer.CurrentLoadoutIndex, context, out color4);
++				TryGetSlotColor(IsaClient.Loadouts.InfiniteLoadouts.ColorOf(DrawingPlayer), context, out color4);
 +				color4.A = color2.A;
 +			}
 +			color4 *= 2f;
@@ -7483,7 +7488,7 @@
 +	public static Color GetColorByLoadout(int slot, int context)
 +	{
 +		Color color = Color.White;
-+		if (TryGetSlotColor(DrawingPlayer.CurrentLoadoutIndex, context, out var color2))
++		if (TryGetSlotColor(IsaClient.Loadouts.InfiniteLoadouts.ColorOf(DrawingPlayer), context, out var color2))
 +		{
 +			color = color2;
 +		}
@@ -7504,7 +7509,7 @@
 +	public static bool TryGetSlotColor(int loadoutIndex, int context, out Color color)
 +	{
 +		color = default(Color);
-+		if (loadoutIndex < 0 || loadoutIndex >= 3)
++		if (loadoutIndex < 0 || loadoutIndex > IsaClient.Loadouts.InfiniteLoadouts.ColorIndex)
 +		{
 +			return false;
 +		}

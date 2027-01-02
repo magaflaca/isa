@@ -59,9 +59,18 @@ public static class ClientLog
 				_recent.RemoveAt(0);
 			}
 		}
-		using StreamWriter streamWriter = new StreamWriter(ErrorLogPath, append: true);
-		streamWriter.WriteLine(DateTime.Now);
-		streamWriter.WriteLine(value);
-		streamWriter.WriteLine("");
+		try
+		{
+			lock (_logged)
+			{
+				using StreamWriter streamWriter = new StreamWriter(new FileStream(ErrorLogPath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite));
+				streamWriter.WriteLine(DateTime.Now);
+				streamWriter.WriteLine(value);
+				streamWriter.WriteLine("");
+			}
+		}
+		catch (Exception)
+		{
+		}
 	}
 }

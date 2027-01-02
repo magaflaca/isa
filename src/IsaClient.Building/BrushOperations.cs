@@ -270,6 +270,7 @@ public class BrushOperations
 							{
 							}
 						}
+						PaintWheel.PaintAsBrushed(i, TileID.Sets.BasicChest[num] ? (j - 1) : j, TileID.Sets.BasicChest[num] ? 2 : 1, TileID.Sets.BasicChest[num] ? 2 : 1, num, wall: false);
 						goto IL_02e1;
 					}
 					int xCoord;
@@ -314,6 +315,7 @@ public class BrushOperations
 							{
 							}
 						}
+						PaintWheel.PaintAsBrushed(xCoord, yCoord, tileObjectData.Width, tileObjectData.Height, num, wall: false);
 					}
 					goto IL_02e1;
 					IL_02e1:
@@ -373,6 +375,7 @@ public class BrushOperations
 					{
 					}
 				}
+				PaintWheel.PaintAsBrushed(i, j, 1, 1, num, wall: true);
 				Main.Map.UpdateLighting(i, j, byte.MaxValue);
 				Main.refreshMap = true;
 			}
@@ -633,6 +636,11 @@ public class BrushOperations
 					}
 					break;
 				default:
+					if (PaintWheel.ScrapedOnly != null)
+					{
+						flag = flag2 = PaintWheel.ScrapeWithBrush(i, j);
+						break;
+					}
 					if ((Placement.PaintOnlyTile == -1 || Framing.GetTileSafely(i, j).type == Placement.PaintOnlyTile) && WorldGen.paintTile(i, j, 0, broadCast: false, paintEffects: false))
 					{
 						item2.Style = 0;
@@ -1171,6 +1179,11 @@ public class BrushOperations
 				NetMessage.SendData(63, -1, -1, null, data.X, data.Y, 0f, 1f);
 				NetMessage.SendData(64, -1, -1, null, data.X, data.Y, 0f, 1f);
 				counts[3] += 3;
+				break;
+			case 5:
+			case 6:
+				PaintWheel.SendCoating(data.X, data.Y, data.Style == 6, (byte)data.ToPlace);
+				counts[3]++;
 				break;
 			}
 			counts[3]++;

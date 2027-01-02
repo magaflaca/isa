@@ -30,6 +30,8 @@ public static class LegacyItems
 			ItemID.LegacyTrueNightsEdge => ItemID.TrueNightsEdge,
 			ItemID.LegacyTerraBlade => ItemID.TerraBlade,
 			ItemID.RubblemakerPots => ItemID.RubblemakerMedium,
+			ItemID.CrazyRod => ItemID.IceRod,
+			ItemID.UltraActivator => ItemID.ActuationRod,
 			_ => type,
 		};
 	}
@@ -115,6 +117,12 @@ public static class LegacyItems
 			item.maxStack = 1;
 			item.consumable = false;
 			item.tileBoost = 3;
+			break;
+		case ItemID.CrazyRod:
+			IsaClient.Building.CrazyRod.SetDefaults(item);
+			break;
+		case ItemID.UltraActivator:
+			IsaClient.WorldTools.UltraActivator.SetDefaults(item);
 			break;
 		}
 	}

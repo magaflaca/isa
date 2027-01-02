@@ -146,6 +146,7 @@ internal static class GameplayContent
 		b.Row("Journey Menu", "Journey Powers", "Journey menu on any character and server (C in the inventory).", HubIcon.Texture("Images/UI/Creative/Journey_Toggle"), "journey creative duplicate research", ".journey");
 
 		b.Group("Inventory", HubIcon.Item(I.PiggyBank), "Fewer rules for your items");
+		ClientContent.Flag(b, "infinite-loadouts", "Infinite Loadouts", "A fourth, violet loadout button in the inventory that holds as many loadouts as you want. They are kept in your character's file, and apart for each server that keeps your inventory.", I.Mannequin, () => IsaClient.Loadouts.InfiniteLoadouts.Enabled, v => IsaClient.Loadouts.InfiniteLoadouts.Enabled = v, saveClient: true);
 		b.Row("Any Item in Any Slot", "Any Item in Any Slot", "Put any item in armor, accessory, vanity, ammo and coin slots.", I.Mannequin, "slot armor accessory", ".anyslot");
 		b.Row("No Swap Restriction", "Swap Items Anytime", "Switch items even while another one is being used.", I.Toolbelt, "swap hotbar");
 		b.Row("Free Shops", "Free Shopping", "Everything in shops costs nothing.", I.GoldCoin, "shop buy money free");

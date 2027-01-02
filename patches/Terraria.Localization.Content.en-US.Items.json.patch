@@ -12821,7 +12821,7 @@
  		"ScoutSling": "Scout's Sling",
  		"TemplarSling": "Templar's Sling",
  		"RoyalGuardHarness": "Royal Guard's Harness",
-@@ -6428,2491 +6428,2496 @@
+@@ -6428,2491 +6428,2498 @@
  		"DruidicSerpentCloak": "Druidic Serpent Cloak",
  		"CrossedHeartNecklace": "Crossed Heart Necklace",
  		"RestorationShield": "Restoration Shield",
@@ -15321,6 +15321,8 @@
 +		"LegacyTrueNightsEdge": "Legacy {$ItemName.TrueNightsEdge}",
 +		"LegacyTerraBlade": "Legacy {$ItemName.TerraBlade}",
 +		"RubblemakerPots": "Rubblemaker (Pots)",
++		"CrazyRod": "Crazy Rod",
++		"UltraActivator": "Ultra Activator",
 +	},
 +	"ItemTooltip": {
 +		"ShadowGreaves": "5% increased critical strike chance",
@@ -17803,7 +17805,7 @@
  		"WorkBench": "{$CommonItemTooltip.WorkBench}",
  		"EbonwoodWorkBench": "{$CommonItemTooltip.WorkBench}",
  		"RichMahoganyWorkBench": "{$CommonItemTooltip.WorkBench}",
-@@ -8977,80 +8982,80 @@
+@@ -8977,80 +8984,80 @@
  		"OfficeWorkbench": "{$CommonItemTooltip.WorkBench}",
  		"ForbiddenWorkbench": "{$CommonItemTooltip.WorkBench}",
  		"WaterWorkbench": "{$CommonItemTooltip.WorkBench}",
@@ -17958,7 +17960,7 @@
  		"DayBloomPlanterBox": "{$CommonItemTooltip.Platform}",
  		"MoonglowPlanterBox": "{$CommonItemTooltip.Platform}",
  		"CorruptPlanterBox": "{$CommonItemTooltip.Platform}",
-@@ -9058,78 +9063,78 @@
+@@ -9058,78 +9065,78 @@
  		"BlinkrootPlanterBox": "{$CommonItemTooltip.Platform}",
  		"WaterleafPlanterBox": "{$CommonItemTooltip.Platform}",
  		"ShiverthornPlanterBox": "{$CommonItemTooltip.Platform}",
@@ -18109,7 +18111,7 @@
  		"PureWaterFountain": "{$CommonItemTooltip.Fountain}",
  		"DesertWaterFountain": "{$CommonItemTooltip.Fountain}",
  		"JungleWaterFountain": "{$CommonItemTooltip.Fountain}",
-@@ -9139,63 +9144,63 @@
+@@ -9139,63 +9146,63 @@
  		"HallowedWaterFountain": "{$CommonItemTooltip.Fountain}",
  		"BloodWaterFountain": "{$CommonItemTooltip.Fountain}",
  		"OasisFountain": "{$CommonItemTooltip.Fountain}",
@@ -18230,7 +18232,7 @@
  		"ScoutSling": "{$ItemTooltip.HeavySling}\nEnemies are less likely to target you\n5% increased damage",
  		"TemplarSling": "{$ItemTooltip.HeavySling}\n10% increased sentry critical strike chance",
  		"RoyalGuardHarness": "{$ItemTooltip.HeavySling}\n{$ItemTooltip.CobaltShield}",
-@@ -9210,22 +9215,27 @@
+@@ -9210,22 +9217,29 @@
  		"DruidicSerpentCloak": "Every 3 swings, joins and attacks with your second whip\n{$ItemTooltip.StarCloak}",
  		"CrossedHeartNecklace": "{$ItemTooltip.PanicNecklace}\n{$ItemTooltip.CrossNecklace}",
  		"RestorationShield": "{$ItemTooltip.CobaltShield}\n{$ItemTooltip.ManaRegenerationBand}",
@@ -18273,6 +18275,8 @@
 +		"LegacyTrueExcalibur": "The pre-1.4 {$ItemName.TrueExcalibur}: shoots its old light beam\nTurns into a normal one when dropped in multiplayer",
 +		"LegacyTrueNightsEdge": "The pre-1.4 {$ItemName.TrueNightsEdge}: shoots its old night beam\nTurns into a normal one when dropped in multiplayer",
 +		"LegacyTerraBlade": "The pre-1.4 {$ItemName.TerraBlade}: shoots its old terra beam\nTurns into a normal one when dropped in multiplayer",
++		"CrazyRod": "Copies any tile you see and places it anywhere",
++		"UltraActivator": "Activates anything a wire would",
 +		"RubblemakerPots": "Used with materials to place matching pot rubble\nPress Up/Down to cycle through styles\n'Not a piledriver nor a placeinator: It's a Rubblemaker'",
 +	}
  }

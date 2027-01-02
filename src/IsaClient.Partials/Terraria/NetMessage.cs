@@ -42,6 +42,10 @@ public partial class NetMessage
 				return true;
 			}
 		}
+		if (msgType == 13)
+		{
+			IsaClient.Networking.Vanish.BeforeMove(number);
+		}
 		return false;
 	}
 }

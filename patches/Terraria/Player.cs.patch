@@ -124,7 +124,18 @@
  		{
  			return;
  		}
-@@ -6029,6 +6053,11 @@
+@@ -5657,6 +5681,10 @@
+ 
+ 	public void TrySwitchingLoadout(int loadoutIndex)
+ 	{
++		if (IsaClient.Loadouts.InfiniteLoadouts.TakesOver(this, loadoutIndex))
++		{
++			return;
++		}
+ 		if ((whoAmI != Main.myPlayer || (!UsingOrReusingItem && !CCed && !dead)) && loadoutIndex != CurrentLoadoutIndex && loadoutIndex >= 0 && loadoutIndex < Loadouts.Length)
+ 		{
+ 			Loadouts[CurrentLoadoutIndex].Swap(this);
+@@ -6029,6 +6057,11 @@
  
  	public void QuickMount()
  	{
@@ -136,7 +147,7 @@
  		if (mount.Active)
  		{
  			if (mount.TryDismountWithResult(this) != Mount.DismountCheckResult.FailedNoSpace)
-@@ -6317,7 +6346,7 @@
+@@ -6317,7 +6350,7 @@
  		{
  			return;
  		}
@@ -145,7 +156,7 @@
  		{
  			mount.TryDismount(this);
  		}
-@@ -6704,6 +6733,11 @@
+@@ -6704,6 +6737,11 @@
  
  	public void Ghost()
  	{
@@ -157,7 +168,7 @@
  		spectating = -1;
  		immune = false;
  		immuneAlpha = 0;
-@@ -6716,11 +6750,25 @@
+@@ -6716,11 +6754,25 @@
  			controlDown = false;
  			controlRight = false;
  			controlJump = false;
@@ -184,7 +195,7 @@
  			}
  		}
  		float num = 7f;
-@@ -6808,7 +6856,7 @@
+@@ -6808,7 +6860,7 @@
  				ghostFrame = 0;
  			}
  		}
@@ -193,7 +204,7 @@
  		float num4 = Main.leftWorld + (float)num3;
  		if (position.X < num4)
  		{
-@@ -6837,6 +6885,7 @@
+@@ -6837,6 +6889,7 @@
  			velocity.Y = 0f;
  		}
  		UpdateNetOffset(fallThrough: true, ignorePlats: true);
@@ -201,7 +212,7 @@
  	}
  
  	private void TrySyncingInput()
-@@ -6893,7 +6942,7 @@
+@@ -6893,7 +6946,7 @@
  			{
  				flag = true;
  			}
@@ -210,7 +221,7 @@
  			{
  				NetMessage.SendData(13, -1, -1, null, Main.myPlayer);
  			}
-@@ -11859,9 +11908,9 @@
+@@ -11859,9 +11912,9 @@
  			else if (buffType[j] == 353)
  			{
  				shimmering = true;
@@ -222,7 +233,7 @@
  				{
  					continue;
  				}
-@@ -11938,7 +11987,10 @@
+@@ -11938,7 +11991,10 @@
  			else if (buffType[j] == 149)
  			{
  				webbed = true;
@@ -234,7 +245,7 @@
  				{
  					velocity = new Vector2(0f, 1E-06f);
  				}
-@@ -12655,6 +12707,10 @@
+@@ -12655,6 +12711,10 @@
  
  	public bool IsItemSlotUnlockedAndUsable(int slot)
  	{
@@ -245,7 +256,7 @@
  		switch (slot)
  		{
  		default:
-@@ -12913,7 +12969,7 @@
+@@ -12913,7 +12973,7 @@
  		{
  			dontHurtNature = true;
  		}
@@ -254,7 +265,7 @@
  		{
  			hasLucyTheAxe = true;
  		}
-@@ -13098,6 +13154,10 @@
+@@ -13098,6 +13158,10 @@
  			{
  				ApplyEquipVanity(n, GetEffectiveArmor(n));
  			}
@@ -265,7 +276,7 @@
  		}
  		if (wet && ShouldFloatInWater)
  		{
-@@ -14315,7 +14375,7 @@
+@@ -14315,7 +14379,7 @@
  			hideMerman = false;
  			forceMerman = true;
  		}
@@ -274,7 +285,7 @@
  		{
  			DoBootsEffect(DoBootsEffect_PlaceFlamesOnTile);
  		}
-@@ -15272,7 +15332,7 @@
+@@ -15272,7 +15336,7 @@
  			lavaMax += 420;
  			lavaRose = true;
  		}
@@ -283,7 +294,7 @@
  		{
  			DoBootsEffect(DoBootsEffect_PlaceFlamesOnTile);
  		}
-@@ -16825,6 +16885,7 @@
+@@ -16825,6 +16889,7 @@
  		ZoneDirtLayerHeight = SceneMetrics.ZoneDirtLayerHeight;
  		ZoneOverworldHeight = SceneMetrics.ZoneOverworldHeight;
  		ZoneSkyHeight = SceneMetrics.ZoneSkyHeight;
@@ -291,7 +302,7 @@
  		if (HasGardenGnomeNearby != SceneMetrics.HasGardenGnome)
  		{
  			luckNeedsSync = true;
-@@ -17096,7 +17157,7 @@
+@@ -17096,7 +17161,7 @@
  		manaHeat = 1f;
  		for (int i = 0; i < maxBuffs; i++)
  		{
@@ -300,7 +311,7 @@
  			{
  				buffTime[i] = 0;
  				buffType[i] = 0;
-@@ -18915,15 +18976,16 @@
+@@ -18915,15 +18980,16 @@
  			luckPotion = 0;
  			tileRangeX = DefaultTileRangeX;
  			tileRangeY = DefaultTileRangeY;
@@ -321,7 +332,7 @@
  				}
  			}
  		}
-@@ -20581,6 +20643,10 @@
+@@ -20581,6 +20647,10 @@
  
  	public void ApplyDamageToNPC(NPC npc, int damage, float knockback, int direction, bool crit, PlayerNPCHitSource hitSource)
  	{
@@ -332,7 +343,7 @@
  		if (GetBannerBuffEffect(npc, out var effect))
  		{
  			damage = (int)((float)damage * effect.DamageDealt.Sample(Main.Difficulty));
-@@ -21561,7 +21627,7 @@
+@@ -21561,7 +21631,7 @@
  		}
  		else
  		{
@@ -341,7 +352,7 @@
  			{
  				return;
  			}
-@@ -22018,7 +22084,10 @@
+@@ -22018,7 +22088,10 @@
  			{
  				fallStart = (int)(position.Y / 16f);
  				flag = true;
@@ -353,7 +364,7 @@
  				float num = gravity;
  				if (gravDir == 1f && velocity.Y > 0f - num)
  				{
-@@ -22361,6 +22430,10 @@
+@@ -22361,6 +22434,10 @@
  					num = 0.15f;
  				}
  			}
@@ -364,7 +375,7 @@
  			velocity.Y -= num * gravDir;
  			if (gravDir == 1f)
  			{
-@@ -22392,7 +22465,7 @@
+@@ -22392,7 +22469,7 @@
  					velocity.Y = jumpSpeed * num3;
  				}
  			}
@@ -373,7 +384,7 @@
  			{
  				wingTime -= 0.5f;
  			}
-@@ -22402,6 +22475,10 @@
+@@ -22402,6 +22479,10 @@
  			}
  		}
  		if (empressBrooch && wingTime != 0f)
@@ -384,7 +395,7 @@
  		{
  			wingTime = wingTimeMax;
  		}
-@@ -22455,23 +22532,23 @@
+@@ -22455,23 +22536,23 @@
  		}
  		if (gross)
  		{
@@ -412,7 +423,7 @@
  		{
  			return;
  		}
-@@ -22487,7 +22564,7 @@
+@@ -22487,7 +22568,7 @@
  		Vector2 center = base.Center;
  		float num2 = Main.npc[Main.wofNPCIndex].position.X + (float)(Main.npc[Main.wofNPCIndex].width / 2) - center.X;
  		float num3 = Main.npc[Main.wofNPCIndex].position.Y + (float)(Main.npc[Main.wofNPCIndex].height / 2) - center.Y;
@@ -421,7 +432,7 @@
  		{
  			KillMe(PlayerDeathReason.ByOther(11), 1000.0, 0);
  		}
-@@ -22784,7 +22861,7 @@
+@@ -22784,7 +22865,7 @@
  			return;
  		}
  		StopVanityActions();
@@ -430,7 +441,7 @@
  		{
  			mount.TryDismount(this);
  		}
-@@ -23408,12 +23485,16 @@
+@@ -23408,12 +23489,16 @@
  		}
  		if (Main.myPlayer == whoAmI)
  		{
@@ -448,7 +459,7 @@
  				flag = false;
  			}
  			if (flag)
-@@ -23895,17 +23976,25 @@
+@@ -23895,17 +23980,25 @@
  		{
  			num3 = floorTile.type;
  		}
@@ -476,7 +487,7 @@
  		{
  			AddBuff(120, 180);
  		}
-@@ -24224,7 +24313,7 @@
+@@ -24224,7 +24317,7 @@
  		{
  			return;
  		}
@@ -485,7 +496,7 @@
  		float num2 = Main.leftWorld + (float)num;
  		if (position.X < num2)
  		{
-@@ -24239,6 +24328,7 @@
+@@ -24239,6 +24332,7 @@
  			position.X = num3;
  			velocity.X = 0f;
  		}
@@ -493,7 +504,7 @@
  		if (position.Y < Main.topWorld + (float)num)
  		{
  			Main.cameraY = 0f;
-@@ -24404,7 +24494,7 @@
+@@ -24404,7 +24498,7 @@
  			{
  				num = 0;
  			}
@@ -502,7 +513,7 @@
  			{
  				num += PlayerInput.ScrollWheelDelta / -120;
  			}
-@@ -24563,7 +24653,7 @@
+@@ -24563,7 +24657,7 @@
  			gravity *= 0.85f;
  			maxFallSpeed *= 0.85f;
  		}
@@ -511,7 +522,7 @@
  		{
  			if (shimmering)
  			{
-@@ -24631,6 +24721,7 @@
+@@ -24631,6 +24725,7 @@
  				downedDD2EventAnyDifficulty = true;
  			}
  			autoReuseAllWeapons = Main.SettingsEnabled_AutoReuseAllItems;
@@ -519,7 +530,7 @@
  		}
  		if (emoteTime > 0)
  		{
-@@ -24924,9 +25015,10 @@
+@@ -24924,9 +25019,10 @@
  			Ghost();
  			return;
  		}
@@ -531,7 +542,7 @@
  			ResetProjectileCaches();
  			UpdateProjectileCaches(i);
  			return;
-@@ -24934,7 +25026,14 @@
+@@ -24934,7 +25030,14 @@
  		TrySpawningFaelings();
  		if (i == Main.myPlayer && hasLucyTheAxe)
  		{
@@ -547,7 +558,7 @@
  		}
  		if (velocity.Y == 0f)
  		{
-@@ -25162,11 +25261,17 @@
+@@ -25162,11 +25265,17 @@
  				{
  					releaseMapFullscreen = true;
  				}
@@ -565,7 +576,7 @@
  			if (TryingToUseItem() && mount.Active && HeldItem.mountType != mount.Type)
  			{
  				mount.TryEarlyDismount(this);
-@@ -25366,7 +25471,7 @@
+@@ -25366,7 +25475,7 @@
  				flag7 = new Rectangle(Main.screenWidth / 2 - TextureAssets.HairStyleBack.Width() / 2, y, TextureAssets.HairStyleBack.Width(), TextureAssets.HairStyleBack.Height()).Contains(Main.MouseScreen.ToPoint());
  				PlayerInput.SetZoom_World();
  			}
@@ -574,7 +585,7 @@
  			{
  				float num8 = PlayerInput.ScrollWheelDelta / 120;
  				if (PlayerInput.UsingGamepad)
-@@ -25671,7 +25776,7 @@
+@@ -25671,7 +25780,7 @@
  		}
  		ResetEffects();
  		UpdateDyes();
@@ -583,7 +594,7 @@
  		{
  			creativeGodMode = true;
  		}
-@@ -25745,6 +25850,7 @@
+@@ -25745,6 +25854,7 @@
  		}
  		UpdateProjectileCaches(i);
  		UpdateBuffs(i);
@@ -591,7 +602,7 @@
  		if (whoAmI == Main.myPlayer)
  		{
  			if (!onFire && !poisoned)
-@@ -25753,7 +25859,7 @@
+@@ -25753,7 +25863,7 @@
  			}
  			UpdatePet(i);
  			UpdatePetLight(i);
@@ -600,7 +611,7 @@
  		}
  		bool flag10 = wet && !lavaWet && (!mount.Active || !mount.IsConsideredASlimeMount);
  		if (accMerman && flag10)
-@@ -25812,6 +25918,7 @@
+@@ -25812,6 +25922,7 @@
  			_portalPhysicsTime--;
  		}
  		UpdateEquips(i);
@@ -608,7 +619,7 @@
  		UpdateSunScorch();
  		DoUnbreakableWallScan(force: true);
  		if (Main.npcShop <= 0)
-@@ -25822,6 +25929,7 @@
+@@ -25822,6 +25933,7 @@
  		{
  			AdjustRemainingPotionSickness();
  		}
@@ -616,7 +627,7 @@
  		UpdatePermanentBoosters();
  		UpdateLuck();
  		shimmerUnstuckHelper.Update(this);
-@@ -25829,6 +25937,10 @@
+@@ -25829,6 +25941,10 @@
  		if (velocity.Y == 0f || controlJump)
  		{
  			portalPhysicsFlag = false;
@@ -627,7 +638,7 @@
  		}
  		if (inventory[selectedItem].type == 3384 || portalPhysicsFlag)
  		{
-@@ -25864,6 +25976,7 @@
+@@ -25864,6 +25980,7 @@
  		}
  		UpdateArmorLights();
  		UpdateArmorSets(i);
@@ -635,7 +646,7 @@
  		if (i == Main.myPlayer)
  		{
  			int num21 = ((GetEffectiveArmor(10).headSlot >= 0) ? GetEffectiveArmor(10).headSlot : GetEffectiveArmor(0).headSlot);
-@@ -26149,7 +26262,7 @@
+@@ -26149,7 +26266,7 @@
  			DD2Event.FindArenaHitbox();
  			if (DD2Event.ShouldBlockBuilding(base.Center))
  			{
@@ -644,7 +655,7 @@
  				AddBuff(199, 3);
  			}
  		}
-@@ -26181,7 +26294,7 @@
+@@ -26181,7 +26298,7 @@
  		{
  			manaRegenCount = 0;
  		}
@@ -653,7 +664,7 @@
  		{
  			statMana = statManaMax2;
  		}
-@@ -26675,7 +26788,7 @@
+@@ -26675,7 +26792,7 @@
  			DashMovement();
  			UpdateControlHolds();
  		}
@@ -662,7 +673,7 @@
  		{
  			if (wingsLogic > 0 && velocity.Y != 0f && !merman && mount.CanUseWings)
  			{
-@@ -26876,7 +26989,7 @@
+@@ -26876,7 +26993,7 @@
  			{
  				gravDir = -1f;
  			}
@@ -671,7 +682,7 @@
  			{
  				if (controlUp && releaseUp)
  				{
-@@ -26896,7 +27009,7 @@
+@@ -26896,7 +27013,7 @@
  					}
  				}
  			}
@@ -680,7 +691,7 @@
  			{
  				if (controlUp && releaseUp)
  				{
-@@ -27046,7 +27159,7 @@
+@@ -27046,7 +27163,7 @@
  				{
  					rocketTime = rocketTimeMax;
  				}
@@ -689,7 +700,7 @@
  				{
  					rocketTime = rocketTimeMax;
  				}
-@@ -27588,7 +27701,7 @@
+@@ -27588,7 +27705,7 @@
  			wingFrame = 0;
  		}
  		bool canUseWingAbilities = CanUseWingAbilities;
@@ -698,7 +709,7 @@
  		{
  			float num71 = 0.9f;
  			if (wingsLogic == 45)
-@@ -27798,8 +27911,11 @@
+@@ -27798,8 +27915,11 @@
  					}
  				}
  			}
@@ -712,7 +723,7 @@
  			{
  				Collision.HurtTile hurtTile = GetHurtTile();
  				if (hurtTile.type >= 0)
-@@ -27845,7 +27961,10 @@
+@@ -27845,7 +27965,10 @@
  			leftTimer = 7;
  		}
  		GrappleMovement();
@@ -724,7 +735,7 @@
  		CheckDrowning();
  		if (gravDir == -1f)
  		{
-@@ -27860,7 +27979,7 @@
+@@ -27860,7 +27983,7 @@
  			num82 -= 6;
  		}
  		bool flag25 = false;
@@ -733,7 +744,7 @@
  		{
  			flag25 = Collision.LavaCollision(position, width, num82);
  		}
-@@ -27919,9 +28038,9 @@
+@@ -27919,9 +28042,9 @@
  		{
  			num82 -= 6;
  		}
@@ -746,7 +757,7 @@
  		if (shimmer)
  		{
  			shimmerWet = true;
-@@ -27939,6 +28058,10 @@
+@@ -27939,6 +28062,10 @@
  		{
  			AddBuff(48, 1800);
  			honeyWet = true;
@@ -757,7 +768,7 @@
  		}
  		if (num86)
  		{
-@@ -28192,7 +28315,7 @@
+@@ -28192,7 +28319,7 @@
  				}
  			}
  		}
@@ -766,7 +777,7 @@
  		{
  			AddBuff(46, 150);
  		}
-@@ -28228,7 +28351,7 @@
+@@ -28228,7 +28355,7 @@
  			velocity.X = Utils.Clamp(velocity.X, -16f, 16f);
  			velocity.Y = Utils.Clamp(velocity.Y, -16f, 16f);
  		}
@@ -775,7 +786,7 @@
  		{
  			if (!iceSkate)
  			{
-@@ -28236,7 +28359,7 @@
+@@ -28236,7 +28363,7 @@
  			}
  			CheckCrackedBrickBreak();
  		}
@@ -784,7 +795,7 @@
  		{
  			SlopeDownMovement();
  			bool flag28 = mount.Type == 7 || mount.Type == 8 || mount.Type == 12 || mount.Type == 44 || mount.Type == 49;
-@@ -28290,7 +28413,7 @@
+@@ -28290,7 +28417,7 @@
  		if (mount.Active && mount.AnyTrackRider)
  		{
  			fartKartCloudDelay = Math.Max(0, fartKartCloudDelay - 1);
@@ -793,7 +804,7 @@
  			Vector2 vector5 = position;
  			Vector2 vector6 = velocity;
  			velocity *= num110;
-@@ -28363,15 +28486,32 @@
+@@ -28363,15 +28490,32 @@
  		float num112 = 0.5f;
  		float movementSpeed = 0.25f;
  		float num113 = 0.375f;
@@ -827,7 +838,7 @@
  		}
  		else
  		{
-@@ -28413,10 +28553,21 @@
+@@ -28413,10 +28557,21 @@
  				velocity.X = vector10.X;
  			}
  		}
@@ -853,7 +864,7 @@
  		{
  			SlopingCollision(fallThrough, flag30);
  			if (!isLockedToATile)
-@@ -28460,15 +28611,22 @@
+@@ -28460,15 +28615,22 @@
  				jump = 0;
  			}
  		}
@@ -879,7 +890,7 @@
  		BordersMovement();
  		numMinions = 0;
  		if (whoAmI == Main.myPlayer)
-@@ -29060,6 +29218,11 @@
+@@ -29060,6 +29222,11 @@
  
  	private void TryToShimmerUnstuck()
  	{
@@ -891,7 +902,7 @@
  		timeShimmering = Utils.Clamp(timeShimmering + (shimmering ? 1 : (-10)), 0, 7200);
  		bool flag = timeShimmering >= 3600;
  		if (LocalInputCache.PressingAnyInput && timeShimmering >= 1200)
-@@ -29319,6 +29482,107 @@
+@@ -29319,6 +29486,107 @@
  		}
  	}
  
@@ -999,7 +1010,7 @@
  	public void TryOpeningFullscreenMap()
  	{
  		if (Main.mapEnabled)
-@@ -29350,6 +29614,7 @@
+@@ -29350,6 +29618,7 @@
  				luckNeedsSync = true;
  			}
  			UpdateBrokenMirrorLuck();
@@ -1007,7 +1018,7 @@
  		}
  	}
  
-@@ -29524,7 +29789,7 @@
+@@ -29524,7 +29793,7 @@
  	{
  		WingStats wingStats = GetWingStats(wingsLogic);
  		bool flag = TryingToHoverDown && controlJump && wingTime > 0f && !isPerformingJump_DownDash;
@@ -1016,7 +1027,7 @@
  		{
  			if (wingStats.DownHoverSpeedOverride != -1f)
  			{
-@@ -31290,7 +31555,7 @@
+@@ -31290,7 +31559,7 @@
  					}
  				}
  			}
@@ -1025,7 +1036,7 @@
  			{
  				return;
  			}
-@@ -31550,7 +31815,7 @@
+@@ -31550,7 +31819,7 @@
  		Rectangle rectangle = new Rectangle((int)position.X, (int)position.Y, width, height);
  		for (int i = 0; i < Main.maxNPCs; i++)
  		{
@@ -1034,7 +1045,7 @@
  			{
  				continue;
  			}
-@@ -31917,7 +32182,7 @@
+@@ -31917,7 +32186,7 @@
  		{
  			altFunctionUse = 0;
  		}
@@ -1043,7 +1054,7 @@
  		{
  			mount.TryEarlyDismount(this);
  			if (mount.Active)
-@@ -32011,7 +32276,7 @@
+@@ -32011,7 +32280,7 @@
  			num += num2;
  			PlayerInput.Triggers.Current.HotbarScrollCD = 8;
  		}
@@ -1052,7 +1063,7 @@
  		{
  			num += PlayerInput.ScrollWheelDelta / -120;
  		}
-@@ -32153,7 +32418,7 @@
+@@ -32153,7 +32422,7 @@
  		}
  		int smartInteractX = tileTargetX;
  		int smartInteractY = tileTargetY;
@@ -1061,7 +1072,7 @@
  		{
  			smartInteractX = Main.SmartInteractX;
  			smartInteractY = Main.SmartInteractY;
-@@ -32305,11 +32570,11 @@
+@@ -32305,11 +32574,11 @@
  				}
  				else
  				{
@@ -1076,16 +1087,16 @@
  					cursorItemIconText = "";
  				}
  			}
-@@ -32344,7 +32609,7 @@
+@@ -32344,7 +32613,7 @@
  
  	private void TileInteractionsUse(int myX, int myY)
  	{
 -		if (WiresUI.Open || ownedProjectileCounts[651] > 0)
-+		if (WiresUI.Open || IsaClient.Building.PaintWheel.Open || ownedProjectileCounts[651] > 0)
++		if (WiresUI.Open || IsaClient.Building.PaintWheel.Open || IsaClient.Building.CrazyRod.ClaimsRightClick(this) || ownedProjectileCounts[651] > 0)
  		{
  			return;
  		}
-@@ -33130,7 +33395,7 @@
+@@ -33130,7 +33399,7 @@
  						NetMessage.SendData(33, -1, -1, NetworkText.FromLiteral(Main.chest[chest].name), chest, 1f);
  						editedChestName = false;
  					}
@@ -1094,7 +1105,7 @@
  					{
  						if (num51 == chestX && num52 == chestY && chest != -1)
  						{
-@@ -33345,7 +33610,7 @@
+@@ -33345,7 +33614,7 @@
  					editedChestName = false;
  				}
  				bool flag13 = Chest.IsLocked(Main.tile[num75, num76]);
@@ -1103,7 +1114,7 @@
  				{
  					if (num75 == chestX && num76 == chestY && chest != -1)
  					{
-@@ -33385,7 +33650,7 @@
+@@ -33385,7 +33654,7 @@
  					default:
  					{
  						bool flag14 = false;
@@ -1112,7 +1123,18 @@
  						{
  							int type2 = Main.tile[num75, num76].type;
  							int num78 = 327;
-@@ -34006,11 +34271,11 @@
+@@ -33531,6 +33800,10 @@
+ 				flag2 = true;
+ 				AdjTiles();
+ 				InteractWithCraftingStation(craftingFilterForTile);
++			}
++			if (!flag2 && IsaClient.WorldTools.Wireless.OnRightClick(myX, myY))
++			{
++				flag2 = true;
+ 			}
+ 		}
+ 		if (flag2)
+@@ -34006,11 +34279,11 @@
  				}
  				else
  				{
@@ -1127,7 +1149,7 @@
  					cursorItemIconText = "";
  				}
  			}
-@@ -35092,6 +35357,10 @@
+@@ -35092,6 +35365,10 @@
  		bool flag = false;
  		bool flag2 = false;
  		float num2 = 1f;
@@ -1138,7 +1160,7 @@
  		if (!num)
  		{
  			return;
-@@ -35198,7 +35467,7 @@
+@@ -35198,7 +35475,7 @@
  				worldItem.shimmered = false;
  				worldItem.beingGrabbed = true;
  				bool flag = false;
@@ -1147,7 +1169,7 @@
  				{
  					flag = true;
  				}
-@@ -35426,7 +35695,7 @@
+@@ -35426,7 +35703,7 @@
  		{
  			num += 100;
  		}
@@ -1156,7 +1178,7 @@
  		{
  			num += 240;
  		}
-@@ -35667,6 +35936,10 @@
+@@ -35667,6 +35944,10 @@
  
  	public bool BuyItem(long price, int customCurrency = -1)
  	{
@@ -1167,7 +1189,7 @@
  		if (customCurrency != -1)
  		{
  			return CustomCurrencyManager.BuyItem(this, price, customCurrency);
-@@ -37436,6 +37709,17 @@
+@@ -37436,6 +37717,17 @@
  		{
  			yoraiz0rDarkness = true;
  		}
@@ -1185,7 +1207,7 @@
  		if (drawPlayer.stoned || drawPlayer.stealth != 1f)
  		{
  			armorEffectDrawOutlines = false;
-@@ -38303,6 +38587,13 @@
+@@ -38303,6 +38595,13 @@
  		{
  			return;
  		}
@@ -1199,7 +1221,7 @@
  		for (int i = 0; i < maxBuffs; i++)
  		{
  			if (buffTime[i] > 0 && buffType[i] == 59)
-@@ -38472,12 +38763,22 @@
+@@ -38472,12 +38771,22 @@
  
  	public double Hurt(PlayerDeathReason damageSource, int Damage, int hitDirection, bool pvp = false, bool quiet = false, bool Crit = false, int cooldownCounter = -1, bool dodgeable = true)
  	{
@@ -1222,7 +1244,7 @@
  			return 0.0;
  		}
  		SetOrRequestSpectating(-1);
-@@ -38487,8 +38788,13 @@
+@@ -38487,8 +38796,13 @@
  		{
  			return 0.0;
  		}
@@ -1237,7 +1259,7 @@
  			if (mysticSashDodge && Main.rand.Next(10) == 0)
  			{
  				DoMysticSashDodge();
-@@ -38524,6 +38830,11 @@
+@@ -38524,6 +38838,11 @@
  		if (Crit)
  		{
  			num *= 2;
@@ -1249,7 +1271,7 @@
  		}
  		if (whoAmI == Main.myPlayer)
  		{
-@@ -38579,7 +38890,7 @@
+@@ -38579,7 +38898,7 @@
  			}
  		}
  		num2 = (int)((double)(1f - endurance) * num2);
@@ -1258,7 +1280,7 @@
  		{
  			float num5 = 0.2f;
  			num2 = (int)((double)(1f - num5) * num2);
-@@ -38661,6 +38972,11 @@
+@@ -38661,6 +38980,11 @@
  		Color color = (Crit ? CombatText.DamagedFriendlyCrit : CombatText.DamagedFriendly);
  		CombatText.NewText(new Rectangle((int)position.X, (int)position.Y, width, height), color, (int)num2, Crit);
  		statLife -= (int)num2;
@@ -1270,7 +1292,7 @@
  		DamageTracker.AddDamage(damageSource, (int)num2);
  		int num10 = (pvp ? 8 : ((num2 != 1.0) ? (longInvince ? 80 : 40) : (longInvince ? 40 : 20)));
  		if (cooldownCounter == ImmunityCooldownID.General)
-@@ -39101,6 +39417,19 @@
+@@ -39101,6 +39425,19 @@
  		{
  			return;
  		}
@@ -1290,7 +1312,7 @@
  		if (whoAmI == Main.myPlayer)
  		{
  			_localMinionRespawner.CollectMinionsFor(this);
-@@ -39871,7 +40200,7 @@
+@@ -39871,7 +40208,7 @@
  			DoCoins(i);
  		}
  		AchievementsHelper.NotifyItemPickup(this, returnItem);
@@ -1299,7 +1321,25 @@
  		{
  			LucyAxeMessage.Create(LucyAxeMessage.MessageSource.PickedUp, base.Top, new Vector2(0f, -7f));
  		}
-@@ -40046,7 +40375,7 @@
+@@ -39928,7 +40265,7 @@
+ 				NetMessage.SendData(17, -1, -1, null, 3, tileTargetX, tileTargetY, inventory[selectedItem].createWall);
+ 			}
+ 			PlaceThing_Walls_FillEmptySpace();
+-			if (autoPaint && builderAccStatus[3] == 0)
++			if (AutoPaints)
+ 			{
+ 				TryPainting(tileTargetX, tileTargetY, paintingAWall: true, applyItemAnimation: false);
+ 			}
+@@ -40008,7 +40345,7 @@
+ 				{
+ 					NetMessage.SendData(17, -1, -1, null, 3, num, num2, createWall);
+ 				}
+-				if (autoPaint && builderAccStatus[3] == 0)
++				if (AutoPaints)
+ 				{
+ 					TryPainting(num, num2, paintingAWall: true, applyItemAnimation: false);
+ 				}
+@@ -40046,7 +40383,7 @@
  				tileToCreate = 662;
  			}
  		}
@@ -1308,7 +1348,18 @@
  		{
  			bool? overrideCanPlace = null;
  			int? forcedRandom = null;
-@@ -40076,7 +40405,7 @@
+@@ -40067,6 +40404,10 @@
+ 
+ 	private void PlaceThing_Tiles_TryPlacing(int tileToCreate, bool? overrideCanPlace, int? forcedRandom, TileObject data, int placeStyle)
+ 	{
++		if (IsaClient.Building.CrazyIceRod.PlaceForItem(this, tileToCreate, placeStyle, tileTargetX, tileTargetY))
++		{
++			return;
++		}
+ 		bool canPlace = false;
+ 		bool newObjectType = false;
+ 		if (overrideCanPlace.HasValue)
+@@ -40076,7 +40417,7 @@
  		else if (TileObjectData.CustomPlace(tileToCreate, placeStyle) && tileToCreate != 82 && tileToCreate != 227 && tileToCreate != 4)
  		{
  			newObjectType = true;
@@ -1317,7 +1368,16 @@
  			PlaceThing_Tiles_BlockPlacementIfOverPlayers(ref canPlace, ref data);
  			PlaceThing_Tiles_BlockPlacementForRepeatedPigronatas(ref canPlace, ref data);
  			PlaceThing_Tiles_BlockPlacementForRepeatedPumpkins(ref canPlace, ref data);
-@@ -40426,8 +40755,19 @@
+@@ -40126,7 +40467,7 @@
+ 			canUse = false;
+ 			ApplyItemTime(HeldItem, wallSpeed);
+ 			NetMessage.SendData(17, -1, -1, null, 22, tileTargetX, tileTargetY, HeldItem.createWall);
+-			if (autoPaint && builderAccStatus[3] == 0)
++			if (AutoPaints)
+ 			{
+ 				TryPainting(tileTargetX, tileTargetY, paintingAWall: true, applyItemAnimation: false);
+ 			}
+@@ -40426,8 +40767,19 @@
  		bool flag;
  		if (newObjectType)
  		{
@@ -1339,7 +1399,34 @@
  			if (Main.netMode != 1 || !TileID.Sets.IsAContainer[tileToCreate])
  			{
  				SoundEngine.PlaySound(0, tileTargetX * 16, tileTargetY * 16);
-@@ -41346,6 +41686,10 @@
+@@ -40769,7 +41121,7 @@
+ 	private Vector3[,] PlaceThing_Tiles_GetAutoAccessoryCache()
+ 	{
+ 		Vector3[,] array = null;
+-		if (autoPaint || autoActuator)
++		if (AutoPaints || autoActuator)
+ 		{
+ 			array = new Vector3[11, 11];
+ 			for (int i = 0; i < 11; i++)
+@@ -40902,7 +41254,7 @@
+ 
+ 	private void PlaceThing_Tiles_PlaceIt_AutoPaintAndActuate(Vector3[,] tileDataCaches, int tileToCreate)
+ 	{
+-		if (!autoPaint && !autoActuator)
++		if (!AutoPaints && !autoActuator)
+ 		{
+ 			return;
+ 		}
+@@ -40938,7 +41290,7 @@
+ 				{
+ 					continue;
+ 				}
+-				if (autoPaint && builderAccStatus[3] == 0)
++				if (AutoPaints)
+ 				{
+ 					TryPainting(num5, num6, paintingAWall: false, applyItemAnimation: false);
+ 				}
+@@ -41346,6 +41698,10 @@
  
  	private bool PlaceThing_Tiles_BlockPlacementForAssortedThings(bool canPlace)
  	{
@@ -1350,7 +1437,7 @@
  		if (HeldItem.type == 213 || HeldItem.type == 5295)
  		{
  			staffOfRegrowthBonus = true;
-@@ -41799,6 +42143,10 @@
+@@ -41799,6 +42155,10 @@
  
  	private bool PlaceThing_Tiles_IsBlockedByLava(int createTile, int placeStyle, Tile targetTile)
  	{
@@ -1361,7 +1448,16 @@
  		bool result = false;
  		if (targetTile.liquid > 0 && targetTile.lava())
  		{
-@@ -42238,6 +42586,11 @@
+@@ -42123,7 +42483,7 @@
+ 		{
+ 			int num = tileTargetX;
+ 			int num2 = tileTargetY;
+-			if (Main.tile[num, num2] != null)
++			if (Main.tile[num, num2] != null && !IsaClient.Building.PaintWheel.Scrape(this, num, num2))
+ 			{
+ 				PlaceThing_PaintScraper_TryScraping(num, num2);
+ 				PlaceThing_PaintScraper_LongMoss(num, num2);
+@@ -42238,6 +42598,11 @@
  
  	public Item FindPaintOrCoating()
  	{
@@ -1373,7 +1469,18 @@
  		for (int i = 54; i < 58; i++)
  		{
  			if (inventory[i].stack > 0 && inventory[i].PaintOrCoating)
-@@ -42669,9 +43022,10 @@
+@@ -42257,6 +42622,10 @@
+ 
+ 	private void TryPainting(int x, int y, bool paintingAWall = false, bool applyItemAnimation = true)
+ 	{
++		if (!applyItemAnimation && IsaClient.Building.PaintWheel.PaintAsPlaced(this, x, y, paintingAWall))
++		{
++			return;
++		}
+ 		Item item = FindPaintOrCoating();
+ 		if (item != null)
+ 		{
+@@ -42669,9 +43038,10 @@
  	public void UnityTeleport(Vector2 telePos)
  	{
  		int num = 3;
@@ -1385,7 +1492,7 @@
  		}
  		else
  		{
-@@ -43342,9 +43696,10 @@
+@@ -43342,9 +43712,10 @@
  				}
  				else if (itemTime == item.useTime / 2)
  				{
@@ -1397,7 +1504,7 @@
  					}
  					else if (Main.netMode == 1 && whoAmI == Main.myPlayer)
  					{
-@@ -43375,9 +43730,10 @@
+@@ -43375,9 +43746,10 @@
  				}
  				else if (itemTime == item.useTime / 2)
  				{
@@ -1409,7 +1516,7 @@
  					}
  					else if (Main.netMode == 1 && whoAmI == Main.myPlayer)
  					{
-@@ -43416,9 +43772,10 @@
+@@ -43416,9 +43788,10 @@
  				}
  				else if (itemTime == item.useTime / 2)
  				{
@@ -1421,7 +1528,7 @@
  					}
  					else if (Main.netMode == 1 && whoAmI == Main.myPlayer)
  					{
-@@ -43500,9 +43857,10 @@
+@@ -43500,9 +43873,10 @@
  				}
  				else if (itemTime == 2)
  				{
@@ -1433,7 +1540,7 @@
  					}
  					else if (Main.netMode == 1 && whoAmI == Main.myPlayer)
  					{
-@@ -43732,7 +44090,7 @@
+@@ -43732,7 +44106,7 @@
  			FigureOutWhatToPlace(targetTile, sItem, out var tileToCreate, out var previewPlaceStyle, out var overrideCanPlace, out var forcedRandom);
  			if ((!overrideCanPlace.HasValue || overrideCanPlace.Value) && TileObjectData.CustomPlace(tileToCreate, previewPlaceStyle))
  			{
@@ -1442,7 +1549,7 @@
  			}
  		}
  	}
-@@ -43889,9 +44247,18 @@
+@@ -43889,9 +44263,18 @@
  		{
  			flag4 = false;
  		}
@@ -1463,7 +1570,7 @@
  		}
  		ItemCheck_UseWiringTools(sItem);
  		ItemCheck_UseLawnMower(sItem);
-@@ -44594,7 +44961,7 @@
+@@ -44594,7 +44977,7 @@
  		for (int i = 0; i < Main.maxNPCs; i++)
  		{
  			NPC nPC = Main.npc[i];
@@ -1472,7 +1579,7 @@
  			{
  				nPC.position += nPC.netOffset;
  				ProcessHitAgainstNPC(sItem, itemRectangle, originalDamage, knockBack, i);
-@@ -44614,7 +44981,7 @@
+@@ -44614,7 +44997,7 @@
  	private void ProcessHitAgainstNPC(Item sItem, Rectangle itemRectangle, int originalDamage, float knockBack, int npcIndex)
  	{
  		NPC nPC = Main.npc[npcIndex];
@@ -1481,7 +1588,7 @@
  		{
  			if (NPCID.Sets.ZappingJellyfish[nPC.type] && itemRectangle.Intersects(nPC.Hitbox) && (nPC.noTileCollide || CanHit(nPC)))
  			{
-@@ -45830,7 +46197,17 @@
+@@ -45830,7 +46213,17 @@
  
  	public void LimitPointToPlayerReachableArea(ref Vector2 pointPosition)
  	{
@@ -1500,7 +1607,7 @@
  		worldRect = WorldUtils.ClampToWorldBorders(worldRect);
  		Vector2 vector = worldRect.Center.ToVector2();
  		Vector2 vector2 = pointPosition - vector;
-@@ -45877,11 +46254,15 @@
+@@ -45877,11 +46270,15 @@
  			pointPosition.Y = Main.screenPosition.Y + (float)Main.screenHeight - (float)Main.mouseY;
  		}
  		pointPosition.X -= width / 2;
@@ -1518,7 +1625,7 @@
  		{
  			flag = false;
  		}
-@@ -45891,12 +46272,20 @@
+@@ -45891,12 +46288,20 @@
  		}
  		int num = (int)(pointPosition.X / 16f);
  		int num2 = (int)(pointPosition.Y / 16f);
@@ -1541,7 +1648,7 @@
  		if (sItem.type != 1326)
  		{
  			return;
-@@ -45933,6 +46322,10 @@
+@@ -45933,6 +46338,10 @@
  		if (Main.tileHammer[targetTile.type])
  		{
  			return false;
@@ -1552,7 +1659,7 @@
  		}
  		if (!Main.tileSolid[targetTile.type] && targetTile.type != 314 && targetTile.type != 424 && targetTile.type != 442 && targetTile.type != 351 && targetTile.type != 470)
  		{
-@@ -46110,7 +46503,7 @@
+@@ -46110,7 +46519,7 @@
  				}
  				if (hitTile.AddDamage(num, num2) >= 100)
  				{
@@ -1561,7 +1668,7 @@
  					{
  						LucyAxeMessage.MessageSource source = LucyAxeMessage.MessageSource.ChoppedTree;
  						if (TileID.Sets.CountsAsGemTree[tile.type])
-@@ -46193,7 +46586,7 @@
+@@ -46193,7 +46602,7 @@
  	{
  		ushort type = 20;
  		int style = 0;
@@ -1570,7 +1677,7 @@
  		{
  			return;
  		}
-@@ -46375,7 +46768,7 @@
+@@ -46375,7 +46784,7 @@
  		hitWall = false;
  		ApplyItemTime(sItem);
  		int damageAmount = 100;
@@ -1579,7 +1686,7 @@
  		{
  			damageAmount = 0;
  		}
-@@ -46625,7 +47018,7 @@
+@@ -46625,7 +47034,7 @@
  				}
  			}
  		}
@@ -1588,12 +1695,33 @@
  		{
  			int num11 = 1;
  			int num12 = 1;
-@@ -47293,7 +47686,14 @@
+@@ -47154,7 +47563,7 @@
+ 
+ 	private void ItemCheck_UseWiringTools(Item sItem)
+ 	{
+-		if ((sItem.type != 509 && sItem.type != 510 && sItem.type != 849 && sItem.type != 850 && sItem.type != 851 && sItem.type != 3612 && sItem.type != 3620 && sItem.type != 3625) || !IsInTileInteractionRange(tileTargetX, tileTargetY, TileReachCheckSettings.Simple, sItem.tileBoost + blockRange))
++		if ((sItem.type != 509 && sItem.type != 510 && sItem.type != 849 && sItem.type != 850 && sItem.type != 851 && sItem.type != 3612 && sItem.type != 3620 && sItem.type != 3625 && !UltraActivator.Is(sItem)) || !IsInTileInteractionRange(tileTargetX, tileTargetY, TileReachCheckSettings.Simple, sItem.tileBoost + blockRange))
+ 		{
+ 			return;
+ 		}
+@@ -47290,10 +47699,26 @@
+ 			ApplyItemTime(sItem);
+ 			NetMessage.SendData(17, -1, -1, null, 8, tileTargetX, tileTargetY);
+ 		}
++		if (UltraActivator.Is(sItem))
++		{
++			UltraActivator.Use(this, num, num2);
++			ApplyItemTime(sItem);
++		}
  		if (sItem.type == 3620)
  		{
  			Tile tile = Main.tile[num, num2];
 -			if (tile != null && tile.actuator())
-+			if (tile != null && WorldCommands.ActuatorRodPlus && !tile.actuator() && tile.active() && (!ActuationRodLock || ActuationRodLockSetting == tile.inActive()))
++			if (tile != null && Wireless.OnUltraRod(this, num, num2))
++			{
++				ApplyItemTime(sItem);
++			}
++			else if (tile != null && (WorldCommands.ActuatorRodPlus || Wireless.UltraRod) && !tile.actuator() && tile.active() && (!ActuationRodLock || ActuationRodLockSetting == tile.inActive()))
 +			{
 +				WorldCommands.SuperActuate(num, num2);
 +				ActuationRodLock = true;
@@ -1604,7 +1732,7 @@
  			{
  				bool flag = tile.inActive();
  				if ((!ActuationRodLock || ActuationRodLockSetting == tile.inActive()) && Wiring.Actuate(num, num2) && flag != tile.inActive())
-@@ -47461,6 +47861,11 @@
+@@ -47461,6 +47886,11 @@
  
  	private void ItemCheck_Shoot(int i, Item sItem, int weaponDamage, bool withAudioVisualFeedback = true)
  	{
@@ -1616,7 +1744,7 @@
  		int projToShoot = sItem.shoot;
  		float speed = sItem.shootSpeed;
  		int damage = sItem.damage;
-@@ -47474,19 +47879,19 @@
+@@ -47474,19 +47904,19 @@
  		int usedAmmoItemId = 0;
  		if (sItem.useAmmo > 0)
  		{
@@ -1639,7 +1767,7 @@
  		{
  			KnockBack *= 1.25f;
  			switch (sItem.shoot)
-@@ -47511,19 +47916,19 @@
+@@ -47511,19 +47941,19 @@
  		{
  			canShoot = false;
  		}
@@ -1663,7 +1791,7 @@
  		{
  			if (Main.rand.Next(100) < 20)
  			{
-@@ -47535,19 +47940,19 @@
+@@ -47535,19 +47965,19 @@
  				speed -= 1f;
  			}
  		}
@@ -1687,7 +1815,7 @@
  		{
  			Damage = (int)((double)Damage * 0.7);
  		}
-@@ -47561,27 +47966,27 @@
+@@ -47561,27 +47991,27 @@
  		{
  			KnockBack = 0f;
  		}
@@ -1721,7 +1849,7 @@
  		{
  			projToShoot = 968;
  		}
-@@ -47604,7 +48009,7 @@
+@@ -47604,7 +48034,7 @@
  		Vector2 mountedCenter = MountedCenter;
  		Vector2 pointPosition = RotatedRelativePoint(mountedCenter);
  		bool flag = true;
@@ -1730,7 +1858,7 @@
  		if (type == 3611)
  		{
  			flag = false;
-@@ -47612,7 +48017,7 @@
+@@ -47612,7 +48042,7 @@
  		Vector2 value = Vector2.UnitX.RotatedBy(fullRotation);
  		Vector2 vector = Main.MouseWorld - pointPosition;
  		Vector2 v = itemRotation.ToRotationVector2() * direction;
@@ -1739,7 +1867,7 @@
  		{
  			vector = (v.ToRotation() + fullRotation).ToRotationVector2();
  		}
-@@ -47632,20 +48037,20 @@
+@@ -47632,20 +48062,20 @@
  				ChangeDir(-1);
  			}
  		}
@@ -1764,7 +1892,7 @@
  		{
  			Vector2 vector2 = vector;
  			if (vector2 != Vector2.Zero)
-@@ -47654,7 +48059,7 @@
+@@ -47654,7 +48084,7 @@
  			}
  			pointPosition += vector2;
  		}
@@ -1773,7 +1901,7 @@
  		{
  			pointPosition += vector.SafeNormalize(Vector2.Zero).RotatedBy((float)direction * (-(float)Math.PI / 2f)) * 24f;
  		}
-@@ -47674,19 +48079,19 @@
+@@ -47674,19 +48104,19 @@
  			KnockBack = 0f;
  			Damage = (int)((float)Damage * 1.5f);
  		}
@@ -1796,7 +1924,7 @@
  		{
  			Vector2 vector3 = vector;
  			num4 = vector3.X;
-@@ -47708,7 +48113,7 @@
+@@ -47708,7 +48138,7 @@
  		{
  			num6 = speed / num6;
  		}
@@ -1805,7 +1933,7 @@
  		{
  			num4 += (float)Main.rand.Next(-50, 51) * 0.03f / num6;
  			num5 += (float)Main.rand.Next(-50, 51) * 0.03f / num6;
-@@ -47758,21 +48163,21 @@
+@@ -47758,21 +48188,21 @@
  		}
  		if (sItem.useStyle == 5)
  		{
@@ -1830,7 +1958,7 @@
  			{
  				itemRotation = 0f;
  			}
-@@ -47834,7 +48239,7 @@
+@@ -47834,7 +48264,7 @@
  			NetMessage.SendData(27, -1, -1, null, num13);
  			return;
  		}
@@ -1839,7 +1967,7 @@
  		{
  			int num14 = 3;
  			if (projToShoot == 91 || projToShoot == 4 || projToShoot == 5 || projToShoot == 41)
-@@ -47876,7 +48281,7 @@
+@@ -47876,7 +48306,7 @@
  			}
  			return;
  		}
@@ -1848,7 +1976,7 @@
  		{
  			int num17 = Main.rand.Next(1, 3);
  			if (Main.rand.Next(3) == 0)
-@@ -47911,21 +48316,21 @@
+@@ -47911,21 +48341,21 @@
  			}
  			return;
  		}
@@ -1873,7 +2001,7 @@
  		{
  			float speedX3 = num4 + (float)Main.rand.Next(-40, 41) * 0.02f;
  			float speedY5 = num5 + (float)Main.rand.Next(-40, 41) * 0.02f;
-@@ -47954,7 +48359,7 @@
+@@ -47954,7 +48384,7 @@
  			}
  			return;
  		}
@@ -1882,7 +2010,7 @@
  		{
  			bool flag3 = false;
  			if (itemAnimation <= sItem.useTime + 1)
-@@ -47989,7 +48394,7 @@
+@@ -47989,7 +48419,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, vector12.X, vector12.Y, projToShoot, Damage, KnockBack, i, num21, num20);
  			return;
  		}
@@ -1891,7 +2019,7 @@
  		{
  			Vector2 spinninpoint = new Vector2(num4, num5);
  			spinninpoint = spinninpoint.RotatedByRandom(0.39269909262657166);
-@@ -47998,7 +48403,7 @@
+@@ -47998,7 +48428,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, spinninpoint2.X, spinninpoint2.Y, projToShoot, Damage, KnockBack, i, spinninpoint.X, spinninpoint.Y);
  			return;
  		}
@@ -1900,7 +2028,7 @@
  		{
  			for (int m = 0; m < 3; m++)
  			{
-@@ -48021,7 +48426,7 @@
+@@ -48021,7 +48451,7 @@
  			}
  			return;
  		}
@@ -1909,7 +2037,7 @@
  		{
  			Vector2 vector15 = Vector2.Normalize(new Vector2(num4, num5)) * 40f * sItem.scale;
  			if (Collision.CanHit(pointPosition, 0, 0, pointPosition + vector15, 0, 0))
-@@ -48045,7 +48450,7 @@
+@@ -48045,7 +48475,7 @@
  			}
  			return;
  		}
@@ -1918,7 +2046,7 @@
  		{
  			float num27 = num4 + (float)Main.rand.Next(-40, 41) * 0.05f;
  			float num28 = num5 + (float)Main.rand.Next(-40, 41) * 0.05f;
-@@ -48057,7 +48462,7 @@
+@@ -48057,7 +48487,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num27, num28, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -1927,7 +2055,7 @@
  		{
  			float speedX4 = num4 + (float)Main.rand.Next(-15, 16) * 0.075f;
  			float speedY6 = num5 + (float)Main.rand.Next(-15, 16) * 0.075f;
-@@ -48066,7 +48471,7 @@
+@@ -48066,7 +48496,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, speedX4, speedY6, projToShoot, damage2, KnockBack, i, 0f, num29);
  			return;
  		}
@@ -1936,7 +2064,7 @@
  		{
  			int num30 = 2 + Main.rand.Next(3);
  			for (int num31 = 0; num31 < num30; num31++)
-@@ -48086,7 +48491,7 @@
+@@ -48086,7 +48516,7 @@
  			}
  			return;
  		}
@@ -1945,7 +2073,7 @@
  		{
  			int num35 = 2;
  			for (int num36 = 0; num36 < num35; num36++)
-@@ -48118,7 +48523,7 @@
+@@ -48118,7 +48548,7 @@
  			}
  			return;
  		}
@@ -1954,7 +2082,7 @@
  		{
  			int num37 = 1;
  			for (int num38 = 0; num38 < num37; num38++)
-@@ -48150,7 +48555,7 @@
+@@ -48150,7 +48580,7 @@
  			}
  			return;
  		}
@@ -1963,7 +2091,7 @@
  		{
  			int num41 = 3;
  			for (int num42 = 0; num42 < num41; num42++)
-@@ -48178,14 +48583,14 @@
+@@ -48178,14 +48608,14 @@
  			}
  			return;
  		}
@@ -1980,7 +2108,7 @@
  		{
  			Vector2 vector18 = Main.screenPosition + new Vector2(Main.mouseX, Main.mouseY);
  			float num43 = vector18.Y;
-@@ -48216,7 +48621,7 @@
+@@ -48216,7 +48646,7 @@
  			}
  			return;
  		}
@@ -1989,7 +2117,7 @@
  		{
  			float num45 = (float)Math.PI / 10f;
  			int num46 = 5;
-@@ -48243,21 +48648,21 @@
+@@ -48243,21 +48673,21 @@
  			}
  			return;
  		}
@@ -2014,7 +2142,7 @@
  		{
  			float num50 = num4;
  			float num51 = num5;
-@@ -48266,7 +48671,7 @@
+@@ -48266,7 +48696,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num50, num51, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -2023,7 +2151,7 @@
  		{
  			float num52 = num4;
  			float num53 = num5;
-@@ -48275,7 +48680,7 @@
+@@ -48275,7 +48705,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num52, num53, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -2032,7 +2160,7 @@
  		{
  			float num54 = 2.6666667f;
  			_ = base.Bottom;
-@@ -48319,7 +48724,7 @@
+@@ -48319,7 +48749,7 @@
  								{
  									projectile.timeLeft = 4;
  								}
@@ -2041,7 +2169,7 @@
  								{
  									projectile.Kill();
  								}
-@@ -48332,7 +48737,7 @@
+@@ -48332,7 +48762,7 @@
  			}
  			return;
  		}
@@ -2050,7 +2178,7 @@
  		{
  			Vector2 vector24 = Main.rand.NextVector2Circular(1f, 1f) + Main.rand.NextVector2CircularEdge(3f, 3f);
  			if (vector24.Y > 0f)
-@@ -48351,7 +48756,7 @@
+@@ -48351,7 +48781,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, vector24.X, vector24.Y, projToShoot, Damage, KnockBack, i, -1f, num60 % 1f);
  			return;
  		}
@@ -2059,7 +2187,7 @@
  		{
  			float num61 = (float)Math.PI / 10f;
  			int num62 = 5;
-@@ -48404,7 +48809,7 @@
+@@ -48404,7 +48834,7 @@
  			}
  			return;
  		}
@@ -2068,7 +2196,7 @@
  		{
  			int num68 = Main.rand.Next(4, 6);
  			for (int num69 = 0; num69 < num68; num69++)
-@@ -48417,7 +48822,7 @@
+@@ -48417,7 +48847,7 @@
  			}
  			return;
  		}
@@ -2077,7 +2205,7 @@
  		{
  			float num72 = (float)Math.PI / 2f;
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num4, num5, projToShoot, Damage, KnockBack, i);
-@@ -48435,7 +48840,7 @@
+@@ -48435,7 +48865,7 @@
  			}
  			return;
  		}
@@ -2086,7 +2214,7 @@
  		{
  			Vector2 pointPosition2 = Main.MouseWorld;
  			LimitPointToPlayerReachableArea(ref pointPosition2);
-@@ -48445,7 +48850,7 @@
+@@ -48445,7 +48875,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, vector31.X, vector31.Y, vector32.X, vector32.Y, projToShoot, Damage, KnockBack, i, 0f, Main.rand.NextFloat() * 0.5f + 0.8f);
  			return;
  		}
@@ -2095,7 +2223,7 @@
  		{
  			Vector2 vector33 = Main.MouseWorld;
  			List<NPC> validTargets;
-@@ -48478,7 +48883,7 @@
+@@ -48478,7 +48908,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, vector35.X, vector35.Y, projToShoot, Damage, KnockBack, i, vector33.X, vector33.Y);
  			return;
  		}
@@ -2104,7 +2232,7 @@
  		{
  			Vector2 vector36 = Main.MouseWorld;
  			List<NPC> validTargets2;
-@@ -48526,27 +48931,27 @@
+@@ -48526,27 +48956,27 @@
  			}
  			return;
  		}
@@ -2137,7 +2265,7 @@
  		{
  			int num84 = 4;
  			if (Main.rand.Next(3) == 0)
-@@ -48578,7 +48983,7 @@
+@@ -48578,7 +49008,7 @@
  			}
  			return;
  		}
@@ -2146,7 +2274,7 @@
  		{
  			int num89 = 3;
  			if (Main.rand.Next(3) == 0)
-@@ -48602,7 +49007,7 @@
+@@ -48602,7 +49032,7 @@
  			}
  			return;
  		}
@@ -2155,7 +2283,7 @@
  		{
  			float num94 = num4;
  			float num95 = num5;
-@@ -48613,7 +49018,7 @@
+@@ -48613,7 +49043,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num94, num95, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -2164,7 +2292,7 @@
  		{
  			int num96 = Main.rand.Next(3, 5);
  			for (int num97 = 0; num97 < num96; num97++)
-@@ -48626,7 +49031,7 @@
+@@ -48626,7 +49056,7 @@
  			}
  			return;
  		}
@@ -2173,7 +2301,7 @@
  		{
  			int num100 = 4;
  			if (Main.rand.Next(2) == 0)
-@@ -48662,13 +49067,13 @@
+@@ -48662,13 +49092,13 @@
  			}
  			return;
  		}
@@ -2189,7 +2317,7 @@
  			{
  			case 1572:
  				num105 = 60;
-@@ -48686,7 +49091,7 @@
+@@ -48686,7 +49116,7 @@
  			UpdateMaxTurrets();
  			return;
  		}
@@ -2198,7 +2326,7 @@
  		{
  			bool flag5 = altFunctionUse == 2;
  			bool flag6 = !flag5;
-@@ -48744,14 +49149,14 @@
+@@ -48744,14 +49174,14 @@
  			}
  			return;
  		}
@@ -2215,7 +2343,7 @@
  		{
  			int num110 = 2;
  			if (Main.rand.Next(3) == 0)
-@@ -48782,7 +49187,7 @@
+@@ -48782,7 +49212,7 @@
  			}
  			return;
  		}
@@ -2224,7 +2352,7 @@
  		{
  			int num115 = Main.rand.Next(1, 4);
  			if (Main.rand.Next(6) == 0)
-@@ -48808,7 +49213,7 @@
+@@ -48808,7 +49238,7 @@
  			}
  			return;
  		}
@@ -2233,7 +2361,7 @@
  		{
  			int num120 = Main.rand.Next(2, 5);
  			for (int num121 = 0; num121 < num120; num121++)
-@@ -48821,7 +49226,7 @@
+@@ -48821,7 +49251,7 @@
  			}
  			return;
  		}
@@ -2242,7 +2370,7 @@
  		{
  			int num124 = Main.rand.Next(2, 4);
  			for (int num125 = 0; num125 < num124; num125++)
-@@ -48834,7 +49239,7 @@
+@@ -48834,7 +49264,7 @@
  			}
  			return;
  		}
@@ -2251,7 +2379,7 @@
  		{
  			for (int num128 = 0; num128 < 6; num128++)
  			{
-@@ -48846,7 +49251,7 @@
+@@ -48846,7 +49276,7 @@
  			}
  			return;
  		}
@@ -2260,7 +2388,7 @@
  		{
  			int num131 = 0;
  			for (int num132 = 0; num132 < 1000; num132++)
-@@ -48866,7 +49271,7 @@
+@@ -48866,7 +49296,7 @@
  			}
  			return;
  		}
@@ -2269,7 +2397,7 @@
  		{
  			for (int num136 = 0; num136 < 3; num136++)
  			{
-@@ -48878,7 +49283,7 @@
+@@ -48878,7 +49308,7 @@
  			}
  			return;
  		}
@@ -2278,7 +2406,7 @@
  		{
  			for (int num139 = 0; num139 < 3; num139++)
  			{
-@@ -48890,7 +49295,7 @@
+@@ -48890,7 +49320,7 @@
  			}
  			return;
  		}
@@ -2287,7 +2415,7 @@
  		{
  			Vector2 vector45 = new Vector2(num4, num5);
  			vector45.X += (float)Main.rand.Next(-30, 31) * 0.04f;
-@@ -48902,7 +49307,7 @@
+@@ -48902,7 +49332,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, vector45.X, vector45.Y, projToShoot, Damage, KnockBack, i, Main.rand.Next(20));
  			return;
  		}
@@ -2296,7 +2424,7 @@
  		{
  			float num142 = num4;
  			float num143 = num5;
-@@ -48923,40 +49328,40 @@
+@@ -48923,40 +49353,40 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num142, num143, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -2344,7 +2472,7 @@
  		{
  			num4 = 0f;
  			num5 = 0f;
-@@ -48968,29 +49373,29 @@
+@@ -48968,29 +49398,29 @@
  			Main.projectile[num147].localAI[1] = Main.projectile[num146].key;
  			return;
  		}
@@ -2379,7 +2507,7 @@
  		{
  			int num148 = -1;
  			int num149 = -1;
-@@ -49050,7 +49455,7 @@
+@@ -49050,7 +49480,7 @@
  			}
  			return;
  		}
@@ -2388,7 +2516,7 @@
  		{
  			SpawnMinionOnCursor(projectileSource_Item_WithPotentialAmmo, i, projToShoot, damage, KnockBack);
  			return;
-@@ -49066,7 +49471,7 @@
+@@ -49066,7 +49496,7 @@
  					{
  						projectile3.Kill();
  					}
@@ -2397,7 +2525,7 @@
  					{
  						projectile3.Kill();
  					}
-@@ -49079,13 +49484,13 @@
+@@ -49079,13 +49509,13 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num4, num5, projToShoot, 0, 0f, i);
  			return;
  		}
@@ -2413,7 +2541,7 @@
  		{
  			Vector2 pointPosition3 = default(Vector2);
  			pointPosition3.X = Main.MouseWorld.X;
-@@ -49138,24 +49543,24 @@
+@@ -49138,24 +49568,24 @@
  			}
  			return;
  		}
@@ -2442,7 +2570,7 @@
  			{
  				num167 *= -2.5f;
  			}
-@@ -49191,20 +49596,20 @@
+@@ -49191,20 +49621,20 @@
  			}
  			return;
  		}
@@ -2468,7 +2596,7 @@
  			{
  				num175 = 3507;
  			}
-@@ -49234,13 +49639,13 @@
+@@ -49234,13 +49664,13 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition, vector48, projToShoot, Damage, KnockBack, i, ai6, num175);
  			return;
  		}
@@ -2484,7 +2612,7 @@
  		{
  			bool num176 = altFunctionUse == 2;
  			Vector2 vector50 = new Vector2(num4, num5);
-@@ -49256,7 +49661,7 @@
+@@ -49256,7 +49686,7 @@
  			}
  			return;
  		}
@@ -2493,7 +2621,7 @@
  		{
  			Vector2 vector51 = new Vector2(num4, num5);
  			projToShoot = 710;
-@@ -49269,7 +49674,7 @@
+@@ -49269,7 +49699,7 @@
  			}
  			return;
  		}
@@ -2502,7 +2630,7 @@
  		{
  			Vector2 vector53 = Vector2.Normalize(new Vector2(num4, num5)) * 40f * sItem.scale;
  			if (Collision.CanHit(pointPosition, 0, 0, pointPosition + vector53, 0, 0))
-@@ -49286,7 +49691,7 @@
+@@ -49286,7 +49716,7 @@
  			}
  			return;
  		}
@@ -2511,7 +2639,7 @@
  		{
  			float num181 = (Main.rand.NextFloat() - 0.5f) * ((float)Math.PI / 4f) * 0.7f;
  			for (int num182 = 0; num182 < 10; num182++)
-@@ -49301,7 +49706,7 @@
+@@ -49301,7 +49731,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, vector56.X, vector56.Y, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -2520,7 +2648,7 @@
  		{
  			float num183 = Main.rand.NextFloat() * ((float)Math.PI * 2f);
  			for (int num184 = 0; num184 < 10; num184++)
-@@ -49316,7 +49721,7 @@
+@@ -49316,7 +49746,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition + vector57 * 30f, Vector2.Zero, projToShoot, Damage, KnockBack, i, -2f);
  			return;
  		}
@@ -2529,7 +2657,7 @@
  		{
  			float f = Main.rand.NextFloat() * ((float)Math.PI * 2f);
  			float value3 = 20f;
-@@ -49338,7 +49743,7 @@
+@@ -49338,7 +49768,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, vector58, v5, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -2538,7 +2666,7 @@
  		{
  			Vector2 vector60 = new Vector2(num4, num5);
  			float num186 = (float)Math.PI / 4f;
-@@ -49350,12 +49755,12 @@
+@@ -49350,12 +49780,12 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition, vector60.SafeNormalize(Vector2.UnitX * direction) * (speed * 1.3f), 661, Damage * 2, KnockBack, i);
  			return;
  		}
@@ -2553,7 +2681,7 @@
  		{
  			Vector2 vector61 = new Vector2(direction, gravDir * 4f).SafeNormalize(Vector2.UnitY).RotatedBy((float)Math.PI * 2f * Main.rand.NextFloatDirection() * 0.05f);
  			Vector2 vector62 = MountedCenter + new Vector2(70f, -40f) * Directions + vector61 * -10f;
-@@ -49380,7 +49785,7 @@
+@@ -49380,7 +49810,7 @@
  			NetMessage.SendData(13, -1, -1, null, whoAmI);
  			return;
  		}
@@ -2562,7 +2690,7 @@
  		{
  			float adjustedItemScale = GetAdjustedItemScale(sItem);
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale);
-@@ -49388,28 +49793,28 @@
+@@ -49388,28 +49818,28 @@
  			NetMessage.SendData(13, -1, -1, null, whoAmI);
  			return;
  		}
@@ -2595,7 +2723,7 @@
  		{
  			float adjustedItemScale4 = GetAdjustedItemScale(sItem);
  			bool flag9 = chlorophyteBladeCounter <= 0;
-@@ -49426,7 +49831,7 @@
+@@ -49426,7 +49856,7 @@
  			NetMessage.SendData(13, -1, -1, null, whoAmI);
  			return;
  		}
@@ -2604,7 +2732,7 @@
  		{
  			float adjustedItemScale5 = GetAdjustedItemScale(sItem);
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 972, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale5);
-@@ -49434,7 +49839,7 @@
+@@ -49434,7 +49864,7 @@
  			NetMessage.SendData(13, -1, -1, null, whoAmI);
  			return;
  		}
@@ -2613,7 +2741,7 @@
  		{
  			float adjustedItemScale6 = GetAdjustedItemScale(sItem);
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale6);
-@@ -49442,7 +49847,7 @@
+@@ -49442,7 +49872,7 @@
  			NetMessage.SendData(13, -1, -1, null, whoAmI);
  			return;
  		}
@@ -2622,7 +2750,7 @@
  		{
  			float adjustedItemScale7 = GetAdjustedItemScale(sItem);
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 984, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale7);
-@@ -49450,7 +49855,7 @@
+@@ -49450,7 +49880,7 @@
  			NetMessage.SendData(13, -1, -1, null, whoAmI);
  			return;
  		}
@@ -2631,7 +2759,7 @@
  		{
  			Vector2 vector63 = MountedCenter + new Vector2(70f, -40f) * Directions;
  			int npcTargetIndex3;
-@@ -49501,22 +49906,22 @@
+@@ -49501,22 +49931,22 @@
  			NetMessage.SendData(13, -1, -1, null, whoAmI);
  			return;
  		}
@@ -2658,7 +2786,7 @@
  		{
  			for (int num195 = 0; num195 < 1000; num195++)
  			{
-@@ -49529,12 +49934,12 @@
+@@ -49529,12 +49959,12 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num4, num5, projToShoot, Damage, KnockBack, i);
  			return;
  		}
@@ -2673,7 +2801,7 @@
  		{
  			for (int num196 = 0; num196 < 2; num196++)
  			{
-@@ -49547,7 +49952,7 @@
+@@ -49547,7 +49977,7 @@
  			}
  			return;
  		}
@@ -2682,7 +2810,7 @@
  		{
  			float num199 = num4;
  			float num200 = num5;
-@@ -49560,7 +49965,7 @@
+@@ -49560,7 +49990,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y - gravDir * 4f, num199, num200, projToShoot, Damage, KnockBack, i, 0f, (float)Main.rand.Next(12) / 6f);
  			return;
  		}
@@ -2691,7 +2819,7 @@
  		{
  			if (altFunctionUse == 2)
  			{
-@@ -49572,14 +49977,14 @@
+@@ -49572,14 +50002,14 @@
  			}
  			return;
  		}
@@ -2708,7 +2836,7 @@
  			{
  			case 3824:
  			case 3825:
-@@ -49610,7 +50015,7 @@
+@@ -49610,7 +50040,7 @@
  			UpdateMaxTurrets();
  			return;
  		}
@@ -2717,7 +2845,7 @@
  		{
  			Vector2 vector67 = new Vector2(num4, num5);
  			new Vector2(100f, 0f);
-@@ -49624,28 +50029,28 @@
+@@ -49624,28 +50054,28 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition, vector67, projToShoot, Damage, KnockBack, i, 0f, vec.Y);
  			return;
  		}
@@ -2751,7 +2879,7 @@
  		{
  			Vector2 pointPosition5 = default(Vector2);
  			pointPosition5.X = Main.MouseWorld.X;
-@@ -49673,7 +50078,7 @@
+@@ -49673,7 +50103,7 @@
  			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, 0f, 0f, projToShoot, Damage, KnockBack, i, -1f, 0f, num206);
  			return;
  		}
@@ -2760,7 +2888,7 @@
  		{
  			Vector2 pointPosition6 = Main.MouseWorld;
  			LimitPointToPlayerReachableArea(ref pointPosition6);
-@@ -49709,7 +50114,7 @@
+@@ -49709,7 +50139,7 @@
  			}
  			return;
  		}
@@ -2769,7 +2897,7 @@
  		{
  			if (killingCardFireType == 3)
  			{
-@@ -49920,15 +50325,15 @@
+@@ -49920,15 +50350,15 @@
  		{
  			ai12 = Main.rand.Next(3);
  		}
@@ -2788,7 +2916,7 @@
  		{
  			ai11 = -1f;
  		}
-@@ -49961,19 +50366,19 @@
+@@ -49961,19 +50391,19 @@
  			num5 = vector76.Y;
  		}
  		int num236 = Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, pointPosition.X, pointPosition.Y, num4, num5, projToShoot, Damage, KnockBack, i, ai11, ai12, ai13);
@@ -2812,7 +2940,7 @@
  		{
  			DestroyOldestProximityMinesOverMinesCap(20);
  		}
-@@ -49985,7 +50390,7 @@
+@@ -49985,7 +50415,7 @@
  		{
  			AchievementsHelper.HandleSpecialEvent(this, 17);
  		}
@@ -2821,7 +2949,7 @@
  		{
  			SetItemTime(itemAnimation);
  			itemAnimation = 0;
-@@ -52423,6 +52828,10 @@
+@@ -52423,6 +52853,10 @@
  
  	private void ApplyPotionDelay(Item sItem)
  	{
@@ -2832,7 +2960,7 @@
  		if (sItem.type == 3001)
  		{
  			int minValue = 2400;
-@@ -52700,7 +53109,7 @@
+@@ -52700,7 +53134,7 @@
  		}
  		if (sItem.type == 1071 || sItem.type == 1072 || sItem.type == 1543 || sItem.type == 1544)
  		{
@@ -2841,7 +2969,7 @@
  			for (int i = 0; i < 58; i++)
  			{
  				if (inventory[i].PaintOrCoating)
-@@ -52964,6 +53373,11 @@
+@@ -52964,6 +53398,11 @@
  				if (projectile.wet && projectile.velocity.Y > num)
  				{
  					projectile.velocity.Y = num;
@@ -2853,7 +2981,7 @@
  				}
  				projectile.netUpdate2 = true;
  				if (projectile.ai[1] < 0f && projectile.localAI[1] != 0f && ItemCheck_CheckFishingBobber_ConsumeBait(projectile, out var baitTypeUsed))
-@@ -53265,6 +53679,15 @@
+@@ -53265,6 +53704,15 @@
  
  	private bool ItemCheck_PayMana_ShouldSkipManaUse(Item sItem, bool altFire)
  	{
@@ -2869,7 +2997,7 @@
  		if (sItem.type == 3269)
  		{
  			return true;
-@@ -53950,6 +54373,10 @@
+@@ -53950,6 +54398,10 @@
  
  	public int GetWeaponCrit(Item sItem)
  	{
@@ -2880,7 +3008,7 @@
  		if (sItem.melee)
  		{
  			return meleeCrit;
-@@ -54037,6 +54464,7 @@
+@@ -54037,6 +54489,7 @@
  
  	public void PickAmmo(Item sItem, ref int projToShoot, ref float speed, ref bool canShoot, ref int Damage, ref float KnockBack, out int usedAmmoItemId, bool dontConsume = false)
  	{
@@ -2888,7 +3016,7 @@
  		_ = _pickAmmo_foundAmmo;
  		usedAmmoItemId = 0;
  		Item item = PickAmmo_PickAmmoItem(sItem);
-@@ -54254,6 +54682,10 @@
+@@ -54254,6 +54707,10 @@
  		if (sItem.type == 5629)
  		{
  			flag = false;
@@ -2899,7 +3027,7 @@
  		}
  		if (!flag && item.consumable)
  		{
-@@ -54897,6 +55329,10 @@
+@@ -54897,6 +55354,10 @@
  
  	public void DropItems(bool gemsOnly)
  	{
@@ -2910,7 +3038,15 @@
  		trashItem.TurnToAir();
  		IEntitySource itemSource_Death = GetItemSource_Death();
  		Item[] array;
-@@ -55295,12 +55731,17 @@
+@@ -54949,6 +55410,7 @@
+ 		{
+ 			loadouts[i].TryDroppingItems(this, itemSource_Death);
+ 		}
++		IsaClient.Loadouts.InfiniteLoadouts.DropItems(this, itemSource_Death);
+ 		inventory[0].SetDefaults(3507);
+ 		inventory[0].Prefix(-1);
+ 		inventory[1].SetDefaults(3509);
+@@ -55295,12 +55757,17 @@
  		{
  			Main.Achievements.Save();
  			InternalSaveMap(playerFile.IsCloudSave);
@@ -2929,7 +3065,7 @@
  			}
  		}
  		catch (Exception exception)
-@@ -55317,7 +55758,8 @@
+@@ -55317,12 +55784,14 @@
  			return;
  		}
  		string path = playerFile.Path;
@@ -2939,7 +3075,21 @@
  		bool isCloudSave = playerFile.IsCloudSave;
  		if (string.IsNullOrEmpty(path))
  		{
-@@ -55341,6 +55783,8 @@
+ 			return;
+ 		}
++		player = IsaClient.Loadouts.LoadoutFile.AsSaved(player, playerFile);
+ 		if (FileUtilities.Exists(path, isCloudSave))
+ 		{
+ 			FileUtilities.Copy(path, path + ".bak", isCloudSave);
+@@ -55334,6 +55803,7 @@
+ 		binaryWriter.Write(329);
+ 		playerFile.Metadata.Write(binaryWriter);
+ 		Serialize(playerFile, player, binaryWriter);
++		IsaClient.Loadouts.LoadoutFile.WriteTrailer(binaryWriter);
+ 		binaryWriter.Flush();
+ 		cryptoStream.FlushFinalBlock();
+ 		stream.Flush();
+@@ -55341,6 +55811,8 @@
  		{
  			SocialAPI.Cloud.Write(playerFile.Path, ((MemoryStream)stream).ToArray());
  		}
@@ -2948,7 +3098,7 @@
  	}
  
  	private static void Serialize(PlayerFileData playerFile, Player newPlayer, BinaryWriter fileIO)
-@@ -55459,7 +55903,7 @@
+@@ -55459,7 +55931,7 @@
  		fileIO.Write(newPlayer.voidVaultInfo);
  		for (int num5 = 0; num5 < maxBuffs; num5++)
  		{
@@ -2957,11 +3107,20 @@
  			{
  				fileIO.Write(0);
  				fileIO.Write(0);
-@@ -55697,6 +56141,7 @@
+@@ -55690,6 +56162,7 @@
+ 					return playerFileData;
+ 				}
+ 				Deserialize(playerFileData, player, binaryReader, num, out gotToReadName);
++				IsaClient.Loadouts.LoadoutFile.Read(binaryReader, player, playerFileData);
+ 				if (player.lastTimePlayerWasSaved == 0L && !cloudSave)
+ 				{
+ 					player.lastTimePlayerWasSaved = File.GetLastWriteTimeUtc(playerPath).ToBinary();
+@@ -55697,6 +56170,8 @@
  			}
  			player.PlayerFrame();
  			player.loadStatus = StatusID.Ok;
 +			IsaClient.Items.ItemKeeper.LoadSidecar(playerPath, player, cloudSave);
++			IsaClient.Loadouts.LoadoutFile.WearAgain(player);
  			playerFileData.Player = player;
  			return playerFileData;
  		}

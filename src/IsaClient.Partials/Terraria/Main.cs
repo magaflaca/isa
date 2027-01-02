@@ -20,6 +20,11 @@ namespace Terraria;
 
 public partial class Main
 {
+	internal static void IsaSyncMyPlayer()
+	{
+		TrySyncingMyPlayer();
+	}
+
 	private bool WorldTargetsUsable()
 	{
 		if (!targetSet || !RenderTargetState.DeviceReady(base.GraphicsDevice))
@@ -354,6 +359,7 @@ public partial class Main
 				IsaClient.Core.ClientLog.LogOnce(songsEx);
 			}
 			IsaClient.Hub.ClientHub.Update();
+			IsaClient.Loadouts.InfiniteLoadouts.TakeWheel();
 			try
 			{
 				IsaClient.Community.DiscordPresence.Update();

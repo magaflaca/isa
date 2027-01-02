@@ -53,6 +53,7 @@ internal static class WorldContent
 		b.Row("Auto-Exit Paste", "Exit Paste After Pasting", "Paste mode turns itself off once a paste starts.", I.Book, "paste exit", wide: true);
 		b.Row("Blend Tiles", "Keep Existing Blocks", "Empty parts of the paste don't erase what is already there.", I.StoneBlock, "blend air merge");
 		b.Row("Paste in TShock", "Paste on TShock", "Lets pasting work on TShock servers.", I.Wire, "tshock paste");
+		ClientContent.Flag(b, "pastecheck", "Check With the Server", "After a paste on TShock, takes off your screen what the server didn't accept.", I.Wrench, () => IsaClient.Building.PasteCheck.Enabled, v => IsaClient.Building.PasteCheck.Enabled = v, saveClient: true);
 		b.Row("Undo Last Paste", "Undo Last Paste", "Puts back what was there before the last paste (Ctrl+Z).", I.IronAnvil, "undo ctrl z", ".undo", verb: "Undo", wide: true);
 		b.Row("Cancel Paste", "Stop Paste", "Stops a paste that is still running.", I.TrashCan, "cancel stop", verb: "Stop", wide: true);
 
@@ -79,7 +80,8 @@ internal static class WorldContent
 		b.Row("Liquid Brush Size", "Liquid Brush Size", null, I.WaterBucket, "brush size", wide: true);
 
 		b.Group("Paint", HubIcon.Item(I.PaintSprayer), "Hold a paintbrush, roller or scraper");
-		ClientContent.Flag(b, "paintwheel", "Paint Wheel", "Right click with a paintbrush or roller to pick any paint or coating, without having it or using it up. The middle goes back to your own paint. Also .paintwheel", I.PaintSprayer, () => IsaClient.Building.PaintWheel.Enabled, v => IsaClient.Building.PaintWheel.Enabled = v, saveClient: true);
+		ClientContent.Flag(b, "paintwheel", "Paint Wheel", "Right click with a paintbrush or roller to pick any paint or coating, without having it or using it up. The middle goes back to your own paint. With a scraper, pick the only paint or coating to take off. Also .paintwheel", I.PaintSprayer, () => IsaClient.Building.PaintWheel.Enabled, v => IsaClient.Building.PaintWheel.Enabled = v, saveClient: true);
+		ClientContent.Flag(b, "paintplaced", "Paint as You Place", "Right click with a block, wall or furniture in your hand to pick a paint, a coating or several at once: it is placed already painted, for free. The middle places it as it is.", I.DeepRedPaint, () => IsaClient.Building.PaintWheel.PaintPlaced, v => IsaClient.Building.PaintWheel.PaintPlaced = v, saveClient: true);
 		b.Row("Super Paint Brush", "Paint Brush", "Paint blocks or walls over a big area.", I.PaintRoller, "paint brush", wide: true);
 		b.Row("Super Paint Brush Size", "Paint Brush Size", null, I.PaintRoller, "paint size", wide: true);
 		b.Row("Special Paint Pattern", "Rainbow Patterns", "Paint with rainbows, rings, diamonds... based on the position.", I.RainbowBrick, "rainbow paint pattern", wide: true);
@@ -89,6 +91,7 @@ internal static class WorldContent
 		b.Row("Place Anywhere", "Place Anywhere", "Place any block anywhere (the server may not show it).", I.StoneBlock, "place float");
 		b.Row("Hammer Anything", "Hammer Anything", "Slope or half-block almost any block.", I.Pwnhammer, "slope hammer half");
 		b.Row("Super Actuation Rod", "Super Actuation Rod", "Actuate blocks with no actuator (one is placed for you online).", I.ActuationRod, "actuator actuate");
+		ClientContent.Flag(b, "ultra-rod", "Ultra Actuation Rod", "Your Actuation Rod actuates any solid block like the super one, and activates what a wire would, with no wires: statues, explosives, lamps, traps, cannons, fireworks...", I.ActuationRod, () => IsaClient.WorldTools.Wireless.UltraRod, v => IsaClient.WorldTools.Wireless.UltraRod = v, saveClient: true);
 
 		b.Page("Border & Network", HubIcon.Item(I.Wire));
 		b.Group("World Border", HubIcon.Item(I.TrifoldMap), "The edge of the world");
@@ -131,6 +134,7 @@ internal static class WorldContent
 		b.Row("Shimmer Critters", "Shimmer Critters", "Turns critters into Faelings and friends.", I.FairyCritterPink, "shimmer critter faeling", verb: "Shimmer");
 		b.Row("Fix Fake_NewChest", "Fix Broken Chests", "Stops you freezing on broken (fake) chests.", I.Chest, "fake chest freeze");
 		b.Row("View Protected Chests", "Peek in Protected Chests", "Opening a protected chest shows your copy of it, read-only.", I.GoldChest, "chest protected readonly", ".rochest");
+		ClientContent.Flag(b, "activate-without-wires", "Activate Without Wires", "Right click lamps, statues, traps, cannons, fireworks and anything else a wire works to activate it, with no wire on it. .activate does it to what you point at. Teleporters and pumps still need their wire.", I.Wire, () => IsaClient.WorldTools.Wireless.RightClick, v => IsaClient.WorldTools.Wireless.RightClick = v, saveClient: true);
 
 		RevealSettings(b);
 

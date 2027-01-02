@@ -63,6 +63,8 @@ public static class PasteUndo
 		}
 	}
 
+	internal static volatile bool Stopping;
+
 	/// <summary>
 	/// Ctrl+Z / .undo: cancels a paste that is still running and pastes back what was there before, through the same
 	/// code path (and the same TShock mode) as a normal paste, with air blending off so removed blocks come back empty.
@@ -81,6 +83,7 @@ public static class PasteUndo
 			_undoStack.RemoveAt(_undoStack.Count - 1);
 		}
 		bool running = Selection.ConcurrentPastes > 0;
+		Stopping = true;
 		if (running)
 		{
 			Selection.CancelPaste = true;
@@ -97,6 +100,7 @@ public static class PasteUndo
 				Selection.ConcurrentPastes = 0;
 			}
 			Thread.Sleep(150);
+			Stopping = false;
 			Main.QueueMainThreadAction(delegate
 			{
 				// Multi Paste on: the bots undo it with you, each its strip.

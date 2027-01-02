@@ -6,6 +6,7 @@ using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.IO;
+using Terraria.Utilities;
 using IsaClient.Community;
 using IsaClient.Gameplay;
 using IsaClient.Movement;
@@ -17,6 +18,8 @@ public partial class Player
 {
 	/// <summary>IsaClient: UI portraits (Player List) are drawn at full brightness; unlike socialIgnoreLight, PlayerFrame never clears it.</summary>
 	public bool isaAlwaysLit;
+
+	private bool AutoPaints => IsaClient.Building.PaintWheel.PaintsPlaced(this) || (autoPaint && builderAccStatus[3] == 0);
 
 	// Fields some TerraAngel forks added to Player: their editors bind ImGui controls to them by ref, so they have to be
 	// real fields. The TerraAngel Community plugin gives them their effect (Harmony); without it they do nothing.
@@ -383,6 +386,45 @@ public partial class Player
 	}
 
 	/// <summary>Writes a character file made by PlayerFileData.IsaCreateCopyFile (never marked server-side, so it is saved even on SSC servers).</summary>
+	public IsaClient.Loadouts.LoadoutBag isaLoadouts;
+
+	public void IsaRememberSentLoadouts()
+	{
+		clientCloneLoadouts(Main.clientPlayer);
+	}
+
+	public static void IsaRewriteFile(PlayerFileData file, Func<byte[], byte[]> change)
+	{
+		lock (IOLock)
+		{
+			if (!FileUtilities.Exists(file.Path, file.IsCloudSave))
+			{
+				return;
+			}
+			using System.Security.Cryptography.RijndaelManaged rijndael = new System.Security.Cryptography.RijndaelManaged();
+			byte[] data = FileUtilities.ReadAllBytes(file.Path, file.IsCloudSave);
+			using (System.Security.Cryptography.ICryptoTransform decryptor = rijndael.CreateDecryptor(ENCRYPTION_KEY, ENCRYPTION_KEY))
+			{
+				data = decryptor.TransformFinalBlock(data, 0, data.Length);
+			}
+			data = change(data);
+			using (System.Security.Cryptography.ICryptoTransform encryptor = rijndael.CreateEncryptor(ENCRYPTION_KEY, ENCRYPTION_KEY))
+			{
+				data = encryptor.TransformFinalBlock(data, 0, data.Length);
+			}
+			if (file.IsCloudSave)
+			{
+				FileUtilities.WriteAllBytes(file.Path, data, cloud: true);
+				return;
+			}
+			DateTime written = File.GetLastWriteTimeUtc(file.Path);
+			string temporary = file.Path + ".new";
+			File.WriteAllBytes(temporary, data);
+			File.Replace(temporary, file.Path, null);
+			File.SetLastWriteTimeUtc(file.Path, written);
+		}
+	}
+
 	public static void IsaWritePlayerFile(PlayerFileData playerFile)
 	{
 		lock (IOLock)

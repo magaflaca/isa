@@ -36,3 +36,11 @@
  		}
  		int newColor = 0;
  		int newLight = Light;
+@@ -2048,6 +2052,7 @@
+ 					{
+ 						for (int l = j - 36; l <= j + 30; l += 10)
+ 						{
++							if (!WorldGen.InWorld(k, l)) continue;
+ 							int type = Main.Map[k, l].Type;
+ 							for (int m = 0; m < snowTypes.Length; m++)
+ 							{

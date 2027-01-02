@@ -1,6 +1,6 @@
 --- a/Terraria/Main.cs
 +++ b/Terraria/Main.cs
-@@ -1,67846 +1,68280 @@
+@@ -1,67846 +1,68283 @@
 -using System;
 -using System.Collections;
 -using System.Collections.Concurrent;
@@ -110883,7 +110883,7 @@
 +			Microsoft.Xna.Framework.Rectangle rectangle2 = new Microsoft.Xna.Framework.Rectangle(rectangle.X + rectangle.Width, rectangle.Y + (num5 + num6) * i, 32, num5);
 +			Microsoft.Xna.Framework.Color loadoutColor = ItemSlot.GetLoadoutColor(i);
 +			_ = player.Loadouts[i];
-+			int frameX = ((i == player.CurrentLoadoutIndex) ? 1 : 0);
++			int frameX = ((i == player.CurrentLoadoutIndex && !IsaClient.Loadouts.InfiniteLoadouts.IsWorn) ? 1 : 0);
 +			bool flag = false;
 +			if (rectangle2.Contains(MouseScreen.ToPoint()) && !PlayerInput.IgnoreMouseInterface)
 +			{
@@ -110910,6 +110910,7 @@
 +			}
 +			UILinkPointNavigator.SetPosition(312 + i, rectangle2.Center.ToVector2());
 +		}
++		IsaClient.Loadouts.InfiniteLoadouts.DrawButton(spriteBatch, rectangle.X + rectangle.Width, rectangle.Y + (num5 + num6) * num4, num3);
 +		DoStatefulTickSound(ref loadoutMouseOver, state);
 +	}
 +
@@ -114160,6 +114161,7 @@
 +				instance.LoadItem(type);
 +				spriteBatch.Draw(TextureAssets.Item[type].Value, new Vector2(mouseX + 10, mouseY + 10) + ammoOffset, Item.GetDrawHitbox(type, null), alpha, 0f, default(Vector2), scale, effects, 0f);
 +			}
++			IsaClient.Building.PaintWheel.DrawPicks(spriteBatch, num2);
 +		}
 +		if (player[myPlayer].cursorItemIconText != "")
 +		{
@@ -114726,6 +114728,7 @@
 +			try
 +			{
 +				DrawInventory();
++				IsaClient.Loadouts.InfiniteLoadouts.DrawPreview(spriteBatch);
 +				return;
 +			}
 +			catch (Exception e)

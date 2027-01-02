@@ -13,7 +13,15 @@
  
  	public void LerpVertexColorsWithColor(ref VertexColors colors, Color lerpColor, float percent)
  	{
-@@ -219,7 +225,7 @@
+@@ -72,6 +78,7 @@
+ 		int num3 = (int)((float)num * 0.35f);
+ 		int num4 = (int)((float)num * 0.3f);
+ 		TileDrawing.GetScreenDrawArea(!Main.drawToScreen, out var drawOffSet, out var firstTileX, out var lastTileX, out var firstTileY, out var lastTileY);
++		IsaClient.Rendering.MissingTiles.Fill(firstTileX - 1, lastTileX + 1, firstTileY - 1, lastTileY + 1);
+ 		VertexColors vertices = default(VertexColors);
+ 		Rectangle sourceRectangle = new Rectangle(0, 0, 32, 32);
+ 		int underworldLayer = Main.UnderworldLayer;
+@@ -219,7 +226,7 @@
  			WallType = wallType,
  			PaintColor = paintColor
  		};

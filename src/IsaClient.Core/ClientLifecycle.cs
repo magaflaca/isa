@@ -383,6 +383,7 @@ public static class ClientLifecycle
 			{
 				Selection.FillOrEraseSelectionPoints();
 			}
+			PaintWheel.SendPlacedPaint();
 			if (!PacketPacing.HandlingPackets && !Main.gameMenu && Main.netMode != 0 && BrushOperations.TilesToBrush.Count > 0 && !IsaClient.MultiClient.MultiPaste.TryStartBrush())
 			{
 				BrushOperations.HandleBrushNetMessagesV3();
@@ -415,6 +416,9 @@ public static class ClientLifecycle
 		IsaClient.WorldTools.TileSearch.Update();
 		IsaClient.Networking.PeekJoin.Update();
 		IsaClient.Networking.Vanish.Update();
+		IsaClient.Loadouts.InfiniteLoadouts.Update();
+		IsaClient.WorldTools.Wireless.Update();
+		IsaClient.WorldTools.UltraActivator.PrepareTexture();
 		IsaClient.Networking.PeekMap.Update();
 		if (Bombs.BombFiller && Selection.SelectionMode && ServerDetection.TShockDisableTime <= 0)
 		{
@@ -503,6 +507,7 @@ public static class ClientLifecycle
 		IsaClient.Networking.PeekJoin.OnEnterWorld();
 		IsaClient.Building.PaintWheel.Reset();
 		IsaClient.Building.CrazyIceRod.Reset();
+		IsaClient.WorldTools.Wireless.Reset();
 		IsaClient.Networking.VanishDetection.ResetJoins();
 		if (ShowWelcomeMessage)
 		{

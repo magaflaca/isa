@@ -101,6 +101,7 @@ public static class SscSync
 	public static void OnConnectionStarting()
 	{
 		IsaClient.Items.ItemKeeper.OnConnectionStarting();
+		IsaClient.Loadouts.InfiniteLoadouts.OnConnectionStarting();
 		_loggedIn = false;
 		_announced = false;
 		_backedUp = false;
@@ -148,6 +149,7 @@ public static class SscSync
 	public static void OnServerSetMySlot()
 	{
 		_lastSlotTick = Main.GameUpdateCount;
+		IsaClient.Loadouts.InfiniteLoadouts.OnServerSlot();
 		if (_loggedIn || Main.netMode != 1 || !Main.ServerSideCharacter)
 		{
 			return;
@@ -235,6 +237,7 @@ public static class SscSync
 			CopyBank(local.bank4, me.bank4);
 			me.anglerQuestsFinished = local.anglerQuestsFinished;
 			me.golferScoreAccumulated = local.golferScoreAccumulated;
+			IsaClient.Loadouts.InfiniteLoadouts.FollowLocal(local);
 		}
 		int myPlayer = Main.myPlayer;
 		Task.Run(delegate
@@ -288,6 +291,7 @@ public static class SscSync
 			string folder = Path.Combine(Main.PlayerPath, "SSC Backups");
 			Directory.CreateDirectory(folder);
 			Player copy = server.SafeSerializedClone();
+			copy.isaLoadouts = IsaClient.Loadouts.InfiniteLoadouts.ServerBackup();
 			string path = Path.Combine(folder, MakeSafe(server.name) + "_server_" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".plr");
 			Player.IsaWritePlayerFile(PlayerFileData.IsaCreateCopyFile(copy, path));
 		}

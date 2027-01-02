@@ -297,7 +297,7 @@ public static class TestHarness
 			{
 				Main.LoadPlayers();
 			}
-			Main.SelectPlayer(Main.PlayerList[int.Parse(arg)]);
+			Main.SelectPlayer(LocalPlayers()[int.Parse(arg)]);
 			break;
 		}
 		case "world":
@@ -312,8 +312,8 @@ public static class TestHarness
 			{
 				Main.LoadWorlds();
 			}
-			Main.SelectPlayer(Main.PlayerList[int.Parse(parts[0])]);
-			Main.ActiveWorldFileData = Main.WorldList[int.Parse(parts[1])];
+			Main.SelectPlayer(LocalPlayers()[int.Parse(parts[0])]);
+			Main.ActiveWorldFileData = Main.WorldList.Where(w => !w.IsCloudSave).ToList()[int.Parse(parts[1])];
 			WorldGen.playWorld();
 			Log("world: " + Main.ActiveWorldFileData.Name);
 			break;
@@ -426,14 +426,36 @@ public static class TestHarness
 			Log($"pos={Main.LocalPlayer.Center / 16f} sel={Selection.SelectionMode} A={Selection.SelectionA} B={Selection.SelectionB} paste={Selection.PasteMode} copied={Selection.CopiedTiles.Count} tshock={ServerDetection.OnTshockServer} noclip={Noclip.Enabled} maptp={TeleportTools.MapTeleportation} panel={InputState.TildeTerminal} concurrentPastes={Selection.ConcurrentPastes} fills={Selection.ConcurrentFillOrDels} queued={PacketPacing.QueuedPackets} brushQueue={BrushOperations.TilesToBrush.Count}");
 			break;
 		case "players":
-			Log("players me=" + Main.myPlayer + " slots=" + string.Join(" | ", Main.player.Take(255).Where(p => p != null && p.active).Select(p => $"{p.whoAmI}:{p.name} dead={p.dead} life={p.statLife}/{p.statLifeMax} hidden={p.ShouldNotDraw} invis={p.invis} anim={p.itemAnimation} pos={(int)(p.position.X / 16f)},{(int)(p.position.Y / 16f)} head={p.headPosition}")));
+			Log("players me=" + Main.myPlayer + " active=" + Main.LocalPlayer.active + " ghost=" + Main.LocalPlayer.ghost + " inv=" + Main.playerInventory + " slots=" + string.Join(" | ", Main.player.Take(255).Where(p => p != null && p.active).Select(p => $"{p.whoAmI}:{p.name} dead={p.dead} life={p.statLife}/{p.statLifeMax} hidden={p.ShouldNotDraw} invis={p.invis} anim={p.itemAnimation} pos={(int)(p.position.X / 16f)},{(int)(p.position.Y / 16f)} head={p.headPosition}")));
 			break;
 		case "tile":
 		{
 			string[] parts = arg.Split(' ');
 			int x = int.Parse(parts[0]), y = int.Parse(parts[1]);
 			Tile t = Main.tile[x, y];
-			Log(t == null ? $"tile {x},{y}=null" : $"tile {x},{y}: active={t.active()} type={t.type} wall={t.wall} liquid={t.liquid} ltype={t.liquidType()} color={t.color()} wallColor={t.wallColor()} fx={t.frameX} fy={t.frameY}");
+			Log(t == null ? $"tile {x},{y}=null" : $"tile {x},{y}: active={t.active()} type={t.type} wall={t.wall} liquid={t.liquid} ltype={t.liquidType()} color={t.color()} wallColor={t.wallColor()} inactive={t.inActive()} fx={t.frameX} fy={t.frameY}");
+			break;
+		}
+		case "activate":
+		{
+			string[] parts = arg.Split(' ');
+			Log("activate " + arg + ": " + (Wireless.Activate(int.Parse(parts[0]), int.Parse(parts[1])) ?? "sent"));
+			break;
+		}
+		case "wires":
+		{
+			string[] parts = arg.Split(' ');
+			int wires = 0, sensors = 0;
+			for (int i = int.Parse(parts[0]); i <= int.Parse(parts[2]); i++)
+			{
+				for (int j = int.Parse(parts[1]); j <= int.Parse(parts[3]); j++)
+				{
+					Tile t = Main.tile[i, j];
+					wires += (t.wire() ? 1 : 0) + (t.wire2() ? 1 : 0) + (t.wire3() ? 1 : 0) + (t.wire4() ? 1 : 0);
+					sensors += (t.active() && t.type == 423) ? 1 : 0;
+				}
+			}
+			Log($"wires {arg}: wires={wires} sensors={sensors}");
 			break;
 		}
 		case "clearbuffs":
@@ -625,6 +647,11 @@ public static class TestHarness
 		{
 			PlayerInput.Triggers.Current.KeyStatusHandler(kv.Key, kv.Value);
 		}
+	}
+
+	private static System.Collections.Generic.List<Terraria.IO.PlayerFileData> LocalPlayers()
+	{
+		return Main.PlayerList.Where(p => !p.IsCloudSave).ToList();
 	}
 
 	/// <summary>Called at the end of the draw; saves the back buffer when a screenshot was requested.</summary>

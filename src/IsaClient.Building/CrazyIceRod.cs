@@ -10,6 +10,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.GameInput;
 using Terraria.ID;
+using Terraria.Map;
 using Terraria.ObjectData;
 
 namespace IsaClient.Building;
@@ -99,11 +100,17 @@ public static class CrazyIceRod
 
 	private static Point _failedAt;
 
+	private static Point _toldAt;
+
 	private static (Rectangle Area, int Type, uint Time) _direct;
 
 	private static List<(int X, int Y, Tile Tile)> _undo;
 
-	private static readonly HashSet<(int, int)> _refused = new HashSet<(int, int)>();
+	private const uint RefusedFor = 1800;
+
+	private static readonly (int, int) Gems = (583, 0);
+
+	private static readonly Dictionary<(int, int), uint> _refused = new Dictionary<(int, int), uint>();
 
 	private struct Tree
 	{
@@ -158,8 +165,6 @@ public static class CrazyIceRod
 
 	private static bool _holding;
 
-	private static bool _gemsRefused;
-
 	private static int _directStyle;
 
 	public static TileKind Current
@@ -170,10 +175,20 @@ public static class CrazyIceRod
 			int style = Math.Max(0, Style);
 			if (_current == null || _current.Type != type || _current.Style != style)
 			{
-				_current = StylesOf(type).Find(k => k.Style == style) ?? ((style == 0) ? Kinds[type] : Variant(type, style, 0));
+				_current = KindOf(type, style);
 			}
 			return _current;
 		}
+	}
+
+	public static TileKind KindOf(int type, int style)
+	{
+		return StylesOf(type).Find(k => k.Style == style) ?? ((style == 0) ? Kinds[type] : Variant(type, style, 0));
+	}
+
+	public static IEnumerable<TileKind> WithoutItem()
+	{
+		return Kinds.Where(k => k.Item == 0).Append(KindOf(TileID.ClosedDoor, 11));
 	}
 
 	public static List<TileKind> StylesOf(int type)
@@ -297,7 +312,8 @@ public static class CrazyIceRod
 		{
 			placers.TryGetValue(type, out int item);
 			string internalName = TileID.Search.TryGetName(type, out string n) ? n : ("Tile" + type);
-			string name = (item > 0) ? Lang.GetItemNameValue(item) : Spaced(internalName);
+			string name = (item > 0) ? Lang.GetItemNameValue(item) : MapName(type);
+			name = string.IsNullOrWhiteSpace(name) ? Spaced(internalName) : name;
 			TileKind kind = new TileKind { Type = type, Name = name, Internal = internalName, Item = item, Object = Main.tileFrameImportant[type] };
 			TileObjectData data = kind.Object ? TileObjectData.GetTileData(type, 0) : null;
 			if (data != null)
@@ -313,6 +329,11 @@ public static class CrazyIceRod
 			kinds.Add(kind);
 		}
 		return kinds;
+	}
+
+	private static string MapName(int type)
+	{
+		return (MapHelper.tileOptionCounts[type] > 0) ? Lang.GetMapObjectName(MapHelper.TileToLookup(type, 0)) : "";
 	}
 
 	private static string Spaced(string name)
@@ -389,12 +410,17 @@ public static class CrazyIceRod
 
 	public static bool Holding(Player player)
 	{
-		return player.HeldItem.type == Rod;
+		return player.HeldItem.type == Rod || CrazyRod.Is(player.HeldItem);
+	}
+
+	private static bool Active(Item item)
+	{
+		return (Enabled && item.type == Rod) || (CrazyRod.Is(item) && !ServerModes.CheatsBlocked);
 	}
 
 	public static bool Handles(Player player, Item item)
 	{
-		return Enabled && item.type == Rod && item.createTile < 0 && player.whoAmI == Main.myPlayer && !Main.gameMenu && !IsaClient.Items.ShotPreview.Busy;
+		return Active(item) && item.createTile < 0 && player.whoAmI == Main.myPlayer && !Main.gameMenu && !IsaClient.Items.ShotPreview.Busy;
 	}
 
 	#region Placing
@@ -427,6 +453,10 @@ public static class CrazyIceRod
 			if (Place(player, Current.Type, cell.X, cell.Y, Current.Style))
 			{
 				player.SetItemTime(Math.Max(Fast ? 3 : item.useTime, _edits * 3));
+				if (CrazyRod.Is(item))
+				{
+					CrazyRod.Sparkle(cell.X, cell.Y);
+				}
 				return;
 			}
 			if (_step >= steps)
@@ -519,6 +549,68 @@ public static class CrazyIceRod
 		return (TileID.Sets.BasicDresser[tile.type] || TileID.Sets.Campfires[tile.type]) ? (tile.frameX / 54) : -1;
 	}
 
+	public static TileKind KindAt(int x, int y)
+	{
+		Tile tile = Framing.GetTileSafely(x, y);
+		int type = tile.type;
+		int style = 0;
+		switch (type)
+		{
+		case TileID.OpenDoor:
+			type = TileID.ClosedDoor;
+			style = tile.frameY / 54 + tile.frameX / 72 * 36;
+			break;
+		case TileID.TrapdoorOpen:
+			type = TileID.TrapdoorClosed;
+			break;
+		case TileID.TallGateOpen:
+			type = TileID.TallGateClosed;
+			break;
+		case TileID.MatureHerbs:
+		case TileID.BloomingHerbs:
+			type = TileID.ImmatureHerbs;
+			style = tile.frameX / 18;
+			break;
+		default:
+			style = Trees.ContainsKey(type) ? 0 : StyleAt(tile);
+			if (style < 0)
+			{
+				style = StyleFromFrame(tile);
+			}
+			break;
+		}
+		if (!StylesOf(type).Exists(k => k.Style == style) && (style < 0 || style > 255 || OnlyTurns(type) || !HasPicture(Kinds[type], style)))
+		{
+			style = 0;
+		}
+		return KindOf(type, style);
+	}
+
+	private static bool OnlyTurns(int type)
+	{
+		TileObjectData data = Kinds[type].Object ? TileObjectData.GetTileData(type, 0) : null;
+		return data != null && data.AlternatesCount > 0 && data.StyleMultiplier <= 1 && StylesOf(type).Count == 1;
+	}
+
+	private static int StyleFromFrame(Tile tile)
+	{
+		TileKind kind = Kinds[tile.type];
+		if (!kind.Object)
+		{
+			return 0;
+		}
+		TileObjectData data = TileObjectData.GetTileData(tile.type, 0);
+		if (data == null)
+		{
+			return tile.frameX / (kind.Width * 18);
+		}
+		int column = tile.frameX / data.CoordinateFullWidth;
+		int row = tile.frameY / data.CoordinateFullHeight;
+		int placement = data.StyleHorizontal ? column : row;
+		int line = (data.StyleHorizontal ? row : column) / Math.Max(1, data.StyleLineSkip);
+		return (line * data.StyleWrapLimit + placement) / Math.Max(1, data.StyleMultiplier);
+	}
+
 	private static int LastStyle(int type)
 	{
 		switch (type)
@@ -538,7 +630,7 @@ public static class CrazyIceRod
 
 	public static bool ServerRefuses(TileKind kind)
 	{
-		return OnTShock && (_refused.Contains(Key(kind.Type, kind.Style)) || (Kinds[kind.Type].Item > 0 && kind.Style > LastStyle(kind.Type) && !Fits4(kind)));
+		return OnTShock && (IsRefused(Key(kind.Type, kind.Style)) || (Kinds[kind.Type].Item > 0 && kind.Style > LastStyle(kind.Type) && !Fits4(kind)));
 	}
 
 	private static bool Fits4(TileKind kind)
@@ -549,6 +641,11 @@ public static class CrazyIceRod
 	private static (int, int) Key(int type, int style)
 	{
 		return (type, (Kinds[type].Item == 0) ? 0 : style);
+	}
+
+	private static bool IsRefused((int, int) key)
+	{
+		return _refused.TryGetValue(key, out uint time) && Main.GameUpdateCount - time < RefusedFor;
 	}
 
 	private static bool IsGem(int type)
@@ -570,7 +667,7 @@ public static class CrazyIceRod
 			return (Replace && there >= 0 && there != style && Swaps(type, x, y)) ? null : "Already there";
 		}
 		bool beyond = OnTShock && Kinds[type].Item > 0 && style > LastStyle(type);
-		if (beyond && (_refused.Contains(Key(type, style)) || !Fits4(Variant(type, style, 0))))
+		if (beyond && (IsRefused(Key(type, style)) || !Fits4(Variant(type, style, 0))))
 		{
 			return "This server doesn't let you place it";
 		}
@@ -580,11 +677,11 @@ public static class CrazyIceRod
 			{
 				return "Point at the empty spot above the ground";
 			}
-			if (OnTShock && _gemsRefused && IsGem(type) && y <= Main.worldSurface)
+			if (OnTShock && IsGem(type) && y <= Main.worldSurface && IsRefused(Gems))
 			{
 				return "Here it only grows underground";
 			}
-			if (OnTShock && _refused.Contains(Key(type, 0)))
+			if (OnTShock && !IsGem(type) && IsRefused(Key(type, 0)))
 			{
 				return "This server doesn't let you place it";
 			}
@@ -613,7 +710,7 @@ public static class CrazyIceRod
 				}
 				return (Replace && Swaps(type, x, y)) ? null : "Something is in the way";
 			}
-			if (_refused.Contains(Key(type, 0)))
+			if (IsRefused(Key(type, 0)))
 			{
 				return "This server doesn't let you place it";
 			}
@@ -770,6 +867,27 @@ public static class CrazyIceRod
 		}
 		_failed = "It needs its floor, wall, ceiling or table";
 		return false;
+	}
+
+	public static bool PlaceForItem(Player player, int type, int style, int x, int y)
+	{
+		Item item = player.HeldItem;
+		if (player.whoAmI != Main.myPlayer || Kinds[type].Item > 0 || item.createTile != type || ContentSamples.ItemsByType[item.type].createTile == type || (OnTShock && (!Kinds[type].Object || Trees.ContainsKey(type))))
+		{
+			return false;
+		}
+		_failed = null;
+		bool placed = OnTShock ? (!IsRefused(Key(type, style)) && Stamp(type, x, y, style)) : Place(player, type, x, y, style);
+		if (placed)
+		{
+			player.ApplyItemTime(item, player.tileSpeed);
+		}
+		else if (_failed != null && _toldAt != new Point(x, y))
+		{
+			_toldAt = new Point(x, y);
+			CombatText.NewText(new Rectangle(x * 16, y * 16, 16, 16), new Color(255, 170, 170), L10n.T(_failed));
+		}
+		return true;
 	}
 
 	private static bool Lay(Player player, int ground, int x, int y)
@@ -937,6 +1055,7 @@ public static class CrazyIceRod
 			_undo = null;
 			_directStyle = style;
 			NetMessage.SendTileSquare(-1, left, top, width, height);
+			Track(x, y, Changed(before, x, y, type), 0);
 			_edits += 5;
 		}
 		return true;
@@ -1034,19 +1153,24 @@ public static class CrazyIceRod
 					Hold(player);
 					NetMessage.SendData(17, -1, -1, null, 1, x, y, type, style);
 					_edits += 2;
-					Placed box = new Placed { X = x, Y = y, Time = Main.GameUpdateCount, Echoes = 2 };
-					box.Cells.AddRange(Changed(before, x, y, type));
-					_sent.Add(box);
+					Track(x, y, Changed(before, x, y, type), 2);
 					return true;
 				}
 				Hold(player);
 				WorldGen.PlaceTile(x, y, type, mute: false, forced: false, player.whoAmI, style);
-				return Changed(before, x, y, type).Count > 0;
+				List<(int X, int Y, Tile Tile)> box = Changed(before, x, y, type);
+				Track(x, y, box, 0);
+				return box.Count > 0;
 			}
 		}
 		else if (TileObjectData.CustomPlace(type, style) && type != 82 && type != 227 && type != 4 && (!OnTShock || WithEntity.Contains(type) || HoldsItem))
 		{
-			return PlaceObject(player, type, x, y, style);
+			if (!PlaceObject(player, type, x, y, style))
+			{
+				return false;
+			}
+			Track(x, y, Changed(before, x, y, type), 0);
+			return true;
 		}
 		else if (occupied && !Yields(tile.type) && !GrowsOn(type, tile.type) && Swaps(type, x, y))
 		{
@@ -1070,14 +1194,23 @@ public static class CrazyIceRod
 			Hold(player);
 			NetMessage.SendData(17, -1, -1, null, action, x, y, sent, style);
 			_edits++;
-			if (type != TileID.MagicalIceBlock && !HoldsItem)
+			if (type != TileID.MagicalIceBlock)
 			{
-				Placed placed = new Placed { X = x, Y = y, Time = Main.GameUpdateCount, Echoes = (_held > 0) ? 2 : 1 };
-				placed.Cells.AddRange(cells);
-				_sent.Add(placed);
+				Track(x, y, cells, HoldsItem ? 0 : ((_held > 0) ? 2 : 1));
 			}
 		}
 		return true;
+	}
+
+	private static void Track(int x, int y, List<(int X, int Y, Tile Tile)> cells, int echoes)
+	{
+		if (Main.netMode != 1 || cells.Count == 0)
+		{
+			return;
+		}
+		Placed placed = new Placed { X = x, Y = y, Time = Main.GameUpdateCount, Echoes = echoes };
+		placed.Cells.AddRange(cells);
+		_sent.Add(placed);
 	}
 
 	private static bool PlaceObject(Player player, int type, int x, int y, int style)
@@ -1158,14 +1291,7 @@ public static class CrazyIceRod
 			Tile back = Framing.GetTileSafely(x + width / 2, y + height - 1);
 			if (!back.active() || back.type != _direct.Type)
 			{
-				if (IsGem(_direct.Type))
-				{
-					_gemsRefused = true;
-				}
-				else
-				{
-					_refused.Add(Key(_direct.Type, _directStyle));
-				}
+				_refused[IsGem(_direct.Type) ? Gems : Key(_direct.Type, _directStyle)] = Main.GameUpdateCount;
 				if (_undo != null)
 				{
 					foreach ((int X, int Y, Tile Tile) cell in _undo)
@@ -1226,7 +1352,6 @@ public static class CrazyIceRod
 	{
 		_sent.Clear();
 		_refused.Clear();
-		_gemsRefused = false;
 		_undo = null;
 		_direct = default;
 		_lastUse = 0;
@@ -1239,7 +1364,8 @@ public static class CrazyIceRod
 	public static void Draw(SpriteBatch sb)
 	{
 		Player player = Main.LocalPlayer;
-		if (!Enabled || !Preview || Main.gameMenu || player.dead || player.mouseInterface || Main.mapFullscreen || player.gravDir < 0f || !Holding(player) || player.HeldItem.createTile >= 0)
+		CrazyRod.Update(player);
+		if (!Active(player.HeldItem) || !Preview || Main.gameMenu || player.dead || player.mouseInterface || Main.mapFullscreen || player.gravDir < 0f || player.HeldItem.createTile >= 0)
 		{
 			return;
 		}
@@ -1250,7 +1376,7 @@ public static class CrazyIceRod
 		{
 			why = _failed;
 		}
-		bool can = why == null;
+		bool can = why == null || (why == "Already there" && CrazyRod.Is(player.HeldItem));
 		TileKind kind = Current;
 		TileObjectData data = kind.Object ? TileObjectData.GetTileData(kind.Type, kind.Style) : null;
 		if (data != null)
@@ -1262,7 +1388,7 @@ public static class CrazyIceRod
 		Vector2 at = Vector2.Transform(new Vector2(x, y) * 16f - Main.screenPosition, Main.GameViewMatrix.ZoomMatrix) / Main.UIScale;
 		float pulse = 0.5f + 0.12f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 5f);
 		DrawTile(sb, kind, at, zoom, (can ? Color.White : new Color(255, 110, 110)) * pulse);
-		Color edge = (can ? new Color(150, 230, 255) : new Color(255, 90, 90)) * 0.8f;
+		Color edge = (can ? (CrazyRod.Is(player.HeldItem) ? CrazyRod.Violet : new Color(150, 230, 255)) : new Color(255, 90, 90)) * 0.8f;
 		int w = (int)(kind.Width * 16 * zoom);
 		int h = (int)(kind.Height * 16 * zoom);
 		int line = Math.Max(1, (int)Math.Round(zoom));

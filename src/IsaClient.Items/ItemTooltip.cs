@@ -32,6 +32,14 @@ public static class ItemTooltip
 		{
 			return;
 		}
+		if (item.type == ItemID.CrazyRod)
+		{
+			IsaClient.Building.CrazyRod.AddTooltip(lines, ref count);
+		}
+		if (item.type == ItemID.UltraActivator)
+		{
+			IsaClient.WorldTools.UltraActivator.AddTooltip(lines, ref count);
+		}
 		ItemMark mark = item.isaMark;
 		if (mark != null && !string.IsNullOrEmpty(mark.Info) && colors != null)
 		{

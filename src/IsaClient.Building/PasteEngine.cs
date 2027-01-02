@@ -692,6 +692,10 @@ public class PasteEngine
 			finally
 			{
 				PasteJob.Leave();
+				if (job == null)
+				{
+					PasteCheck.Run(new Rectangle(mouseToTile.X, mouseToTile.Y, sourceSizeX, sourceSizeY), blendAir);
+				}
 			}
 		});
 	}

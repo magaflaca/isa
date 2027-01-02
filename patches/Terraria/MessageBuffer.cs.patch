@@ -17,7 +17,7 @@
  
  namespace Terraria;
  
-@@ -176,6 +180,11 @@
+@@ -176,6 +180,15 @@
  		{
  			ResetReader();
  		}
@@ -25,11 +25,15 @@
 +		{
 +			IsaClient.MultiClient.Possession.OnGamePacket(b, readBuffer, start, length);
 +			VanishDetection.OnClientPacket(b, readBuffer, start, length);
++			if (IsaClient.Networking.Vanish.DropsPacket(b, readBuffer, start, length))
++			{
++				return;
++			}
 +		}
  		reader.BaseStream.Position = num;
  		switch (b)
  		{
-@@ -246,8 +255,13 @@
+@@ -246,8 +259,13 @@
  			}
  			else
  			{
@@ -44,7 +48,7 @@
  			}
  			break;
  		}
-@@ -258,43 +272,45 @@
+@@ -258,43 +276,45 @@
  				{
  					Netplay.Connection.State = 2;
  				}
@@ -122,7 +126,7 @@
  				if (!string.IsNullOrWhiteSpace(Netplay.HostToken))
  				{
  					NetMessage.TrySendData(161, -1, -1, NetworkText.FromLiteral(Netplay.HostToken));
-@@ -308,178 +324,207 @@
+@@ -308,178 +328,207 @@
  			break;
  		case 4:
  		{
@@ -426,7 +430,7 @@
  				}
  				break;
  			}
-@@ -502,10 +547,10 @@
+@@ -502,10 +551,10 @@
  				break;
  			}
  			Main.time = reader.ReadInt32();
@@ -441,7 +445,7 @@
  			Main.moonPhase = reader.ReadByte();
  			Main.maxTilesX = reader.ReadInt16();
  			Main.maxTilesY = reader.ReadInt16();
-@@ -537,145 +582,146 @@
+@@ -537,145 +586,146 @@
  			Main.hellBackStyle = reader.ReadByte();
  			Main.windSpeedTarget = reader.ReadSingle();
  			Main.numClouds = reader.ReadByte();
@@ -696,7 +700,7 @@
  			Main.sundialCooldown = reader.ReadByte();
  			Main.moondialCooldown = reader.ReadByte();
  			WorldGen.SavedOreTiers.Copper = reader.ReadInt16();
-@@ -685,7 +731,7 @@
+@@ -685,7 +735,7 @@
  			WorldGen.SavedOreTiers.Cobalt = reader.ReadInt16();
  			WorldGen.SavedOreTiers.Mythril = reader.ReadInt16();
  			WorldGen.SavedOreTiers.Adamantite = reader.ReadInt16();
@@ -705,7 +709,7 @@
  			{
  				Main.StartSlimeRain(announce: false);
  			}
-@@ -697,8 +743,11 @@
+@@ -697,8 +747,11 @@
  			Main.LobbyId = reader.ReadUInt64();
  			Sandstorm.IntendedSeverity = reader.ReadSingle();
  			ExtraSpawnPointManager.Read(reader, networking: true);
@@ -719,7 +723,7 @@
  			if (Netplay.Connection.State == 3)
  			{
  				Main.windSpeedCurrent = Main.windSpeedTarget;
-@@ -715,199 +764,199 @@
+@@ -715,199 +768,199 @@
  				break;
  			}
  			NetMessage.TrySendData(7, whoAmI);
@@ -1021,7 +1025,7 @@
  				}
  			}
  			NetManager.Instance.SendToClient(BannerSystem.NetBannersModule.WriteFullState(), whoAmI);
-@@ -926,10 +975,10 @@
+@@ -926,10 +979,10 @@
  			{
  				Netplay.Connection.StatusMax += reader.ReadInt32();
  				Netplay.Connection.StatusText = NetworkText.Deserialize(reader).ToString();
@@ -1035,7 +1039,7 @@
  				Netplay.Connection.ServerSpecialFlags = serverSpecialFlags;
  			}
  			break;
-@@ -947,21 +996,25 @@
+@@ -947,21 +1000,21 @@
  			break;
  		case 12:
  		{
@@ -1054,11 +1058,6 @@
 -			player9.numberOfDeathsPVP = reader.ReadInt16();
 -			player9.team = reader.ReadByte();
 -			if (player9.respawnTimer > 0)
-+			else if (IsaClient.Networking.Vanish.IgnoresSpawn(num137))
- 			{
--				player9.dead = true;
-+				break;
-+			}
 +			Player player15 = Main.player[num137];
 +			player15.SpawnX = reader.ReadInt16();
 +			player15.SpawnY = reader.ReadInt16();
@@ -1067,7 +1066,8 @@
 +			player15.numberOfDeathsPVP = reader.ReadInt16();
 +			player15.team = reader.ReadByte();
 +			if (player15.respawnTimer > 0)
-+			{
+ 			{
+-				player9.dead = true;
 +				player15.dead = true;
  			}
  			PlayerSpawnContext playerSpawnContext = (PlayerSpawnContext)reader.ReadByte();
@@ -1771,7 +1771,7 @@
  					{
  						tile4.wallColor(reader.ReadByte());
  					}
-@@ -1451,165 +1526,186 @@
+@@ -1451,165 +1526,187 @@
  							tile4.frameX = reader.ReadInt16();
  							tile4.frameY = reader.ReadInt16();
  						}
@@ -1824,6 +1824,7 @@
 -			WorldGen.RangeFrame(num81, num82, num81 + num83, num82 + num84);
 +			WorldGen.RangeFrame(num41, num42, num41 + num43, num42 + num44);
 +			IsaClient.Building.CrazyIceRod.OnTileSquare(num41, num42, num43, num44);
++			IsaClient.WorldTools.Wireless.OnTileSquare(num41, num42, num43, num44);
  			if (Main.netMode == 2)
  			{
 -				NetMessage.TrySendData(b, -1, whoAmI, null, num81, num82, (int)num83, (int)num84, b5);
@@ -2036,7 +2037,7 @@
  			}
  			break;
  		case 23:
-@@ -1618,140 +1714,165 @@
+@@ -1618,140 +1715,165 @@
  			{
  				break;
  			}
@@ -2272,7 +2273,7 @@
  			}
  			break;
  		}
-@@ -1760,71 +1881,109 @@
+@@ -1760,71 +1882,109 @@
  			break;
  		case 27:
  		{
@@ -2415,7 +2416,7 @@
  			{
  				proj2.SetDefaultsFromSpawnValues();
  			}
-@@ -1832,7 +1991,7 @@
+@@ -1832,7 +1992,7 @@
  			{
  				NetMessage.TrySendData(27, -1, whoAmI, null, proj2.whoAmI);
  			}
@@ -2424,7 +2425,7 @@
  			{
  				NetMessage.TrySendData(27, -1, whoAmI, null, proj2.whoAmI, 0f, 0f, 0f, 2);
  			}
-@@ -1844,49 +2003,63 @@
+@@ -1844,49 +2004,63 @@
  			{
  				NetMessage.TrySendData(162, whoAmI);
  			}
@@ -2513,7 +2514,7 @@
  				}
  			}
  			break;
-@@ -1899,8 +2072,25 @@
+@@ -1899,8 +2073,25 @@
  			break;
  		case 29:
  		{
@@ -2541,7 +2542,7 @@
  			if (Main.netMode == 2 && projectileKey.Spawner != whoAmI)
  			{
  				break;
-@@ -1932,6 +2122,18 @@
+@@ -1932,6 +2123,18 @@
  			}
  			bool flag3 = reader.ReadBoolean();
  			Main.player[num31].hostile = flag3;
@@ -2560,7 +2561,7 @@
  			if (Main.netMode == 2)
  			{
  				NetMessage.TrySendData(30, -1, whoAmI, null, num31);
-@@ -1946,49 +2148,54 @@
+@@ -1946,49 +2149,54 @@
  			{
  				break;
  			}
@@ -2637,7 +2638,7 @@
  			}
  			break;
  		}
-@@ -2012,6 +2219,7 @@
+@@ -2012,6 +2220,7 @@
  			}
  			if (Main.netMode == 1)
  			{
@@ -2645,7 +2646,7 @@
  				Player player19 = Main.player[Main.myPlayer];
  				if (player19.chest == -1)
  				{
-@@ -2058,133 +2266,133 @@
+@@ -2058,133 +2267,133 @@
  		}
  		case 34:
  		{
@@ -2824,7 +2825,7 @@
  									}
  								}
  								break;
-@@ -2196,82 +2404,93 @@
+@@ -2196,82 +2405,93 @@
  					break;
  				}
  			}
@@ -2952,7 +2953,7 @@
  			}
  			break;
  		}
-@@ -2304,9 +2523,9 @@
+@@ -2304,9 +2524,9 @@
  			break;
  		case 39:
  		{
@@ -2965,7 +2966,7 @@
  			if (Main.netMode == 1)
  			{
  				if (worldItem.playerIndexTheItemIsReservedFor == Main.myPlayer)
-@@ -2321,7 +2540,7 @@
+@@ -2321,7 +2541,7 @@
  				worldItem.FindOwner(forceAssignToServer);
  				if (worldItem.playerIndexTheItemIsReservedFor == 255)
  				{
@@ -2974,7 +2975,7 @@
  				}
  			}
  			break;
-@@ -2343,95 +2562,105 @@
+@@ -2343,95 +2563,105 @@
  		}
  		case 41:
  		{
@@ -3117,7 +3118,7 @@
  				}
  			}
  			break;
-@@ -2441,10 +2670,10 @@
+@@ -2441,10 +2671,10 @@
  			{
  				short i2 = reader.ReadInt16();
  				int j2 = reader.ReadInt16();
@@ -3131,7 +3132,7 @@
  				}
  			}
  			break;
-@@ -2455,7 +2684,7 @@
+@@ -2455,7 +2685,7 @@
  			int y2 = reader.ReadInt16();
  			string text2 = reader.ReadString();
  			int num37 = reader.ReadByte();
@@ -3140,7 +3141,7 @@
  			if (num36 >= 0 && num36 < 32000)
  			{
  				string text3 = null;
-@@ -2472,7 +2701,7 @@
+@@ -2472,7 +2702,7 @@
  					num37 = whoAmI;
  					NetMessage.TrySendData(47, -1, whoAmI, null, num36, num37);
  				}
@@ -3149,7 +3150,7 @@
  				{
  					Main.LocalPlayer.OpenSign(num36);
  				}
-@@ -2524,57 +2753,65 @@
+@@ -2524,57 +2754,65 @@
  			{
  				Netplay.Connection.State = 10;
  				Main.player[Main.myPlayer].Spawn(PlayerSpawnContext.SpawningIntoWorld);
@@ -3235,7 +3236,7 @@
  				}
  				break;
  			case 3:
-@@ -2584,14 +2821,14 @@
+@@ -2584,14 +2822,14 @@
  				}
  				break;
  			case 4:
@@ -3254,7 +3255,7 @@
  				}
  				break;
  			case 6:
-@@ -2604,7 +2841,7 @@
+@@ -2604,7 +2842,7 @@
  				NPC.freeCake = false;
  				if (Main.netMode == 2)
  				{
@@ -3263,7 +3264,7 @@
  				}
  				break;
  			}
-@@ -2612,81 +2849,97 @@
+@@ -2612,81 +2850,97 @@
  		}
  		case 52:
  		{
@@ -3396,7 +3397,7 @@
  				}
  			}
  			break;
-@@ -2720,42 +2973,46 @@
+@@ -2720,42 +2974,46 @@
  			break;
  		case 58:
  		{
@@ -3459,7 +3460,7 @@
  				break;
  			}
  			}
-@@ -2776,22 +3033,22 @@
+@@ -2776,22 +3034,22 @@
  		}
  		case 60:
  		{
@@ -3492,7 +3493,7 @@
  			}
  			if (!isLikeATownNPC)
  			{
-@@ -2799,42 +3056,42 @@
+@@ -2799,42 +3057,42 @@
  			}
  			if (Main.netMode == 1)
  			{
@@ -3547,7 +3548,7 @@
  			{
  				if (!Main.dayTime && !DD2Event.Ongoing)
  				{
-@@ -2844,7 +3101,7 @@
+@@ -2844,7 +3102,7 @@
  					NetMessage.TrySendData(78, -1, -1, null, 0, 1f, 2f, 1f);
  				}
  			}
@@ -3556,7 +3557,7 @@
  			{
  				if (!Main.dayTime && !DD2Event.Ongoing)
  				{
-@@ -2854,7 +3111,7 @@
+@@ -2854,7 +3112,7 @@
  					NetMessage.TrySendData(78, -1, -1, null, 0, 1f, 1f, 1f);
  				}
  			}
@@ -3565,7 +3566,7 @@
  			{
  				if (Main.dayTime && !Main.eclipse)
  				{
-@@ -2870,14 +3127,14 @@
+@@ -2870,14 +3128,14 @@
  					NetMessage.TrySendData(7);
  				}
  			}
@@ -3582,7 +3583,7 @@
  			{
  				if (NPC.downedGolemBoss && Main.hardMode && !NPC.AnyDanger() && !NPC.AnyoneNearCultists())
  				{
-@@ -2885,7 +3142,7 @@
+@@ -2885,7 +3143,7 @@
  					NetMessage.TrySendData(7);
  				}
  			}
@@ -3591,7 +3592,7 @@
  			{
  				if (!Main.dayTime && !Main.bloodMoon)
  				{
-@@ -2899,59 +3156,59 @@
+@@ -2899,59 +3157,59 @@
  					NetMessage.TrySendData(7);
  				}
  			}
@@ -3671,7 +3672,7 @@
  				}
  				NetMessage.TrySendData(7);
  				NetMessage.TrySendData(78, -1, -1, null, 0, 1f, Main.invasionType + 3);
-@@ -2960,177 +3217,186 @@
+@@ -2960,177 +3218,186 @@
  		}
  		case 62:
  		{
@@ -3935,7 +3936,7 @@
  				}
  			}
  			break;
-@@ -3140,19 +3406,19 @@
+@@ -3140,19 +3407,19 @@
  			break;
  		case 69:
  		{
@@ -3960,7 +3961,7 @@
  					{
  						break;
  					}
-@@ -3161,22 +3427,22 @@
+@@ -3161,22 +3428,22 @@
  			}
  			else
  			{
@@ -3990,7 +3991,7 @@
  				}
  			}
  			break;
-@@ -3184,10 +3450,10 @@
+@@ -3184,10 +3451,10 @@
  		case 70:
  			if (Main.netMode == 2)
  			{
@@ -4004,7 +4005,7 @@
  				}
  			}
  			break;
-@@ -3204,9 +3470,9 @@
+@@ -3204,9 +3471,9 @@
  		case 72:
  			if (Main.netMode == 1)
  			{
@@ -4016,7 +4017,7 @@
  				}
  			}
  			break;
-@@ -3249,30 +3515,37 @@
+@@ -3249,30 +3516,37 @@
  			break;
  		case 76:
  		{
@@ -4061,7 +4062,7 @@
  			break;
  		}
  		case 78:
-@@ -3285,9 +3558,9 @@
+@@ -3285,9 +3559,9 @@
  		{
  			int x12 = reader.ReadInt16();
  			int y12 = reader.ReadInt16();
@@ -4073,7 +4074,7 @@
  			int random = reader.ReadSByte();
  			int direction = (reader.ReadBoolean() ? 1 : (-1));
  			if (Main.netMode == 2)
-@@ -3298,21 +3571,21 @@
+@@ -3298,21 +3572,21 @@
  					break;
  				}
  			}
@@ -4101,7 +4102,7 @@
  				}
  			}
  			break;
-@@ -3337,26 +3610,26 @@
+@@ -3337,26 +3611,26 @@
  			break;
  		case 84:
  		{
@@ -4135,7 +4136,7 @@
  			}
  			else if (Main.netMode == 1)
  			{
-@@ -3369,10 +3642,10 @@
+@@ -3369,10 +3643,10 @@
  			{
  				break;
  			}
@@ -4148,7 +4149,7 @@
  				{
  					TileEntity.Remove(result4);
  				}
-@@ -3380,7 +3653,7 @@
+@@ -3380,7 +3654,7 @@
  			else
  			{
  				TileEntity tileEntity = TileEntity.Read(reader, 329, networkSend: true);
@@ -4157,7 +4158,7 @@
  				TileEntity.Add(tileEntity);
  			}
  			break;
-@@ -3390,10 +3663,10 @@
+@@ -3390,10 +3664,10 @@
  			{
  				int x5 = reader.ReadInt16();
  				int y5 = reader.ReadInt16();
@@ -4170,7 +4171,7 @@
  				}
  			}
  			break;
-@@ -3403,61 +3676,63 @@
+@@ -3403,61 +3677,63 @@
  			{
  				break;
  			}
@@ -4251,7 +4252,7 @@
  			break;
  		}
  		case 89:
-@@ -3485,7 +3760,12 @@
+@@ -3485,7 +3761,12 @@
  			}
  			int num246 = reader.ReadInt32();
  			WorldUIAnchor worldUIAnchor;
@@ -4265,7 +4266,7 @@
  			{
  			case 255:
  				if (EmoteBubble.byID.ContainsKey(num246))
-@@ -3534,21 +3814,21 @@
+@@ -3534,21 +3815,21 @@
  		}
  		case 92:
  		{
@@ -4296,7 +4297,7 @@
  				}
  			}
  			break;
-@@ -3556,8 +3836,8 @@
+@@ -3556,8 +3837,8 @@
  		case 94:
  		{
  			string text5 = reader.ReadString();
@@ -4307,7 +4308,7 @@
  			reader.ReadSingle();
  			if (!DebugOptions.enableDebugCommands)
  			{
-@@ -3566,14 +3846,14 @@
+@@ -3566,14 +3847,14 @@
  			switch (text5)
  			{
  			case "/showdebug":
@@ -4326,7 +4327,7 @@
  				break;
  			case "/quickload-clientprobe":
  				if (Main.netMode == 2)
-@@ -3582,7 +3862,7 @@
+@@ -3582,7 +3863,7 @@
  				}
  				else if (Netplay.ServerIPText == "127.0.0.1")
  				{
@@ -4335,7 +4336,7 @@
  				}
  				break;
  			default:
-@@ -3593,7 +3873,7 @@
+@@ -3593,7 +3874,7 @@
  				}
  				if (Main.netMode == 2)
  				{
@@ -4344,7 +4345,7 @@
  					break;
  				}
  				QuickLoad.JoinWorld joinWorld = (QuickLoad.JoinWorld)QuickLoad.Deserialize(text5.Substring("/quickload-clientresp ".Length));
-@@ -3611,18 +3891,18 @@
+@@ -3611,18 +3892,18 @@
  		}
  		case 95:
  		{
@@ -4369,7 +4370,7 @@
  					break;
  				}
  			}
-@@ -3630,22 +3910,22 @@
+@@ -3630,22 +3911,22 @@
  		}
  		case 96:
  		{
@@ -4401,7 +4402,7 @@
  			}
  			break;
  		}
-@@ -3663,44 +3943,44 @@
+@@ -3663,44 +3944,44 @@
  			break;
  		case 99:
  		{
@@ -4463,7 +4464,7 @@
  			break;
  		}
  		case 101:
-@@ -3746,58 +4026,62 @@
+@@ -3746,58 +4027,62 @@
  			break;
  		case 102:
  		{
@@ -4556,7 +4557,7 @@
  			}
  			break;
  		}
-@@ -3811,21 +4095,21 @@
+@@ -3811,21 +4096,21 @@
  		case 104:
  			if (Main.netMode == 1 && Main.npcShop > 0)
  			{
@@ -4591,7 +4592,7 @@
  				}
  			}
  			break;
-@@ -3860,16 +4144,16 @@
+@@ -3860,16 +4145,16 @@
  		case 108:
  			if (Main.netMode == 1)
  			{
@@ -4612,7 +4613,7 @@
  				}
  			}
  			break;
-@@ -3881,10 +4165,10 @@
+@@ -3881,10 +4166,10 @@
  				int x7 = reader.ReadInt16();
  				int y7 = reader.ReadInt16();
  				byte toolMode = reader.ReadByte();
@@ -4625,7 +4626,7 @@
  				WiresUI.Settings.ToolMode = toolMode2;
  			}
  			break;
-@@ -3894,17 +4178,21 @@
+@@ -3894,17 +4179,21 @@
  			{
  				break;
  			}
@@ -4655,7 +4656,7 @@
  			}
  			break;
  		}
-@@ -3916,26 +4204,26 @@
+@@ -3916,26 +4205,26 @@
  			break;
  		case 112:
  		{
@@ -4692,7 +4693,7 @@
  				break;
  			}
  			break;
-@@ -3974,15 +4262,19 @@
+@@ -3974,15 +4263,19 @@
  				PlayerDeathReason playerDeathReason2 = PlayerDeathReason.FromReader(reader);
  				int damage = reader.ReadInt16();
  				int num39 = reader.ReadByte() - 1;
@@ -4716,7 +4717,7 @@
  				}
  			}
  			break;
-@@ -4007,16 +4299,16 @@
+@@ -4007,16 +4300,16 @@
  		}
  		case 120:
  		{
@@ -4739,7 +4740,7 @@
  			}
  			break;
  		}
-@@ -4044,36 +4336,36 @@
+@@ -4044,36 +4337,36 @@
  		}
  		case 122:
  		{
@@ -4789,7 +4790,7 @@
  				}
  			}
  			break;
-@@ -4097,49 +4389,49 @@
+@@ -4097,49 +4390,49 @@
  		}
  		case 124:
  		{
@@ -4857,7 +4858,7 @@
  			}
  			break;
  		}
-@@ -4160,18 +4452,18 @@
+@@ -4160,18 +4453,18 @@
  		}
  		case 128:
  		{
@@ -4883,7 +4884,7 @@
  			}
  			break;
  		}
-@@ -4192,10 +4484,10 @@
+@@ -4192,10 +4485,10 @@
  			{
  				break;
  			}
@@ -4898,7 +4899,7 @@
  			{
  				if (NPC.unlockedSlimeRedSpawn)
  				{
-@@ -4204,19 +4496,19 @@
+@@ -4204,19 +4497,19 @@
  				NPC.unlockedSlimeRedSpawn = true;
  				NetMessage.TrySendData(7);
  			}
@@ -4929,7 +4930,7 @@
  			{
  				WorldGen.CheckAchievement_RealEstateAndTownSlimes();
  			}
-@@ -4225,15 +4517,15 @@
+@@ -4225,15 +4518,15 @@
  		case 131:
  			if (Main.netMode == 1)
  			{
@@ -4951,7 +4952,7 @@
  				}
  			}
  			break;
-@@ -4243,11 +4535,11 @@
+@@ -4243,11 +4536,11 @@
  				Point point2 = reader.ReadVector2().ToPoint();
  				ushort key = reader.ReadUInt16();
  				LegacySoundStyle legacySoundStyle = SoundID.SoundByIndex[key];
@@ -4968,7 +4969,7 @@
  			}
  			break;
  		case 133:
-@@ -4258,18 +4550,18 @@
+@@ -4258,18 +4551,18 @@
  			}
  			int x9 = reader.ReadInt16();
  			int y9 = reader.ReadInt16();
@@ -4991,7 +4992,7 @@
  			int ladyBugLuckTimeLeft = reader.ReadInt32();
  			float torchLuck = reader.ReadSingle();
  			byte luckPotion = reader.ReadByte();
-@@ -4280,9 +4572,9 @@
+@@ -4280,9 +4573,9 @@
  			byte kiteLuckLevel = reader.ReadByte();
  			if (Main.netMode == 2)
  			{
@@ -5003,7 +5004,7 @@
  			obj4.ladyBugLuckTimeLeft = ladyBugLuckTimeLeft;
  			obj4.torchLuck = torchLuck;
  			obj4.luckPotion = luckPotion;
-@@ -4294,16 +4586,16 @@
+@@ -4294,16 +4587,16 @@
  			obj4.RecalculateLuck();
  			if (Main.netMode == 2)
  			{
@@ -5023,7 +5024,7 @@
  			}
  			break;
  		}
-@@ -4313,11 +4605,11 @@
+@@ -4313,11 +4606,11 @@
  			{
  				break;
  			}
@@ -5038,7 +5039,7 @@
  				}
  			}
  			break;
-@@ -4325,44 +4617,44 @@
+@@ -4325,44 +4618,44 @@
  		case 137:
  			if (Main.netMode == 2)
  			{
@@ -5094,7 +5095,7 @@
  				}
  				break;
  			}
-@@ -4371,33 +4663,34 @@
+@@ -4371,33 +4664,34 @@
  		case 141:
  		{
  			LucyAxeMessage.MessageSource messageSource = (LucyAxeMessage.MessageSource)reader.ReadByte();
@@ -5140,7 +5141,7 @@
  			}
  			break;
  		}
-@@ -4433,17 +4726,31 @@
+@@ -4433,17 +4727,31 @@
  			break;
  		case 147:
  		{
@@ -5178,7 +5179,7 @@
  			}
  			break;
  		}
-@@ -4455,70 +4762,70 @@
+@@ -4455,70 +4763,70 @@
  			}
  			int x4 = reader.ReadInt16();
  			int y4 = reader.ReadInt16();
@@ -5272,7 +5273,7 @@
  			}
  			break;
  		}
-@@ -4534,11 +4841,16 @@
+@@ -4534,11 +4842,16 @@
  			break;
  		case 155:
  		{
@@ -5292,7 +5293,7 @@
  			}
  			break;
  		}
-@@ -4556,8 +4868,8 @@
+@@ -4556,8 +4869,8 @@
  		case 158:
  			if (Main.netMode != 2)
  			{

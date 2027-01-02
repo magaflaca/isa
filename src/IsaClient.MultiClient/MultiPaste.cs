@@ -323,10 +323,16 @@ public static class MultiPaste
 		List<BrushOperations.BrushData> sorted = queued.OrderBy(d => d.X).ThenBy(d => d.Y).ToList();
 		List<PasteJob> jobs = new List<PasteJob>();
 		Dictionary<PasteJob, List<BrushOperations.BrushData>> pieces = new Dictionary<PasteJob, List<BrushOperations.BrushData>>();
+		int next = 0;
 		for (int i = 0; i < parts; i++)
 		{
-			int a = sorted.Count * i / parts;
-			int e = sorted.Count * (i + 1) / parts;
+			int a = next;
+			int e = Math.Max(a, sorted.Count * (i + 1) / parts);
+			while (e > a && e < sorted.Count && sorted[e].X == sorted[e - 1].X && sorted[e].Y == sorted[e - 1].Y)
+			{
+				e++;
+			}
+			next = e;
 			if (e <= a)
 			{
 				continue;
@@ -753,6 +759,11 @@ public static class MultiPaste
 		catch (Exception ex)
 		{
 			ClientLog.LogException(ex);
+		}
+		if (group.Kind != "Brush" && group.Jobs.Count > 0 && group.Jobs[0].Tiles != null)
+		{
+			Rectangle area = group.Jobs.Select(j => new Rectangle(j.Origin.X, j.Origin.Y, j.SizeX, j.SizeY)).Aggregate(Rectangle.Union);
+			PasteCheck.Start(area, group.Jobs[0].BlendAir);
 		}
 		if (!group.Quiet || group.Cancelled)
 		{

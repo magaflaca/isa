@@ -1,0 +1,11 @@
+--- a/Terraria.GameContent/SmartCursorHelper.cs
++++ b/Terraria.GameContent/SmartCursorHelper.cs
+@@ -701,7 +701,7 @@
+ 					flag |= tile.fullbrightWall();
+ 					flag |= tile.invisibleWall();
+ 				}
+-				if (flag)
++				if (flag && IsaClient.Building.PaintWheel.Scrapes(tile))
+ 				{
+ 					_targets.Add(new Point(i, j));
+ 				}

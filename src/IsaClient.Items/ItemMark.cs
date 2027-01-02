@@ -117,6 +117,8 @@ public static class TagArt
 
 	public const byte Green = 3;
 
+	public const byte Purple = 6;
+
 	public const byte Rainbow = 10;
 
 	public static readonly string[] Names = { "Yellow", "Red", "Blue", "Green", "Orange", "Pink", "Purple", "Cyan", "White", "Black", "Rainbow" };
@@ -152,6 +154,14 @@ public static class TagArt
 		if (item.isaMark != null)
 		{
 			return item.isaMark.Tag;
+		}
+		if (item.type == ItemID.CrazyRod)
+		{
+			return Purple;
+		}
+		if (item.type == ItemID.UltraActivator)
+		{
+			return Yellow;
 		}
 		if (item.type == ItemID.FlinxinatorStaff || item.type == ItemID.RubblemakerPots || ItemID.Sets.CustomClientItem[item.type])
 		{

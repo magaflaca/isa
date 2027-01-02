@@ -17,7 +17,7 @@ internal static class ReportBuilder
 	/// <summary>The lines of game and system info, as the panel shows them before sending.</summary>
 	public static List<(string Name, string Value)> Info()
 	{
-		return new List<(string, string)>
+		List<(string, string)> info = new List<(string, string)>
 		{
 			("Version", Safe(() => ClientInfo.DisplayName + " · Terraria " + Main.versionNumber + (IsaClient.Core.GameFolder.IsGog ? " (GOG)" : ""))),
 			("IsaClient ID", Safe(() => IsaClient.Identity.ClientIdentity.Text)),
@@ -27,6 +27,12 @@ internal static class ReportBuilder
 			("Memory", Safe(Memory)),
 			("Plugins", Safe(Plugins))
 		};
+		string outside = Safe(ForeignCode.Summary);
+		if (outside.Length > 0)
+		{
+			info.Add(("Outside code", outside));
+		}
+		return info;
 	}
 
 	public static string PlayerName()
@@ -46,8 +52,14 @@ internal static class ReportBuilder
 	private static string Memory()
 	{
 		using Process game = Process.GetCurrentProcess();
-		string text = (game.WorkingSet64 >> 20) + " MB used · " + (game.PrivateMemorySize64 >> 20) + " MB reserved · " + (GC.GetTotalMemory(false) >> 20) + " MB game objects";
+		string text = (game.WorkingSet64 >> 20) + " MB used · " + (game.PrivateMemorySize64 >> 20) + " MB reserved · " + (GC.GetTotalMemory(false) >> 20) + " MB game objects" + FreeSpace();
 		return Main.gameMenu ? text : (text + " · zoom " + Math.Round(Main.GameZoomTarget * 100f) + "%");
+	}
+
+	private static string FreeSpace()
+	{
+		long free = MemoryGuard.FreeAddressSpace();
+		return (free < 0) ? "" : (" · " + (free >> 20) + " MB left");
 	}
 
 	private static string SystemLine()
@@ -98,7 +110,7 @@ internal static class ReportBuilder
 		{
 			foreach ((string name, string value) in Info())
 			{
-				Field(fields, name, value, inline: name != "Plugins");
+				Field(fields, name, value, inline: name != "Plugins" && name != "Outside code");
 			}
 		}
 		if (!string.IsNullOrWhiteSpace(errors))

@@ -3680,7 +3680,7 @@
 +						BitsByte bitsByte25 = (byte)0;
 +						byte b3 = 0;
 +						byte b4 = 0;
-+						Tile tile2 = Main.tile[num20, num21];
++						Tile tile2 = IsaClient.Rendering.MissingTiles.ForReading(num20, num21);
 +						// A tile added after 1.4.5.6 is sent as empty to a 1.4.5.6 server (it would index out of its tile arrays).
 +						bool tileActive = tile2.active() && (!IsaClient.Networking.Compat1456.Active || tile2.type < IsaClient.Networking.Compat1456.LegacyTileCount);
 +						bitsByte23[0] = tileActive;

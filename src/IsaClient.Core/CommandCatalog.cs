@@ -228,6 +228,8 @@ public static class CommandCatalog
 			.Help(CommandSection.World, "", "Open locked chests without the key.");
 		CommandRegistry.Register(WorldCommands.ActuatorRodCommand, "superrod", "actuatorrod")
 			.Help(CommandSection.World, "", "Super Actuation Rod.");
+		CommandRegistry.Register(Wireless.UltraRodCommand, "ultrarod")
+			.Help(CommandSection.World, "", "Ultra Actuation Rod: your Actuation Rod actuates any solid block like the super one, and activates statues, explosives, lamps, traps and the rest without wires.");
 		CommandRegistry.Register(WorldCommands.AnythingOnPlatesCommand, "plates", "anythingonplates")
 			.Help(CommandSection.World, "", "Anything fits on plates and weapon racks.");
 		CommandRegistry.Register(AntiLag.AntiLagCommand, "antilag")
@@ -390,6 +392,8 @@ public static class CommandCatalog
 			.Help(CommandSection.Render, "", "Plays the Old One's Army intro film.");
 		CommandRegistry.Register(GeneralCommands.DstFilmCommand, "dstfilm")
 			.Help(CommandSection.Render, "", "Plays the Don't Starve intro film.");
+		CommandRegistry.Register(Wireless.Command, "activate", "wireless")
+			.Help(CommandSection.World, "[click]", "Activates what you point at as a wire would, without wires: lamps, statues, traps, explosives... click: with a right click.");
 		CommandRegistry.Register(Chests.RelockChestsCommand, "relockchests")
 			.Help(CommandSection.World, "", "Locks every chest in the world again.");
 		CommandRegistry.Register(Chests.UnlockChestsCommand, "unlockchests")

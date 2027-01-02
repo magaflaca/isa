@@ -81,6 +81,8 @@ internal static class HubPictureArt
 		y += 36;
 		Toggle(sb, "pic:gemspark", "Gemspark only", "Only gemspark blocks or walls (as chosen in Made of) with every paint: a picture that shines on its own.", PhotoImport.GemsparkOnly, v => PhotoImport.GemsparkOnly = v, new Rectangle(x, y, w, 30), PhotoImport.Target != 2);
 		y += 36;
+		Toggle(sb, "pic:placeable", "Only placeable blocks", "On a server, leaves out the few blocks and walls no item places (gemspark that is off, magical ice...) and uses the closest color instead.", PhotoImport.Placeable, v => PhotoImport.Placeable = v, new Rectangle(x, y, w, 30), PhotoImport.Target != 2);
+		y += 36;
 		y = Header(sb, "Filters", x, y + 4, w);
 		y = Slider(sb, "pic:bright", "Brightness", Signed(PhotoImport.Brightness), null, (PhotoImport.Brightness + 100) / 200f, v => PhotoImport.Brightness = (int)Math.Round(v * 200f) - 100, x, y, w);
 		y = Slider(sb, "pic:contrast", "Contrast", Signed(PhotoImport.Contrast), null, (PhotoImport.Contrast + 100) / 200f, v => PhotoImport.Contrast = (int)Math.Round(v * 200f) - 100, x, y, w);
